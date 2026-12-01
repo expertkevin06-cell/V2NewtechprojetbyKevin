@@ -323,12 +323,21 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 .lft svg{width:13px;height:13px;margin-top:2px;color:var(--gr)}.lft .no svg{color:var(--rd)}
 .lfm{display:flex;flex-direction:column;gap:8px}
 .lfo{margin-top:14px;text-align:center;font-size:10.5px;color:var(--m3)}
-.pw{position:relative}.pw .ct{padding-right:42px}
-.pe{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:29px;height:29px;border-radius:7px;display:grid;place-items:center;color:var(--m2);border:1px solid var(--ln);background:var(--v3);z-index:3}
-.pe svg{width:13px;height:13px}
+.fld{position:relative}
+.fld .ct{padding-right:12px}
+.ct.plain{letter-spacing:normal;font-family:var(--sa)}
+.ct.code{letter-spacing:.24em;font-family:var(--mo)}
+.hint{font-size:10px;color:var(--m3);text-align:center}
+.wrg{width:124px;height:124px;margin:0 auto 16px;position:relative;display:grid;place-items:center}
+.wrg i{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:.35;animation:wr 2.4s ease-out infinite}
+.wrg i:nth-child(2){animation-delay:.8s}.wrg i:nth-child(3){animation-delay:1.6s}
+@keyframes wr{0%{transform:scale(.62);opacity:.6}100%{transform:scale(1.15);opacity:0}}
+.wrg .co2{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:var(--v3);border:1.5px solid currentColor;z-index:1}
+.wrg .co2 svg{width:31px;height:31px}
+.s-pending{color:var(--am)}.s-granted{color:var(--gr)}.s-revoked{color:var(--rd)}
 .tc{border:1px solid var(--ln);border-radius:var(--r2);background:rgba(12,18,32,.8);padding:13px;position:relative;overflow:hidden}
 .tc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--m3)}
-.tc.granted::before{background:var(--gr)}.tc.revoked::before{background:var(--rd)}
+.tc.granted::before{background:var(--gr)}.tc.revoked::before{background:var(--rd)}.tc.pending::before{background:var(--am)}
 .th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--mo);font-size:13px;font-weight:900;color:#fff;background:linear-gradient(140deg,var(--cy2),var(--vi))}
 .tac{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
@@ -376,7 +385,6 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H4V4Z"/><path d="M20 4h-3a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H20V4Z"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v6h8V3M8 21v-6h8v6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
-<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8"/><path d="M6.5 6.7C4 8.3 2 12 2 12s3.6 6.5 10 6.5c1.7 0 3.2-.4 4.5-1M19.5 15.3C21.2 13.8 22 12 22 12s-3.6-6.5-10-6.5c-.8 0-1.5.1-2.2.3"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="15" r="1.6"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
@@ -419,6 +427,7 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
 <symbol id="i-gap" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M14 4h6v6h-6z" stroke-dasharray="2 2"/><path d="M4 14h6v6H4z" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-hour" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3v3.5c0 2 4 3.5 4 5.5s-4 3.5-4 5.5V21M16 3v3.5c0 2-4 3.5-4 5.5s4 3.5 4 5.5V21"/></symbol>
 </svg>
 
 <canvas id="ecm"></canvas><div id="veil"></div>
@@ -549,17 +558,17 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div class="g4" id="admStats"></div></div>
 
 <div class="pn pd" style="margin-bottom:12px;border-color:rgba(0,255,200,.34)">
-<div class="sh"><div class="si k-te"><svg class="i"><use href="#i-users"/></svg></div><div><h2>Gestion des tiers</h2><div class="sb" id="tiersSub">Connexion prénom + mot de passe · révocation temps réel</div></div><span class="sp"></span>
+<div class="sh"><div class="si k-te"><svg class="i"><use href="#i-users"/></svg></div><div><h2>Gestion des tiers</h2><div class="sb" id="tiersSub">Demandes d'accès · autorisation et révocation en temps réel</div></div><span class="sp"></span>
 <input class="ct" id="tiersQ" type="search" placeholder="Rechercher prénom…" style="width:min(170px,100%);height:33px">
 <button class="bt r sm" id="bRevAllT" type="button"><svg class="i"><use href="#i-ban"/></svg>Tout révoquer</button></div>
 <div class="g3" style="margin-bottom:12px">
-<div class="fl"><label class="la" for="pwCur">Mot de passe tiers actuel</label><input class="ct" id="pwCur" readonly></div>
-<div class="fl"><label class="la" for="pwNew">Nouveau mot de passe tiers</label><input class="ct" id="pwNew" placeholder="min. 5 caractères"></div>
+<div class="fl"><label class="la" for="pwCur">Mot de passe tiers actuel</label><input class="ct plain" id="pwCur" readonly></div>
+<div class="fl"><label class="la" for="pwNew">Nouveau mot de passe tiers</label><input class="ct plain" id="pwNew" placeholder="min. 5 caractères"></div>
 <div class="fl"><label class="la">&nbsp;</label><button class="bt t" id="bPwSet" type="button" style="height:40px"><svg class="i"><use href="#i-key"/></svg>Appliquer en temps réel</button></div></div>
 <div class="g4" style="margin-bottom:12px" id="tiersStats"></div><div id="tiersList" style="display:flex;flex-direction:column;gap:9px"></div></div>
 
 <div class="pn pd" style="margin-bottom:12px;border-color:rgba(255,45,155,.32)">
-<div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Mises à jour de la mégabase</h2><div class="sb" id="updSub">Manuelle admin · automatique 30 jours admin et tiers</div></div><span class="sp"></span>
+<div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Mises à jour de la mégabase</h2><div class="sb" id="updSub">Manuelle admin · automatique 30 jours pour admin et tiers</div></div><span class="sp"></span>
 <button class="tw" id="tgAuto" type="button" aria-pressed="true"><span class="k"></span>Auto 30 j</button>
 <button class="bt m" id="bUpdMan" type="button"><svg class="i"><use href="#i-cloud"/></svg>Mise à jour manuelle</button></div>
 <div class="g4" id="updStats" style="margin-bottom:12px"></div><div id="updLog" style="display:flex;flex-direction:column;gap:6px"></div></div>
@@ -665,34 +674,48 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div class="lhd"><div class="mk"><svg class="i"><use href="#i-bolt"/></svg></div>
 <div class="ltt">KEV FUSION 2026</div><div class="lsb">Mégabase diagnostic · 2006 → 2027 · 29 domaines</div>
 <div class="lst" id="lStats"></div><div class="nt" id="selfBox" style="margin-top:12px;text-align:left">Auto-vérification…</div></div>
-<div class="lcs">
+
+<div id="lChoose" class="lcs">
 <div class="lc ad"><div class="lch"><div class="si k-vi" style="width:40px;height:40px;border-radius:13px"><svg class="i" style="width:20px;height:20px"><use href="#i-shield"/></svg></div><div><h3>Administrateur</h3><div class="sb">Contrôle total · tableau de bord</div></div></div>
-<div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Mégabase, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Gestion tiers &amp; mot de passe temps réel</div><div><svg class="i"><use href="#i-check"/></svg>Mise à jour manuelle · import · export</div><div><svg class="i"><use href="#i-check"/></svg>Recherche de lacunes &amp; résolution</div></div>
-<form id="admForm" class="lfm">
+<div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Mégabase, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Autorisation des demandes d'accès tiers</div><div><svg class="i"><use href="#i-check"/></svg>Mise à jour manuelle · import · export</div><div><svg class="i"><use href="#i-check"/></svg>Recherche de lacunes &amp; résolution</div></div>
+<form id="admForm" class="lfm" autocomplete="off">
 <label class="sr" for="admPwd">Code administrateur</label>
-<div class="pw"><input class="ct" id="admPwd" type="password" inputmode="text" placeholder="Code administrateur" autocomplete="off" autocapitalize="off" spellcheck="false" style="height:46px;letter-spacing:.24em;text-align:center;font-size:15px">
-<button class="pe" type="button" id="admEye" aria-label="Afficher"><svg class="i"><use href="#i-eye"/></svg></button></div>
+<div class="fld"><input class="ct code" id="admPwd" name="kf_adm_26" type="password" inputmode="text" placeholder="Code administrateur" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" style="height:46px;text-align:center;font-size:15px"></div>
 <button class="bt p" id="admGo" type="submit" style="height:44px;justify-content:center;font-size:13.5px"><svg class="i"><use href="#i-unlock"/></svg>Ouvrir le tableau de bord</button>
-<p id="admErr" class="nt ba" style="display:none;font-size:11.5px">Code administrateur incorrect.</p></form></div>
-<div class="lc ts"><div class="lch"><div class="si k-te" style="width:40px;height:40px;border-radius:13px"><svg class="i" style="width:20px;height:20px"><use href="#i-user"/></svg></div><div><h3>Accès tiers expert</h3><div class="sb">Prénom + mot de passe fourni</div></div></div>
+<p id="admErr" class="nt ba" style="display:none;font-size:11.5px">Code administrateur incorrect.</p>
+<p class="hint">Champ masqué et vidé à chaque lancement · session 30 min</p></form></div>
+
+<div class="lc ts"><div class="lch"><div class="si k-te" style="width:40px;height:40px;border-radius:13px"><svg class="i" style="width:20px;height:20px"><use href="#i-user"/></svg></div><div><h3>Accès tiers expert</h3><div class="sb">Prénom + mot de passe · demande à l'admin</div></div></div>
 <div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Diagnostic, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Mégabase, domaines, lacunes, copie</div><div class="no"><svg class="i"><use href="#i-x"/></svg>Aucune modification ni import/export</div><div class="no"><svg class="i"><use href="#i-x"/></svg>Accès révocable à tout instant</div></div>
-<form id="tiersForm" class="lfm">
+<form id="tiersForm" class="lfm" autocomplete="off">
 <label class="sr" for="tName">Prénom</label>
-<input class="ct" id="tName" type="text" placeholder="Votre prénom (identifiant)" autocomplete="off" autocapitalize="words" maxlength="24" style="height:46px;text-align:center;font-size:15px;font-weight:750">
+<div class="fld"><input class="ct plain" id="tName" name="kf_prenom_26" type="text" inputmode="text" placeholder="Prénom" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" style="height:46px;text-align:center;font-size:15px;font-weight:750"></div>
 <label class="sr" for="tPwd">Mot de passe tiers</label>
-<div class="pw"><input class="ct" id="tPwd" type="password" placeholder="Mot de passe tiers" autocomplete="off" style="height:46px;text-align:center;font-size:15px;letter-spacing:.14em">
-<button class="pe" type="button" id="tEye" aria-label="Afficher"><svg class="i"><use href="#i-eye"/></svg></button></div>
-<button class="bt t" type="submit" style="height:44px;justify-content:center;font-size:13.5px"><svg class="i"><use href="#i-unlock"/></svg>Se connecter en tiers</button>
+<div class="fld"><input class="ct plain" id="tPwd" name="kf_tier_26" type="text" inputmode="text" placeholder="Mot de passe tiers" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="height:46px;text-align:center;font-size:15px"></div>
+<button class="bt t" type="submit" style="height:44px;justify-content:center;font-size:13.5px"><svg class="i"><use href="#i-send"/></svg>Demander l'accès à l'administrateur</button>
 <p id="tErr" class="nt ba" style="display:none;font-size:11.5px">—</p>
-<p class="mi" style="text-align:center">Mot de passe par défaut : Expert83</p></form></div>
+<p class="hint">Mot de passe tiers : Expert83 · la demande est validée par l'admin</p></form></div>
 </div>
+
+<div id="lWait" style="display:none"><div class="lc ts" style="max-width:620px;margin:0 auto;text-align:center">
+<div class="wrg s-pending" id="wRing"><i></i><i></i><i></i><div class="co2"><svg class="i" id="wIcon"><use href="#i-hour"/></svg></div></div>
+<h3 style="font-size:21px" id="wTitle">Demande envoyée</h3>
+<p class="sb" id="wMsg" style="margin-top:7px;font-size:13.5px">—</p>
+<div class="lst" style="margin-top:14px"><span class="ch" id="wName"><svg class="i" style="width:13px;height:13px"><use href="#i-user"/></svg><b>—</b></span><span class="ch" id="wId"><b>—</b></span><span class="ch ok"><svg class="i" style="width:12px;height:12px"><use href="#i-wifi"/></svg><b>Temps réel</b></span></div>
+<div id="wAct" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"></div>
+<div class="nt" style="margin-top:14px;text-align:left;font-size:12px" id="wNote">—</div>
+<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<button class="bt sm" id="wBack" type="button"><svg class="i"><use href="#i-refresh"/></svg>Changer de mode</button>
+<button class="bt sm v" id="wAdmin" type="button"><svg class="i"><use href="#i-shield"/></svg>Je suis l'administrateur</button></div>
+</div></div>
+
 <div class="lfo">Base embarquée hors ligne · mise à jour automatique tous les 30 jours · aucune donnée envoyée sur un serveur.</div>
 </div></div>
 
 <div class="tst" id="toasts"></div>
 
 <script>
-/* ═══ NOYAU : fond ECM canvas + son + authentification + auto-vérification ═══ */
+/* ═══ NOYAU : fond ECM + son + authentification + auto-vérification ═══ */
 (function(){
 var K=window.KF={errors:[],checks:[],role:null,ready:false,tier:null};
 K.$=function(i){return document.getElementById(i)};
@@ -720,13 +743,16 @@ h+="</div></details>";b.innerHTML=h;
 var r=K.$("selfRe");if(r)r.onclick=function(){if(window.KF_RECHECK)window.KF_RECHECK();else K.paint()};
 var f=K.$("selfFix");if(f)f.onclick=function(){f.disabled=true;f.textContent="Purge…";K.repair()}};
 K.set=function(l){K.checks=l||[];K.paint()};
-K.unlock=function(role,tier){K.role=role;K.tier=tier||null;var L=K.$("launch");if(L)L.classList.add("off");
-document.body.classList.remove("lk");
+function clearAdmin(){var p=K.$("admPwd");if(p){p.value="";p.type="password";p.setAttribute("type","password")}}
+K.clearAdmin=clearAdmin;
+K.unlock=function(role,tier){K.role=role;K.tier=tier||null;clearAdmin();
+var L=K.$("launch");if(L)L.classList.add("off");document.body.classList.remove("lk");
 try{if(role==="tier")localStorage.setItem("kf.ses",JSON.stringify({r:"tier",n:tier}));else localStorage.removeItem("kf.ses")}catch(e){}
 try{window.dispatchEvent(new CustomEvent("kf:unlock",{detail:{role:role,tier:tier||null}}))}catch(e){}};
-K.lock=function(){K.role=null;K.tier=null;var L=K.$("launch");if(L)L.classList.remove("off");document.body.classList.add("lk");
+K.lock=function(){K.role=null;K.tier=null;clearAdmin();
+var L=K.$("launch");if(L)L.classList.remove("off");document.body.classList.add("lk");
 try{localStorage.removeItem("kf.ses")}catch(e){}
-["admPwd","tPwd"].forEach(function(i){var p=K.$(i);if(p){p.value="";p.type="password"}});
+var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";
 try{window.dispatchEvent(new CustomEvent("kf:lock"))}catch(e){}};
 var E=window.ECM={speed:1,traces:5,amp:60,glow:14,dens:70,hue:8,vol:.28,pal:0,grid:true,part:true,sound:true};
 var PAL=[[188,320,42],[100,215,275],[168,335,50],[0,60,120,180,240,300]];
@@ -782,30 +808,31 @@ beat*=.9;cx.fillStyle="hsla("+hue(2,phase*8)+",100%,64%,"+(beat*.10)+")";cx.fill
 requestAnimationFrame(loop)}
 size();requestAnimationFrame(loop);
 function bind(){
-var ap=K.$("admPwd"),af=K.$("admForm"),ae=K.$("admErr"),ay=K.$("admEye"),ag=K.$("admGo");
+clearAdmin();
+var ap=K.$("admPwd"),af=K.$("admForm"),ae=K.$("admErr"),ag=K.$("admGo");
 function adminGo(ev){if(ev)ev.preventDefault();var v=((ap&&ap.value)||"").trim();
-if(v==="Kevin83600"){if(ae)ae.style.display="none";if(ap)ap.value="";audio();K.unlock("admin")}
-else{if(ae)ae.style.display="block";if(ap){ap.value="";ap.focus()}}}
+if(v==="Kevin83600"){if(ae)ae.style.display="none";clearAdmin();audio();K.unlock("admin")}
+else{if(ae)ae.style.display="block";clearAdmin();if(ap)ap.focus()}}
 if(af)af.addEventListener("submit",adminGo,false);
 if(ag)ag.addEventListener("click",adminGo,false);
-if(ap)ap.addEventListener("keydown",function(e){if(e.key==="Enter")adminGo(e)},false);
-if(ay&&ap)ay.addEventListener("click",function(){var s=ap.type==="password";ap.type=s?"text":"password";
-ay.innerHTML='<svg class="i"><use href="#'+(s?"i-eyeoff":"i-eye")+'"/></svg>';ap.focus()},false);
-var tp=K.$("tPwd"),ty=K.$("tEye");
-if(ty&&tp)ty.addEventListener("click",function(){var s=tp.type==="password";tp.type=s?"text":"password";
-ty.innerHTML='<svg class="i"><use href="#'+(s?"i-eyeoff":"i-eye")+'"/></svg>';tp.focus()},false);
-var tf=K.$("tiersForm");
+if(ap){ap.addEventListener("keydown",function(e){if(e.key==="Enter")adminGo(e)},false);
+ap.addEventListener("focus",function(){if(ae)ae.style.display="none"},false)}
+var tf=K.$("tiersForm"),tp=K.$("tPwd");
 if(tf)tf.addEventListener("submit",function(ev){ev.preventDefault();audio();
 try{window.dispatchEvent(new CustomEvent("kf:tierlogin",{detail:{name:(K.$("tName").value||"").trim(),pwd:(tp.value||"").trim()}}))}catch(e){K.err(e.message)}},false);
 K.$("sndB").onclick=function(){setSound(!E.sound)};
 K.$("exitB").onclick=function(){K.lock()};
+var wb=K.$("wBack");if(wb)wb.onclick=function(){var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";clearAdmin()};
+var wa=K.$("wAdmin");if(wa)wa.onclick=function(){var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";clearAdmin();if(ap)ap.focus()};
 var bc=K.$("bFixCache");if(bc)bc.onclick=function(){K.repair()};
+window.addEventListener("pageshow",clearAdmin);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!K.role)clearAdmin()});
 setSound(true);K.paint();setTimeout(function(){if(!K.ready)K.paint()},4000);
 var st=Date.now();
 function load(src,cb){var s=document.createElement("script");s.src=src+"?k="+st;
 s.onload=function(){if(cb)cb()};
 s.onerror=function(){K.err("Échec de chargement de "+src);K.paint()};document.body.appendChild(s)}
-load("data.js",function(){load("app.js")})}
+load("data.js",function(){load("app.js",function(){clearAdmin()})})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
 })();
 </script>
