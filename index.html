@@ -24,8 +24,7 @@ body.lk{overflow:hidden}
 ::selection{background:rgba(0,229,255,.32);color:#fff}
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none}button:disabled{cursor:not-allowed;opacity:.4}
-a{color:var(--cy)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:var(--cy)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hd{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:60;background:rgba(8,12,20,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--ln)}
 .hdi{max-width:1660px;margin:0 auto;height:100%;padding:0 12px;display:flex;align-items:center;gap:10px}
@@ -187,9 +186,11 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .fc:hover{border-color:rgba(0,229,255,.42);background:var(--v3)}
 .fc.dn{opacity:.5}.fc.dn .ft{text-decoration:line-through}
 .fh{display:flex;align-items:flex-start;gap:8px}
-.fk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--m3);flex:none;display:grid;place-items:center;background:var(--v3);margin-top:2px}
-.fk[aria-checked="true"]{background:var(--cy);border-color:var(--cy)}
-.fk svg{width:10px;height:10px;color:var(--v0);opacity:0}.fk[aria-checked="true"] svg{opacity:1}
+.fk,.ck{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--m3);flex:none;display:grid;place-items:center;background:var(--v3)}
+.fk{margin-top:2px}
+.fk[aria-checked="true"],.ck[aria-checked="true"]{background:var(--cy);border-color:var(--cy)}
+.fk svg,.ck svg{width:10px;height:10px;color:var(--v0);opacity:0}
+.fk[aria-checked="true"] svg,.ck[aria-checked="true"] svg{opacity:1}
 .ft{font-size:13.5px;font-weight:800;line-height:1.35;flex:1;min-width:0}
 .fm{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 .pl{display:inline-flex;align-items:center;gap:3px;height:19px;padding:0 6px;border-radius:5px;font-size:8.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ln);background:var(--v3);color:var(--m2)}
@@ -324,10 +325,12 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 .lfm{display:flex;flex-direction:column;gap:8px}
 .lfo{margin-top:14px;text-align:center;font-size:10.5px;color:var(--m3)}
 .fld{position:relative}
-.fld .ct{padding-right:12px}
 .ct.plain{letter-spacing:normal;font-family:var(--sa)}
 .ct.code{letter-spacing:.24em;font-family:var(--mo)}
 .hint{font-size:10px;color:var(--m3);text-align:center}
+.pw{position:relative}.pw .ct{padding-right:42px}
+.pe{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:29px;height:29px;border-radius:7px;display:grid;place-items:center;color:var(--m2);border:1px solid var(--ln);background:var(--v3);z-index:3}
+.pe svg{width:13px;height:13px}
 .wrg{width:124px;height:124px;margin:0 auto 16px;position:relative;display:grid;place-items:center}
 .wrg i{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:.35;animation:wr 2.4s ease-out infinite}
 .wrg i:nth-child(2){animation-delay:.8s}.wrg i:nth-child(3){animation-delay:1.6s}
@@ -354,6 +357,8 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 .gap{border:1px solid var(--ln);border-radius:var(--r1);background:var(--v3);padding:11px;display:flex;align-items:flex-start;gap:9px}
 .gap .gi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
 .gap .gb{flex:1;min-width:0}.gap .gt{font-size:12.5px;font-weight:800}
+.storebar{height:8px;border-radius:20px;background:var(--v0);border:1px solid rgba(0,229,255,.3);overflow:hidden;margin-top:6px}
+.storebar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));transition:width .5s}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{.hd,.nv,.be,.tst,.dwr,.scr,#pop,.ln,#ecm,#veil{display:none!important}body{padding:0;background:#fff;color:#000}}
 </style>
@@ -385,6 +390,7 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H4V4Z"/><path d="M20 4h-3a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H20V4Z"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v6h8V3M8 21v-6h8v6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8"/><path d="M6.5 6.7C4 8.3 2 12 2 12s3.6 6.5 10 6.5c1.7 0 3.2-.4 4.5-1M19.5 15.3C21.2 13.8 22 12 22 12s-3.6-6.5-10-6.5c-.8 0-1.5.1-2.2.3"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="15" r="1.6"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
@@ -464,7 +470,7 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div class="rob" id="roB" style="display:none"><svg class="i"><use href="#i-lock"/></svg><span><b>Mode tiers — lecture seule.</b> Diagnostic, pannes, TSB, entretien, mégabase et lacunes en consultation. Mise à jour, import et export réservés à l'administrateur.</span></div>
 
 <section class="be">
-<div class="bet"><span class="btl"><svg class="i"><use href="#i-gauge"/></svg>Corrélation ingénieur</span>
+<div class="bet"><span class="btl"><svg class="i"><use href="#i-gauge"/></svg>Corrélation stricte</span>
 <span class="ch" id="beState" style="height:23px;font-size:10px">Aucune sélection</span><span class="sp"></span>
 <span class="mi" id="beHint" style="max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Recherche sans accent — « skoda », « citroen »</span>
 <button class="bt sm a" id="bNew" type="button"><svg class="i"><use href="#i-refresh"/></svg>Nouvelle recherche</button></div>
@@ -478,9 +484,10 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div class="bts">
 <div class="fl" style="flex:1;min-width:180px"><label class="la" for="q"><svg class="i" style="width:10px;height:10px"><use href="#i-search"/></svg>Symptôme · DTC · organe</label>
 <input class="ct" id="q" type="search" placeholder="courroie, P0087, ABS, siège, éclairage…" style="height:31px"></div>
+<div class="fl" style="min-width:124px"><label class="la" for="selFuel">Énergie stricte</label><select class="ct" id="selFuel" style="height:31px;font-size:11.5px"><option value="">Toutes</option><option value="E">Essence</option><option value="D">Diesel</option><option value="H">Hybride</option><option value="P">PHEV</option><option value="EV">Électrique</option><option value="G">GPL</option></select></div>
 <div class="sg" id="sevSeg"><button type="button" data-s="critique" class="c1" aria-pressed="false">Critique</button><button type="button" data-s="eleve" class="c2" aria-pressed="false">Élevé</button><button type="button" data-s="moyen" aria-pressed="false">Moyen</button><button type="button" data-s="info" aria-pressed="false">Info</button></div>
 <div class="fl" style="min-width:118px"><label class="la" for="selKind">Nature</label><select class="ct" id="selKind" style="height:31px;font-size:11.5px"><option value="">Toutes</option><option value="rappel">Rappels</option><option value="campagne">Campagnes</option><option value="tsb">TSB</option><option value="panne">Pannes</option></select></div>
-<div class="fl" style="min-width:108px"><label class="la" for="selSort">Tri</label><select class="ct" id="selSort" style="height:31px;font-size:11.5px"><option value="sev">Sévérité</option><option value="year">Année ↓</option><option value="alpha">A → Z</option><option value="src">Source</option></select></div>
+<div class="fl" style="min-width:108px"><label class="la" for="selSort">Tri</label><select class="ct" id="selSort" style="height:31px;font-size:11.5px"><option value="sev">Sévérité</option><option value="rel">Pertinence</option><option value="year">Année ↓</option><option value="alpha">A → Z</option><option value="src">Source</option></select></div>
 <div class="fl" style="min-width:138px"><label class="la" for="kmY">Usage · <b class="mo" id="kmYL" style="color:var(--cy)">15 000 km/an</b></label><input type="range" id="kmY" min="5000" max="60000" step="1000" value="15000"></div>
 <div class="fl" style="min-width:116px"><label class="la" for="selSev">Sollicitation</label><select class="ct" id="selSev" style="height:31px;font-size:11.5px"><option value="normal">Normale</option><option value="mixte">Mixte</option><option value="severe">Sévère</option></select></div>
 <div class="fl" style="min-width:108px"><label class="la" for="selClim">Climat</label><select class="ct" id="selClim" style="height:31px;font-size:11.5px"><option value="tempere">Tempéré</option><option value="froid">Froid</option><option value="chaud">Chaud</option></select></div>
@@ -528,8 +535,8 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <button class="bt sm" id="bCatAll" type="button"><svg class="i"><use href="#i-check"/></svg>Tout</button><button class="bt sm v" id="bCatLoad" type="button" disabled><svg class="i"><use href="#i-eye"/></svg>Charger</button></div>
 <div class="twrap"><table id="catT"><thead><tr><th style="width:30px"></th>
 <th class="so ac" data-k="brand">Marque</th><th class="so" data-k="model">Modèle</th><th class="so" data-k="years">Fabrication</th>
-<th class="so" data-k="fam">Cylindrée · type</th><th class="so" data-k="disp">cm³ / kWh</th><th class="so" data-k="hp">ch</th>
-<th class="so" data-k="kw">kW</th><th class="so" data-k="code">Code</th><th class="so" data-k="fuel">Énergie</th><th>Technologie</th><th style="width:52px"></th></tr></thead><tbody id="catB"></tbody></table></div>
+<th class="so" data-k="fam">Cylindrée · type</th><th class="so" data-k="fuel">Énergie</th><th class="so" data-k="disp">cm³ / kWh</th><th class="so" data-k="hp">ch</th>
+<th class="so" data-k="kw">kW</th><th class="so" data-k="code">Code</th><th>Technologie</th><th style="width:52px"></th></tr></thead><tbody id="catB"></tbody></table></div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:11px"><span class="mi" id="catPg">—</span><span class="sp"></span><button class="bt sm" id="catP" type="button">← Préc.</button><button class="bt sm" id="catN" type="button">Suiv. →</button></div></div>
 <div class="pn pd" style="margin-top:12px"><div class="sh"><div class="si k-vi"><svg class="i"><use href="#i-save"/></svg></div><div><h2>Vues mémorisées</h2><div class="sb">Glisser pour réordonner</div></div></div><div id="views" style="display:flex;flex-direction:column;gap:6px"></div></div></section>
 
@@ -568,10 +575,18 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div class="g4" style="margin-bottom:12px" id="tiersStats"></div><div id="tiersList" style="display:flex;flex-direction:column;gap:9px"></div></div>
 
 <div class="pn pd" style="margin-bottom:12px;border-color:rgba(255,45,155,.32)">
-<div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Mises à jour de la mégabase</h2><div class="sb" id="updSub">Manuelle admin · automatique 30 jours pour admin et tiers</div></div><span class="sp"></span>
-<button class="tw" id="tgAuto" type="button" aria-pressed="true"><span class="k"></span>Auto 30 j</button>
-<button class="bt m" id="bUpdMan" type="button"><svg class="i"><use href="#i-cloud"/></svg>Mise à jour manuelle</button></div>
+<div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Mises à jour de la mégabase</h2><div class="sb" id="updSub">Manuelle admin · automatique 30 j (base) et 15 j (entretien + découvertes) · diffusion aux tiers</div></div><span class="sp"></span>
+<button class="tw" id="tgAuto" type="button" aria-pressed="true"><span class="k"></span>Auto</button>
+<button class="bt m" id="bUpdMan" type="button"><svg class="i"><use href="#i-cloud"/></svg>Mise à jour manuelle</button>
+<button class="bt t" id="bCast" type="button"><svg class="i"><use href="#i-send"/></svg>Diffuser aux tiers</button></div>
 <div class="g4" id="updStats" style="margin-bottom:12px"></div><div id="updLog" style="display:flex;flex-direction:column;gap:6px"></div></div>
+
+<div class="pn pd" style="margin-bottom:12px;border-color:rgba(0,229,255,.34)">
+<div class="sh"><div class="si k-cy"><svg class="i"><use href="#i-db"/></svg></div><div><h2>Stockage haute capacité</h2><div class="sb" id="storeInfo">IndexedDB : plusieurs centaines de Mo disponibles</div></div><span class="sp"></span>
+<button class="bt sm p" id="bStorePersist" type="button"><svg class="i"><use href="#i-shield"/></svg>Rendre persistant</button></div>
+<div class="g4" id="storeStats"></div>
+<div class="storebar"><i id="storeBar" style="width:0%"></i></div>
+<div class="nt in" style="margin-top:10px">La mégabase est stockée dans <b>IndexedDB</b> (capacité disque, plusieurs centaines de Mo). Repli automatique sur localStorage compressé LZW si IndexedDB indisponible. Bouton « Rendre persistant » pour empêcher l'éviction automatique par le navigateur.</div></div>
 
 <div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-vi"><svg class="i"><use href="#i-save"/></svg></div><div><h2>Import / export — administrateur seul</h2></div></div>
 <div class="g2">
@@ -677,7 +692,7 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 
 <div id="lChoose" class="lcs">
 <div class="lc ad"><div class="lch"><div class="si k-vi" style="width:40px;height:40px;border-radius:13px"><svg class="i" style="width:20px;height:20px"><use href="#i-shield"/></svg></div><div><h3>Administrateur</h3><div class="sb">Contrôle total · tableau de bord</div></div></div>
-<div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Mégabase, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Autorisation des demandes d'accès tiers</div><div><svg class="i"><use href="#i-check"/></svg>Mise à jour manuelle · import · export</div><div><svg class="i"><use href="#i-check"/></svg>Recherche de lacunes &amp; résolution</div></div>
+<div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Mégabase, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Gestion tiers &amp; mot de passe temps réel</div><div><svg class="i"><use href="#i-check"/></svg>Mise à jour manuelle · import · export</div><div><svg class="i"><use href="#i-check"/></svg>Recherche de lacunes &amp; résolution</div></div>
 <form id="admForm" class="lfm" autocomplete="off">
 <label class="sr" for="admPwd">Code administrateur</label>
 <div class="fld"><input class="ct code" id="admPwd" name="kf_adm_26" type="password" inputmode="text" placeholder="Code administrateur" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" style="height:46px;text-align:center;font-size:15px"></div>
@@ -689,12 +704,12 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Diagnostic, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Mégabase, domaines, lacunes, copie</div><div class="no"><svg class="i"><use href="#i-x"/></svg>Aucune modification ni import/export</div><div class="no"><svg class="i"><use href="#i-x"/></svg>Accès révocable à tout instant</div></div>
 <form id="tiersForm" class="lfm" autocomplete="off">
 <label class="sr" for="tName">Prénom</label>
-<div class="fld"><input class="ct plain" id="tName" name="kf_prenom_26" type="text" inputmode="text" placeholder="Prénom" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" style="height:46px;text-align:center;font-size:15px;font-weight:750"></div>
+<div class="fld"><input class="ct plain" id="tName" name="kf_prenom_26" type="text" inputmode="text" placeholder="Prénom (identifiant)" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" style="height:46px;text-align:center;font-size:15px;font-weight:750"></div>
 <label class="sr" for="tPwd">Mot de passe tiers</label>
 <div class="fld"><input class="ct plain" id="tPwd" name="kf_tier_26" type="text" inputmode="text" placeholder="Mot de passe tiers" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="height:46px;text-align:center;font-size:15px"></div>
 <button class="bt t" type="submit" style="height:44px;justify-content:center;font-size:13.5px"><svg class="i"><use href="#i-send"/></svg>Demander l'accès à l'administrateur</button>
 <p id="tErr" class="nt ba" style="display:none;font-size:11.5px">—</p>
-<p class="hint">Mot de passe tiers : Expert83 · la demande est validée par l'admin</p></form></div>
+<p class="hint">Mot de passe tiers : <b class="mo">Expert83</b> · la demande est validée par l'admin</p></form></div>
 </div>
 
 <div id="lWait" style="display:none"><div class="lc ts" style="max-width:620px;margin:0 auto;text-align:center">
@@ -709,7 +724,7 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <button class="bt sm v" id="wAdmin" type="button"><svg class="i"><use href="#i-shield"/></svg>Je suis l'administrateur</button></div>
 </div></div>
 
-<div class="lfo">Base embarquée hors ligne · mise à jour automatique tous les 30 jours · aucune donnée envoyée sur un serveur.</div>
+<div class="lfo">Base embarquée hors ligne · IndexedDB haute capacité · mise à jour automatique tous les 30 jours (base) et 15 jours (entretien) · aucune donnée envoyée sur un serveur.</div>
 </div></div>
 
 <div class="tst" id="toasts"></div>
@@ -722,117 +737,192 @@ K.$=function(i){return document.getElementById(i)};
 K.err=function(m){K.errors.push(String(m));if(K.errors.length>25)K.errors.shift();try{K.paint()}catch(e){}};
 window.addEventListener("error",function(e){K.err((e.message||"erreur")+(e.filename?" @"+String(e.filename).split("/").pop():"")+(e.lineno?":"+e.lineno:""))});
 window.addEventListener("unhandledrejection",function(e){K.err("promesse : "+((e.reason&&e.reason.message)||e.reason))});
-K.repair=function(){var done=function(){try{location.replace(location.pathname+"?r="+Date.now())}catch(e){location.reload()}};
-var p=Promise.resolve();
-try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p=p.then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){return Promise.all(r.map(function(x){return x.unregister().catch(function(){})}))})}catch(e){}
-try{if(window.caches&&caches.keys)p=p.then(function(){return caches.keys()}).then(function(k){return Promise.all(k.map(function(x){return caches.delete(x).catch(function(){})}))})}catch(e){}
-p.then(done,done);setTimeout(done,1800)};
-K.paint=function(){var b=K.$("selfBox");if(!b)return;
-var bad=K.checks.filter(function(c){return !c.ok}),fatal=bad.some(function(c){return c.f})||K.errors.length>0||!K.ready;
-b.className="nt "+(fatal?"ba":bad.length?"wa":"ok");
-var h="<b>Auto-vérification :</b> "+(K.checks.length-bad.length)+"/"+K.checks.length+" contrôles OK";
-if(!K.ready)h+=" — <b>moteur non chargé</b>";
-if(K.errors.length)h+=" — <b>"+K.errors.length+" erreur(s)</b>";
-h+=' <button class="bt sm" id="selfRe" type="button" style="margin-left:7px">Relancer</button>';
-if(fatal)h+=' <button class="bt sm r" id="selfFix" type="button" style="margin-left:5px">Purger &amp; recharger</button>';
-h+='<details style="margin-top:6px"'+(fatal?" open":"")+'><summary>Détail</summary><div class="scl">';
-K.checks.forEach(function(c){h+='<div style="color:'+(c.ok?"var(--gr)":c.f?"var(--rd)":"var(--am)")+'">'+(c.ok?"✓":"✗")+" "+c.l+(c.d?" — "+c.d:"")+"</div>"});
-K.errors.slice(-5).forEach(function(m){h+='<div style="color:var(--rd)">✗ '+String(m).replace(/[<>&]/g,"")+"</div>"});
-if(!K.checks.length&&!K.errors.length)h+='<div style="color:var(--m2)">Initialisation…</div>';
-h+="</div></details>";b.innerHTML=h;
-var r=K.$("selfRe");if(r)r.onclick=function(){if(window.KF_RECHECK)window.KF_RECHECK();else K.paint()};
-var f=K.$("selfFix");if(f)f.onclick=function(){f.disabled=true;f.textContent="Purge…";K.repair()}};
+K.repair=function(){
+  var done=function(){try{location.replace(location.pathname+"?r="+Date.now())}catch(e){location.reload()}};
+  var p=Promise.resolve();
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p=p.then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){return Promise.all(r.map(function(x){return x.unregister().catch(function(){})}))})}catch(e){}
+  try{if(window.caches&&caches.keys)p=p.then(function(){return caches.keys()}).then(function(k){return Promise.all(k.map(function(x){return caches.delete(x).catch(function(){})}))})}catch(e){}
+  p.then(done,done);setTimeout(done,1800);
+};
+K.paint=function(){
+  var b=K.$("selfBox");if(!b)return;
+  var bad=K.checks.filter(function(c){return !c.ok});
+  var fatal=bad.some(function(c){return c.f})||K.errors.length>0||!K.ready;
+  b.className="nt "+(fatal?"ba":bad.length?"wa":"ok");
+  var h="<b>Auto-vérification :</b> "+(K.checks.length-bad.length)+"/"+K.checks.length+" contrôles OK";
+  if(!K.ready)h+=" — <b>moteur non chargé</b>";
+  if(K.errors.length)h+=" — <b>"+K.errors.length+" erreur(s)</b>";
+  h+=' <button class="bt sm" id="selfRe" type="button" style="margin-left:7px">Relancer</button>';
+  if(fatal)h+=' <button class="bt sm r" id="selfFix" type="button" style="margin-left:5px">Purger &amp; recharger</button>';
+  h+='<details style="margin-top:6px"'+(fatal?" open":"")+'><summary>Détail</summary><div class="scl">';
+  K.checks.forEach(function(c){
+    h+='<div style="color:'+(c.ok?"var(--gr)":c.f?"var(--rd)":"var(--am)")+'">'+(c.ok?"✓":"✗")+" "+c.l+(c.d?" — "+c.d:"")+"</div>";
+  });
+  K.errors.slice(-5).forEach(function(m){h+='<div style="color:var(--rd)">✗ '+String(m).replace(/[<>&]/g,"")+"</div>"});
+  if(!K.checks.length&&!K.errors.length)h+='<div style="color:var(--m2)">Initialisation…</div>';
+  h+="</div></details>";
+  b.innerHTML=h;
+  var r=K.$("selfRe");if(r)r.onclick=function(){if(window.KF_RECHECK)window.KF_RECHECK();else K.paint()};
+  var f=K.$("selfFix");if(f)f.onclick=function(){f.disabled=true;f.textContent="Purge…";K.repair()};
+};
 K.set=function(l){K.checks=l||[];K.paint()};
-function clearAdmin(){var p=K.$("admPwd");if(p){p.value="";p.type="password";p.setAttribute("type","password")}}
+function clearAdmin(){var p=K.$("admPwd");if(p){p.value="";try{p.type="password"}catch(e){}}}
 K.clearAdmin=clearAdmin;
-K.unlock=function(role,tier){K.role=role;K.tier=tier||null;clearAdmin();
-var L=K.$("launch");if(L)L.classList.add("off");document.body.classList.remove("lk");
-try{if(role==="tier")localStorage.setItem("kf.ses",JSON.stringify({r:"tier",n:tier}));else localStorage.removeItem("kf.ses")}catch(e){}
-try{window.dispatchEvent(new CustomEvent("kf:unlock",{detail:{role:role,tier:tier||null}}))}catch(e){}};
-K.lock=function(){K.role=null;K.tier=null;clearAdmin();
-var L=K.$("launch");if(L)L.classList.remove("off");document.body.classList.add("lk");
-try{localStorage.removeItem("kf.ses")}catch(e){}
-var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";
-try{window.dispatchEvent(new CustomEvent("kf:lock"))}catch(e){}};
+K.unlock=function(role,tier){
+  K.role=role;K.tier=tier||null;clearAdmin();
+  var L=K.$("launch");if(L)L.classList.add("off");
+  document.body.classList.remove("lk");
+  try{if(role==="tier")localStorage.setItem("kf.ses",JSON.stringify({r:"tier",n:tier}));else localStorage.removeItem("kf.ses")}catch(e){}
+  try{window.dispatchEvent(new CustomEvent("kf:unlock",{detail:{role:role,tier:tier||null}}))}catch(e){}
+};
+K.lock=function(){
+  K.role=null;K.tier=null;clearAdmin();
+  var L=K.$("launch");if(L)L.classList.remove("off");
+  document.body.classList.add("lk");
+  try{localStorage.removeItem("kf.ses")}catch(e){}
+  var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";
+  try{window.dispatchEvent(new CustomEvent("kf:lock"))}catch(e){}
+};
 var E=window.ECM={speed:1,traces:5,amp:60,glow:14,dens:70,hue:8,vol:.28,pal:0,grid:true,part:true,sound:true};
 var PAL=[[188,320,42],[100,215,275],[168,335,50],[0,60,120,180,240,300]];
 var cv=K.$("ecm"),cx=cv.getContext("2d"),W=0,H=0,DPR=1,t0=performance.now(),phase=0,parts=[],beat=0,lastBeat=-1;
-function size(){DPR=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
-cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
-parts=[];for(var i=0;i<220;i++)parts.push({x:Math.random()*W,y:Math.random()*H,v:.12+Math.random()*.5,r:.6+Math.random()*1.7})}
+function size(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  parts=[];
+  for(var i=0;i<220;i++)parts.push({x:Math.random()*W,y:Math.random()*H,v:.12+Math.random()*.5,r:.6+Math.random()*1.7});
+}
 window.addEventListener("resize",size);
-function wave(u){u=u-Math.floor(u);
-function g(c,w,a){var d=Math.abs(u-c);return d<w?a*Math.cos(d/w*Math.PI/2):0}
-return g(.16,.045,.16)+g(.28,.012,-.14)+g(.30,.016,1)+g(.325,.014,-.26)+g(.50,.075,.30)}
+function wave(u){
+  u=u-Math.floor(u);
+  function g(c,w,a){var d=Math.abs(u-c);return d<w?a*Math.cos(d/w*Math.PI/2):0}
+  return g(.16,.045,.16)+g(.28,.012,-.14)+g(.30,.016,1)+g(.325,.014,-.26)+g(.50,.075,.30);
+}
 function hue(i,tt){var p=PAL[E.pal]||PAL[0];return (p[i%p.length]+tt*E.hue)%360}
 var AC=null,humG=null;
-function audio(){if(AC||!E.sound)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();
-humG=AC.createGain();humG.gain.value=0;humG.connect(AC.destination);
-var o=AC.createOscillator();o.type="sawtooth";o.frequency.value=58;
-var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=180;
-o.connect(lp);lp.connect(humG);o.start();humG.gain.value=E.vol*.05}catch(e){AC=null}}
-function blip(){if(!AC||!E.sound)return;try{var o=AC.createOscillator(),g=AC.createGain();
-o.type="sine";o.frequency.value=1180;g.gain.value=0;o.connect(g);g.connect(AC.destination);
-var n=AC.currentTime;g.gain.linearRampToValueAtTime(E.vol*.16,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+.13);
-o.frequency.exponentialRampToValueAtTime(760,n+.12);o.start(n);o.stop(n+.15)}catch(e){}}
-function setSound(on){E.sound=on;var b=K.$("sndB");
-b.className="snd"+(on?"":" off");b.setAttribute("aria-pressed",String(on));
-b.innerHTML='<svg class="i"><use href="#'+(on?"i-sound":"i-mute")+'"/></svg><span>ECM '+(on?"ON":"OFF")+'</span>';
-if(on){audio();if(AC&&AC.state==="suspended")AC.resume();if(humG)humG.gain.value=E.vol*.05}else if(humG)humG.gain.value=0}
+function audio(){
+  if(AC||!E.sound)return;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    humG=AC.createGain();humG.gain.value=0;humG.connect(AC.destination);
+    var o=AC.createOscillator();o.type="sawtooth";o.frequency.value=58;
+    var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=180;
+    o.connect(lp);lp.connect(humG);o.start();
+    humG.gain.value=E.vol*.05;
+  }catch(e){AC=null}
+}
+function blip(){
+  if(!AC||!E.sound)return;
+  try{
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type="sine";o.frequency.value=1180;g.gain.value=0;
+    o.connect(g);g.connect(AC.destination);
+    var n=AC.currentTime;
+    g.gain.linearRampToValueAtTime(E.vol*.16,n+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,n+.13);
+    o.frequency.exponentialRampToValueAtTime(760,n+.12);
+    o.start(n);o.stop(n+.15);
+  }catch(e){}
+}
+function setSound(on){
+  E.sound=on;var b=K.$("sndB");
+  b.className="snd"+(on?"":" off");
+  b.setAttribute("aria-pressed",String(on));
+  b.innerHTML='<svg class="i"><use href="#'+(on?"i-sound":"i-mute")+'"/></svg><span>ECM '+(on?"ON":"OFF")+'</span>';
+  if(on){audio();if(AC&&AC.state==="suspended")AC.resume();if(humG)humG.gain.value=E.vol*.05}
+  else if(humG)humG.gain.value=0;
+}
 window.ECM_SETSOUND=setSound;window.ECM_AUDIO=audio;
-function loop(now){var dt=Math.min((now-t0)/1000,.05);t0=now;phase+=dt*E.speed*.55;
-cx.clearRect(0,0,W,H);
-var grd=cx.createLinearGradient(0,0,W,H);
-grd.addColorStop(0,"hsla("+hue(0,phase*8)+",85%,7%,1)");
-grd.addColorStop(.5,"rgba(5,7,12,1)");
-grd.addColorStop(1,"hsla("+hue(1,phase*8)+",80%,8%,1)");
-cx.fillStyle=grd;cx.fillRect(0,0,W,H);
-if(E.grid){cx.strokeStyle="rgba(30,48,80,.5)";cx.lineWidth=1;cx.beginPath();
-for(var x=0;x<W;x+=44){cx.moveTo(x,0);cx.lineTo(x,H)}
-for(var y=0;y<H;y+=44){cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke()}
-if(E.part){for(var i=0;i<Math.min(E.dens,parts.length);i++){var p=parts[i];
-p.x+=p.v*E.speed*1.4;if(p.x>W+4)p.x=-4;
-cx.fillStyle="hsla("+hue(i%3,phase*8)+",95%,68%,.34)";
-cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
-var n=Math.max(1,E.traces),span=H/(n+1);
-for(var k=0;k<n;k++){var base=span*(k+1),hu=hue(k,phase*8),am=E.amp*(1-k*.055);
-cx.save();cx.shadowBlur=E.glow;cx.shadowColor="hsla("+hu+",100%,60%,.9)";
-cx.strokeStyle="hsla("+hu+",100%,"+(k===0?66:58)+"%,"+(k===0?.98:.62)+")";
-cx.lineWidth=k===0?2.3:1.5;cx.beginPath();
-var step=Math.max(2,W/460);
-for(var px=0;px<=W;px+=step){var u=px/W*2.1-phase-k*.13,v=wave(u),yy=base-v*am;
-if(px===0)cx.moveTo(px,yy);else cx.lineTo(px,yy)}
-cx.stroke();cx.restore()}
-var b=Math.floor(phase*2.1);if(b!==lastBeat){lastBeat=b;beat=1;blip()}
-beat*=.9;cx.fillStyle="hsla("+hue(2,phase*8)+",100%,64%,"+(beat*.10)+")";cx.fillRect(0,0,W,H);
-requestAnimationFrame(loop)}
+function loop(now){
+  var dt=Math.min((now-t0)/1000,.05);t0=now;phase+=dt*E.speed*.55;
+  cx.clearRect(0,0,W,H);
+  var grd=cx.createLinearGradient(0,0,W,H);
+  grd.addColorStop(0,"hsla("+hue(0,phase*8)+",85%,7%,1)");
+  grd.addColorStop(.5,"rgba(5,7,12,1)");
+  grd.addColorStop(1,"hsla("+hue(1,phase*8)+",80%,8%,1)");
+  cx.fillStyle=grd;cx.fillRect(0,0,W,H);
+  if(E.grid){
+    cx.strokeStyle="rgba(30,48,80,.5)";cx.lineWidth=1;cx.beginPath();
+    for(var x=0;x<W;x+=44){cx.moveTo(x,0);cx.lineTo(x,H)}
+    for(var y=0;y<H;y+=44){cx.moveTo(0,y);cx.lineTo(W,y)}
+    cx.stroke();
+  }
+  if(E.part){
+    for(var i=0;i<Math.min(E.dens,parts.length);i++){
+      var p=parts[i];
+      p.x+=p.v*E.speed*1.4;if(p.x>W+4)p.x=-4;
+      cx.fillStyle="hsla("+hue(i%3,phase*8)+",95%,68%,.34)";
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();
+    }
+  }
+  var n=Math.max(1,E.traces),span=H/(n+1);
+  for(var k=0;k<n;k++){
+    var base=span*(k+1),hu=hue(k,phase*8),am=E.amp*(1-k*.055);
+    cx.save();cx.shadowBlur=E.glow;cx.shadowColor="hsla("+hu+",100%,60%,.9)";
+    cx.strokeStyle="hsla("+hu+",100%,"+(k===0?66:58)+"%,"+(k===0?.98:.62)+")";
+    cx.lineWidth=k===0?2.3:1.5;cx.beginPath();
+    var step=Math.max(2,W/460);
+    for(var px=0;px<=W;px+=step){
+      var u=px/W*2.1-phase-k*.13,v=wave(u),yy=base-v*am;
+      if(px===0)cx.moveTo(px,yy);else cx.lineTo(px,yy);
+    }
+    cx.stroke();cx.restore();
+  }
+  var b=Math.floor(phase*2.1);
+  if(b!==lastBeat){lastBeat=b;beat=1;blip()}
+  beat*=.9;
+  cx.fillStyle="hsla("+hue(2,phase*8)+",100%,64%,"+(beat*.10)+")";
+  cx.fillRect(0,0,W,H);
+  requestAnimationFrame(loop);
+}
 size();requestAnimationFrame(loop);
+
 function bind(){
-clearAdmin();
-var ap=K.$("admPwd"),af=K.$("admForm"),ae=K.$("admErr"),ag=K.$("admGo");
-function adminGo(ev){if(ev)ev.preventDefault();var v=((ap&&ap.value)||"").trim();
-if(v==="Kevin83600"){if(ae)ae.style.display="none";clearAdmin();audio();K.unlock("admin")}
-else{if(ae)ae.style.display="block";clearAdmin();if(ap)ap.focus()}}
-if(af)af.addEventListener("submit",adminGo,false);
-if(ag)ag.addEventListener("click",adminGo,false);
-if(ap){ap.addEventListener("keydown",function(e){if(e.key==="Enter")adminGo(e)},false);
-ap.addEventListener("focus",function(){if(ae)ae.style.display="none"},false)}
-var tf=K.$("tiersForm"),tp=K.$("tPwd");
-if(tf)tf.addEventListener("submit",function(ev){ev.preventDefault();audio();
-try{window.dispatchEvent(new CustomEvent("kf:tierlogin",{detail:{name:(K.$("tName").value||"").trim(),pwd:(tp.value||"").trim()}}))}catch(e){K.err(e.message)}},false);
-K.$("sndB").onclick=function(){setSound(!E.sound)};
-K.$("exitB").onclick=function(){K.lock()};
-var wb=K.$("wBack");if(wb)wb.onclick=function(){var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";clearAdmin()};
-var wa=K.$("wAdmin");if(wa)wa.onclick=function(){var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";clearAdmin();if(ap)ap.focus()};
-var bc=K.$("bFixCache");if(bc)bc.onclick=function(){K.repair()};
-window.addEventListener("pageshow",clearAdmin);
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&!K.role)clearAdmin()});
-setSound(true);K.paint();setTimeout(function(){if(!K.ready)K.paint()},4000);
-var st=Date.now();
-function load(src,cb){var s=document.createElement("script");s.src=src+"?k="+st;
-s.onload=function(){if(cb)cb()};
-s.onerror=function(){K.err("Échec de chargement de "+src);K.paint()};document.body.appendChild(s)}
-load("data.js",function(){load("app.js",function(){clearAdmin()})})}
+  clearAdmin();
+  var ap=K.$("admPwd"),af=K.$("admForm"),ae=K.$("admErr"),ag=K.$("admGo");
+  function adminGo(ev){
+    if(ev)ev.preventDefault();
+    var v=((ap&&ap.value)||"").trim();
+    if(v==="Kevin83600"){
+      if(ae)ae.style.display="none";clearAdmin();audio();K.unlock("admin");
+    }else{
+      if(ae)ae.style.display="block";clearAdmin();if(ap)ap.focus();
+    }
+  }
+  if(af)af.addEventListener("submit",adminGo,false);
+  if(ag)ag.addEventListener("click",adminGo,false);
+  if(ap){
+    ap.addEventListener("keydown",function(e){if(e.key==="Enter")adminGo(e)},false);
+    ap.addEventListener("focus",function(){if(ae)ae.style.display="none"},false);
+  }
+  var tf=K.$("tiersForm"),tp=K.$("tPwd");
+  if(tf)tf.addEventListener("submit",function(ev){
+    ev.preventDefault();audio();
+    try{window.dispatchEvent(new CustomEvent("kf:tierlogin",{detail:{name:(K.$("tName").value||"").trim(),pwd:(tp.value||"").trim()}}))}
+    catch(e){K.err(e.message)}
+  },false);
+  K.$("sndB").onclick=function(){setSound(!E.sound)};
+  K.$("exitB").onclick=function(){K.lock()};
+  var wb=K.$("wBack");if(wb)wb.onclick=function(){var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";clearAdmin()};
+  var wa=K.$("wAdmin");if(wa)wa.onclick=function(){var w=K.$("lWait"),c=K.$("lChoose");if(w)w.style.display="none";if(c)c.style.display="";clearAdmin();if(ap)ap.focus()};
+  var bc=K.$("bFixCache");if(bc)bc.onclick=function(){K.repair()};
+  window.addEventListener("pageshow",clearAdmin);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&!K.role)clearAdmin()});
+  setSound(true);
+  K.paint();
+  setTimeout(function(){if(!K.ready)K.paint()},4000);
+  var st=Date.now();
+  function load(src,cb){
+    var s=document.createElement("script");
+    s.src=src+"?k="+st;
+    s.onload=function(){if(cb)cb()};
+    s.onerror=function(){K.err("Échec de chargement de "+src);K.paint()};
+    document.body.appendChild(s);
+  }
+  load("data.js",function(){load("app.js",function(){clearAdmin()})});
+}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
 })();
 </script>
