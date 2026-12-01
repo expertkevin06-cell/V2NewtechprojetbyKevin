@@ -1,5 +1,5 @@
-/* KEV FUSION 2026 — service worker v27 : scripts toujours réseau, purge intégrale */
-const CACHE = "kevfusion26-v27";
+/* KEV FUSION 2026 — service worker v28 : scripts toujours réseau, purge intégrale */
+const CACHE = "kevfusion26-v28";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", e => {
@@ -13,7 +13,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
