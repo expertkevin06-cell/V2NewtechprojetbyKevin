@@ -1,4 +1,4 @@
-/* KEV FUSION 2026 - APP.JS v33 ASCII SAFE */
+/* KEV FUSION 2026 - APP.JS v34 REAL STRICT ASCII SAFE */
 (function(){
 "use strict";
 
@@ -285,24 +285,24 @@ function virts(e){
 var MISS={
 geely:["Geely","CN","EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV\nCoolray|Coolray|24|27|U|1.5 Turbo:177:JLH"],
 changan:["Changan","CN","CS75|CS75 Plus|24|27|E|1.5 Turbo:178,188:JLH\nUniK|Uni-K|24|27|W|1.5 PHEV:340:JLH:P"],
-aion:["GAC Aion","CN","AionY|Aion Y|24|27|E|Electrique:204@63.2:EV-AION:EV\nAionV|Aion V|23|27|E|Electrique:204@76.8:EV-AION:EV"],
+aion:["GAC Aion","CN","AionY|Aion Y|24|27|E|Electrique:204@63.2:EVAION:EV\nAionV|Aion V|23|27|E|Electrique:204@76.8:EVAION:EV"],
 denza:["Denza","CN","D9|D9|25|27|V|Electrique:313@103:BYD:EV"],
 liauto:["Li Auto","CN","L7|L7|24|27|W|1.5 EREV:449@42.8:RE-ROT:P"],
-maxus:["Maxus","CN","Euniq5|Euniq 5|21|27|M|Electrique:177@52.5:EV-MX5:EV"],
+maxus:["Maxus","CN","Euniq5|Euniq 5|21|27|M|Electrique:177@52.5:EVMX5:EV"],
 infiniti:["Infiniti","JP","Q50|Q50|17|22|B|2.0 Turbo:211:M274;3.0 V6:405:VR38\nQX50|QX50|18|27|E|2.0 Turbo:245,268:KR15"],
 alpina:["Alpina","DE","B3|B3|20|27|B|3.0 Biturbo:462,495:S58\nB4|B4|22|27|B|3.0 Biturbo:495,530:S58"],
 ineos:["Ineos","GB","Grenadier|Grenadier|23|27|W|3.0 Diesel:249,286:B57:D;3.0 Essence:360,405:B58"],
-acura:["Acura","JP","MDX|MDX|17|24|W|3.5 V6:294:2GR\nZDX|ZDX|24|27|J|Electrique:358@102:EV-ULT:EV"],
-rivian:["Rivian","US","R1T|R1T|24|27|P|Electrique:542@135:EV-RIV:EV\nR1S|R1S|24|27|J|Electrique:650@135:EV-RIV:EV"],
-wuling:["Wuling","CN","MiniEV|Mini EV|22|27|Y|Electrique:27@9.3:EV-WUL:EV"],
+acura:["Acura","JP","MDX|MDX|17|24|W|3.5 V6:294:2GR\nZDX|ZDX|24|27|J|Electrique:358@102:EVULT:EV"],
+rivian:["Rivian","US","R1T|R1T|24|27|P|Electrique:542@135:EVRIV:EV\nR1S|R1S|24|27|J|Electrique:650@135:EVRIV:EV"],
+wuling:["Wuling","CN","MiniEV|Mini EV|22|27|Y|Electrique:27@9.3:EVWUL:EV"],
 exeed:["Exeed","CN","TXL|TXL|24|27|W|1.6 T-GDi:186:SQR"],
 jetour:["Jetour","CN","Dashing|Dashing|24|27|E|1.6 T-GDi:186:SQR"]
 };
 
 var MISSMODELS={
-peugeot:"108|108|14|21|Y|1.0 VTi:68,72:1KR;1.2 PureTech:82:EB2\niOn|iOn|10|21|Y|Electrique:67@16:EV-ION:EV",
-renault:"Twizy|Twizy|12|24|Q|Electrique:17@6.1:EV-TWZ:EV\nWind|Wind|10|13|R|1.2 Turbo:100:D4F",
-citroen:"C-Zero|C-Zero|10|21|Y|Electrique:67@16:EV-ION:EV\nC8|C8|06|14|V|2.0 HDi:136,163:DW10:D",
+peugeot:"108|108|14|21|Y|1.0 VTi:68,72:1KR;1.2 PureTech:82:EB2\niOn|iOn|10|21|Y|Electrique:67@16:EVION:EV",
+renault:"Twizy|Twizy|12|24|Q|Electrique:17@6.1:EVTWZ:EV\nWind|Wind|10|13|R|1.2 Turbo:100:D4F",
+citroen:"C-Zero|C-Zero|10|21|Y|Electrique:67@16:EVION:EV\nC8|C8|06|14|V|2.0 HDi:136,163:DW10:D",
 volkswagen:"Fox|Fox|06|11|Y|1.2:55,60:CHY\nEos|Eos|06|15|R|1.4 TSI:122,160:CZC",
 mercedes:"SLK|SLK|06|20|R|1.8:156,184:M271;2.0:211,245:M274",
 toyota:"iQ|iQ|09|15|Y|1.0:68,72:1KR",
@@ -314,7 +314,7 @@ mg:"MG6|MG6|11|27|K|1.8 Turbo:160:18K4G"
 
 var EXTEND={
 "skoda":{
-"elroq":"Elroq|Elroq|24|27|J|Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV;Electrique:300@77:APP:EV",
+"elroq":"Elroq|Elroq|24|27|J|Electrique:170@59:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV",
 "enyaq":"Enyaq|Enyaq|21|27|J|Electrique:180@52:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
 "epiq":"Epiq|Epiq|26|27|J|Electrique:170@52:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV",
 "kamiq":"Kamiq|Kamiq|19|27|U|1.0 TSI:90,110,115:DLS;1.5 TSI:150:DPCA",
@@ -403,9 +403,9 @@ var EXTEND={
 },
 "volvo":{
 "ex30":"EX30|EX30|23|27|J|Electrique:272@51:SEA:EV;Electrique:272@69:SEA:EV;Electrique:428@69:SEA:EV",
-"ex90":"EX90|EX90|24|27|J|Electrique:408@111:EV-EX9:EV;Electrique:517@111:EV-EX9:EV;Electrique:740@111:EV-EX9:EV",
-"xc40":"XC40|XC40|17|27|E|1.5 T3:163:B3154;2.0 T4:190:B4204;2.0 B4:197:B4204:H;2.0 B5:250:B4204:H;Electrique:231@69:EV-EX4:EV;Electrique:408@82:EV-EX4:EV",
-"c40":"C40|C40 Recharge|22|27|J|Electrique:231@69:EV-EX4:EV;Electrique:408@82:EV-EX4:EV",
+"ex90":"EX90|EX90|24|27|J|Electrique:408@111:EVEX9:EV;Electrique:517@111:EVEX9:EV;Electrique:740@111:EVEX9:EV",
+"xc40":"XC40|XC40|17|27|E|1.5 T3:163:B3154;2.0 T4:190:B4204;2.0 B4:197:B4204:H;2.0 B5:250:B4204:H;Electrique:231@69:EVEX4:EV;Electrique:408@82:EVEX4:EV",
+"c40":"C40|C40 Recharge|22|27|J|Electrique:231@69:EVEX4:EV;Electrique:408@82:EVEX4:EV",
 "xc60":"XC60|XC60|17|27|E|2.0 T5:250:B4204;2.0 T6:300:B4204;2.0 B5:250:B4204:H;2.0 T8 PHEV:390,455:B4204:P",
 "xc90":"XC90|XC90|14|27|V|2.0 T6:300:B4204;2.0 T8 PHEV:405,455:B4204:P;3.0 T6:320:B6304"
 },
@@ -428,7 +428,7 @@ var EXTEND={
 "captur":"Captur|Captur|20|27|U|1.0 TCe:90,100:H4D;1.3 TCe:130,155:H5H;1.6 E-Tech PHEV:160:H4M:P"
 },
 "citroen":{
-"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:156@54:STLA:EV",
+"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:118@41.3:STLA:EV:24-27",
 "c4":"C4|C4|20|27|C|1.2 PureTech:100,130:EB2;1.5 BlueHDi:130:DV5;Electrique:156@54:STLA:EV",
 "c5x":"C5X|C5 X|22|27|H|1.2 PureTech:130:EB2;1.6 HYBRID:180,225:EP6:H;1.6 PHEV:225:EP6:P",
 "jumpy":"Jumpy|Jumpy|20|27|L|Electrique:136@50:ZKX:EV;Electrique:136@75:ZKX:EV"
@@ -454,7 +454,7 @@ var EXTEND={
 "yaris":"Yaris|Yaris|20|27|Y|1.0:72:X1KR;1.5 Hybrid:116,130:M15A:H",
 "corolla":"Corolla|Corolla|19|27|C|1.2:116:X8NR;1.8 Hybrid:122,140:M15A:H;2.0 Hybrid:184:M20A:H",
 "rav4":"RAV4|RAV4|18|27|E|2.0:175:M20A;2.5 Hybrid:218,222:A25A:H;2.5 PHEV:304,306:A25A:P",
-"bz4x":"BZ4X|bZ4X|22|27|J|Electrique:204@71.6:EV-BZ:EV;Electrique:218@72.8:EV-BZ:EV;Electrique:338@72.8:EV-BZ:EV",
+"bz4x":"BZ4X|bZ4X|22|27|J|Electrique:204@71.6:EVBZ:EV;Electrique:218@72.8:EVBZ:EV;Electrique:338@72.8:EVBZ:EV",
 "chr":"CHR|C-HR|17|27|U|1.2:116:X8NR;1.8 Hybrid:122:M15A:H;2.0 Hybrid:184:M20A:H"
 },
 "lexus":{
@@ -480,7 +480,7 @@ var EXTEND={
 "cx60":"CX60|CX-60|22|27|J|3.3 Inline-6:277,327:LV6;3.3 PHEV:346:LV6:P"
 },
 "subaru":{
-"solterra":"Solterra|Solterra|22|27|J|Electrique:218@71.6:EV-BZ:EV",
+"solterra":"Solterra|Solterra|22|27|J|Electrique:218@71.6:EVBZ:EV",
 "forester":"Forester|Forester|18|27|E|2.0:150:FB20;2.5:182:FB25;2.0 e-BOXER:150:FB20:H"
 },
 "polestar":{
@@ -579,94 +579,13 @@ var EXTEND={
 }
 };
 
-var LADDER={
-EB2:[75,82,100,110,130,155],
-EB2LTEDH:[100,136,145,156],
-DV5:[100,110,120,130],
-DV6:[75,90,100,110,112,120],
-DW10:[120,130,145,150,160,163,177,180],
-EP6:[150,156,163,175,180,200,208,225,250,270],
-DKL:[95,110,115],
-DPC:[130,150],
-DUV:[130,150],
-DSU:[115,150,200],
-DTU:[150,193],
-CZP:[190,220,230,245,265,280,300,310],
-B38:[102,136,140,156],
-B48:[156,178,184,192,204,245,252,258,306],
-B58:[340,374,381,387],
-B47:[116,143,150,177,190,211],
-B57:[265,286,298,300,340],
-M282:[136,163],
-M254:[170,190,204,258],
-OM654:[150,163,190,194,197,200,220,265],
-M15A:[116,125,130],
-M20A:[170,184,196,197,199],
-A25A:[218,222,236,240,244,306,309,320,342],
-G3L:[90,100,110,120],
-G4FT:[150,180,198],
-G4LE:[141,183,215,230],
-D4FE:[115,136],
-B3CA:[100,125,140,200],
-B7JA:[125,155],
-BKF:[105,130,170,185],
-K9K:[75,85,90,95,106,110,115],
-H5H:[115,130,140,150,155,160],
-H4M:[140,145,155],
-GME:[200,268,280],
-SQR:[147,156,185,186],
-K4M:[105,110,115],
-TU5:[90,110,120],
-APP:[150,170,180,204,229,231,258,286,299,325,340,408,544,650],
-PPE:[245,292,300,360,388,408,490,503,517,544,646],
-J1:[408,435,476,530,544,598,646,680,761,820,925],
-GEN5:[204,231,272,286,313,326,340,385,389,408,523,544,601,619],
-EM16:[150,170,229],
-EM17:[170,204,229,231,325,385,435,508],
-EM21:[229,325,585,650],
-EM23:[315,435,508,640],
-EVA:[204,245,272,292,333,340,360,408,453,523,544,601,670],
-ZKX:[113,136,156],
-STLA:[156,210,229,230,268,320,354],
-X3D3:[283,299,351,440,460,498,510,534],
-X1KR:[68,72],
-X8NR:[116],
-X4A91:[105],
-X4B40:[163,181],
-X4A30:[225,228,300],
-X190A:[85],
-SEA:[150,170,204,218,245,272,313,358,408,428,435,517,542,601,740],
-BYD:[95,150,176,197,204,218,231,245,313,324,385,530,544,670,707],
-EVR5:[95,122,150],
-EVR4:[90,120],
-APP550:[286,340,395],
-ML:[204,258,340,408,449,544,601,612],
-EVRIV:[542,650,700,800],
-EVWUL:[27,41],
-EVION:[67],
-EVTWZ:[17],
-EVMX:[145,170],
-EVULT:[245,358,408,544],
-EVEX4:[231,408],
-EVEX9:[408,517,740],
-EVLP:[156,204,218],
-EVXP:[267,276,290,358,385,473],
-EVNIO:[435,490,645],
-EVORA:[143,204],
-EVVF:[204,260,349,402],
-EVZS:[143,176],
-EVMG4:[170,204,245,435],
-EVMG5:[156,170],
-EVLX:[204,309],
-EVARI:[215,302,394],
-EVLEAF:[109,150,218],
-EVBZ:[204,218,338],
-EVP2:[231,299,408],
-EVP3:[290,367,489],
-EVLUC:[480,620,1050],
-EVAION:[204],
-EVMX5:[177]
-};
+var LADDER={};
+var USE_LADDER=false;
+
+var BLOCK_REAL=[
+["skoda","elroq",300,""],
+["citroen","c3",156,"Electrique"]
+];
 
 var REVK={
 EB2:["Courroie distribution humide",180000,100000,120,72],
@@ -691,7 +610,7 @@ H5F:["Vidange huile filtre",30000,15000,24,12],
 EA888:["Controle chaine tendeur",0,120000,0,96]
 };
 
-var LS={db:"kf.db.v33",aux:"kf.aux.v33",acc:"kf.acc.v33",nf:"kf.nf.v33",pw:"kf.pw.v33",ses:"kf.ses.v33"};
+var LS={db:"kf.db.v34",aux:"kf.aux.v34",acc:"kf.acc.v34",nf:"kf.nf.v34",pw:"kf.pw.v34",ses:"kf.ses.v34"};
 var ADMIN_CODE="Kevin83600";
 var TIER_DEFAULT="Expert83";
 
@@ -745,11 +664,6 @@ function findModel(b,cands){
   return null;
 }
 
-function ladderKey(code){
-  var c=String(code||"").toUpperCase();
-  return /^[0-9]/.test(c)?"X"+c:c;
-}
-
 function reindex(){
   EIX={all:[],byBrand:{},byFam:{},byModel:{}};
   CAT.forEach(function(b){
@@ -797,11 +711,11 @@ function reindex(){
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:33});}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:34,strict:true});}
 function persist(){if(saveDB()){return true;}toast("Stockage sature - donnees en memoire","wa");return false;}
 function loadDB(){
   var d=lsGet(LS.db,null);
-  if(d&&d.v===33&&d.cat&&d.cat.length){
+  if(d&&d.v===34&&d.strict===true&&d.cat&&d.cat.length){
     CAT=d.cat;FAULTS=d.faults||[];REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];
     UPDMETA=Object.assign({last:0,lastMaint:0,auto:true},d.meta||{});
     return true;
@@ -1816,6 +1730,206 @@ function renderViews(){
   });
 }
 
+function seenEngineKey(e){
+  var s=spec(e);
+  return String(e.brand||"").toLowerCase()+"|"+
+         String(e.model||"").toLowerCase()+"|"+
+         String(e.gk||e.famKey||"").toLowerCase()+"|"+
+         String(Number(e.hp)||0)+"|"+
+         String(e.code||"").toUpperCase()+"|"+
+         String(s.kwh||"");
+}
+
+function isBlockedEngine(e){
+  var b=String(e.brand||"").toLowerCase();
+  var m=String(e.model||"").toLowerCase();
+  var hp=Number(e.hp)||0;
+  var fam=norm(e.fam||e.gk||"");
+
+  for(var i=0;i<BLOCK_REAL.length;i++){
+    var x=BLOCK_REAL[i];
+
+    if(String(x[0]||"").toLowerCase()!==b){continue;}
+    if(String(x[1]||"").toLowerCase()!==m){continue;}
+    if(x[2]&&Number(x[2])!==hp){continue;}
+
+    if(x[3]){
+      var f=norm(x[3]);
+      if(f!==fam&&fam.indexOf(f)<0&&f.indexOf(fam)<0){continue;}
+    }
+
+    return true;
+  }
+
+  return false;
+}
+
+function normalizeEngineForModel(m,e,idx){
+  e.brand=m.brand;
+  e.brandName=m.brandName;
+  e.model=m.id;
+  e.modelName=m.name;
+  e.seg=m.seg;
+  e.my0=Number(m.y0)||2006;
+  e.my1=Number(m.y1)||2027;
+
+  e.y0=Math.max(Number(e.y0)||e.my0,e.my0);
+  e.y1=Math.min(Number(e.y1)||e.my1,e.my1);
+  if(e.y1<e.y0){e.y1=e.y0;}
+
+  var s=spec(e);
+  e.gk=String(e.famKey||slug(e.fam||""))+(s.ev?"|"+(s.kwh||""):"");
+  e.disp=s.ev?s.kwh:s.disp;
+  e.key=String(e.brand)+"/"+String(e.model)+"/"+String(e.famKey||slug(e.fam||""))+"/"+String(Number(e.hp)||0)+"/"+String(idx||0);
+
+  return e;
+}
+
+function addRealEngine(m,e,seen){
+  if(!m||!e){return false;}
+
+  e.hp=Number(e.hp)||0;
+  if(e.hp<=0){return false;}
+
+  if(!FUEL[e.fuel]){e.fuel="E";}
+
+  normalizeEngineForModel(m,e,m.engines.length);
+
+  if(isBlockedEngine(e)){return false;}
+
+  var k=seenEngineKey(e);
+  if(seen[k]){return false;}
+
+  seen[k]=1;
+  m.engines.push(e);
+  return true;
+}
+
+function addParsedModelToBrand(b,line,r,seen){
+  var mo=parseLine(b,line);
+  if(!mo||!mo.engines||!mo.engines.length){return 0;}
+
+  var target=null;
+  for(var i=0;i<b.models.length;i++){
+    var x=b.models[i];
+    if(
+      x.id===mo.id||
+      slug(x.id)===slug(mo.id)||
+      norm(x.name)===norm(mo.name)
+    ){
+      target=x;
+      break;
+    }
+  }
+
+  var parsed=mo.engines.slice();
+
+  if(!target){
+    target=mo;
+    target.engines=[];
+    b.models.push(target);
+    r.models++;
+  }
+
+  var n=0;
+  parsed.forEach(function(e){
+    if(addRealEngine(target,e,seen)){n++;}
+  });
+
+  r.engines+=n;
+  return n;
+}
+
+function discover(){
+  var r={brands:0,models:0,engines:0};
+  var seen={};
+
+  CAT.forEach(function(b){
+    b.models.forEach(function(m){
+      m.engines.forEach(function(e){
+        seen[seenEngineKey(e)]=1;
+      });
+    });
+  });
+
+  Object.keys(MISS).forEach(function(bid){
+    if(B(bid)){return;}
+
+    var arr=MISS[bid];
+    var b={id:bid,name:arr[0],country:arr[1],models:[]};
+
+    String(arr[2]).split("\n")
+      .map(function(l){return l.trim();})
+      .filter(Boolean)
+      .forEach(function(l){
+        addParsedModelToBrand(b,l,r,seen);
+      });
+
+    if(b.models.length){
+      CAT.push(b);
+      r.brands++;
+    }
+  });
+
+  Object.keys(MISSMODELS).forEach(function(bid){
+    var b=B(bid);
+    if(!b){return;}
+
+    String(MISSMODELS[bid]).split("\n")
+      .map(function(l){return l.trim();})
+      .filter(Boolean)
+      .forEach(function(l){
+        addParsedModelToBrand(b,l,r,seen);
+      });
+  });
+
+  Object.keys(EXTEND).forEach(function(bid){
+    var b=B(bid);
+    if(!b){return;}
+
+    var ext=EXTEND[bid];
+    Object.keys(ext).forEach(function(key){
+      addParsedModelToBrand(b,String(ext[key]),r,seen);
+    });
+  });
+
+  CAT.forEach(function(b){
+    b.models.forEach(function(m){
+      m.engines=m.engines.filter(function(e){
+        return e&&
+          Number(e.hp)>0&&
+          FUEL[e.fuel]&&
+          Number(e.y0)<=Number(e.y1)&&
+          !isBlockedEngine(e);
+      });
+
+      m.engines.sort(function(a,c){
+        return (Number(a.hp)||0)-(Number(c.hp)||0)||
+          norm(a.fam||"").localeCompare(norm(c.fam||""));
+      });
+
+      m.engines.forEach(function(e,i){
+        normalizeEngineForModel(m,e,i);
+      });
+
+      var seen2={};
+      m.engines=m.engines.filter(function(e){
+        var k=seenEngineKey(e);
+        if(seen2[k]){return false;}
+        seen2[k]=1;
+        return true;
+      });
+    });
+
+    b.models=b.models.filter(function(m){
+      return m&&m.engines&&m.engines.length>0;
+    });
+  });
+
+  reindex();
+  return r;
+}
+
 function scanGaps(){
   GAPS=[];
   Object.keys(MISS).forEach(function(bid){
@@ -2043,7 +2157,8 @@ function audit(){
     ["Couverture domaines",Object.keys(cov).length===DOM.length,Object.keys(cov).length+"/"+DOM.length],
     ["Intervalles revises",rv.length>20,nf(rv.length)+" revisions km + mois"],
     ["Dictionnaire DTC",Object.keys(DTC).length>50,Object.keys(DTC).length+" definitions"],
-    ["Recherche sans accent",norm("Skoda")==="skoda"&&norm("Citroen")==="citroen","Skoda -> skoda"]
+    ["Recherche sans accent",norm("Skoda")==="skoda"&&norm("Citroen")==="citroen","Skoda -> skoda"],
+    ["Mode reel strict",USE_LADDER===false&&Object.keys(LADDER).length===0,"aucune puissance auto-inventee"]
   ];
   var bad=iss.filter(function(i){return i.sev==="ba";}).length;
   var warn=iss.filter(function(i){return i.sev==="wa";}).length;
@@ -2532,7 +2647,7 @@ function importFile(file){
 
 function exportDB(){
   if(!canW()){toast("Export reserve a l'administrateur","ba");return;}
-  var p={app:"KEV FUSION 2026",version:33,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),
+  var p={app:"KEV FUSION 2026",version:34,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
     integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
     domains:DOM.map(function(d){return {id:d[0],name:d[1]};}),
     cat:CAT,faults:FAULTS,protocols:rules(null),
@@ -2543,101 +2658,6 @@ function exportDB(){
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
   toast("Export complet telecharge","ok");
-}
-
-function discover(){
-  var r={brands:0,models:0,engines:0};
-
-  Object.keys(MISS).forEach(function(bid){
-    if(B(bid)){return;}
-    var m=MISS[bid];
-    var b={id:bid,name:m[0],country:m[1],models:[]};
-    String(m[2]).split("\n").map(function(l){return l.trim();}).filter(Boolean).forEach(function(l){
-      var mo=parseLine(b,l);
-      if(mo&&mo.engines.length){b.models.push(mo);}
-    });
-    if(b.models.length){
-      CAT.push(b);r.brands++;
-      r.models+=b.models.length;
-      r.engines+=b.models.reduce(function(a,x){return a+x.engines.length;},0);
-    }
-  });
-
-  Object.keys(MISSMODELS).forEach(function(bid){
-    var b=B(bid);
-    if(!b){return;}
-    MISSMODELS[bid].split("\n").forEach(function(l){
-      var id=l.split("|")[0];
-      if(M(bid,id)){return;}
-      var mo=parseLine(b,l);
-      if(mo){b.models.push(mo);r.models++;r.engines+=mo.engines.length;}
-    });
-  });
-
-  Object.keys(EXTEND).forEach(function(bid){
-    var b=B(bid);
-    if(!b){return;}
-    var ext=EXTEND[bid];
-    Object.keys(ext).forEach(function(key){
-      var line=ext[key];
-      var tmp=parseLine(b,line);
-      if(!tmp||!tmp.engines.length){return;}
-      var m=findModel(b,[key,tmp.id,tmp.name]);
-      if(!m){
-        b.models.push(tmp);
-        r.models++;
-        r.engines+=tmp.engines.length;
-      }else{
-        tmp.engines.forEach(function(ne){
-          var exists=m.engines.some(function(ex){
-            return ex.hp===ne.hp&&ex.gk===ne.gk;
-          });
-          if(!exists){
-            ne.model=m.id;
-            ne.modelName=m.name;
-            ne.brand=b.id;
-            ne.brandName=b.name;
-            ne.seg=m.seg;
-            ne.my0=m.y0;
-            ne.my1=m.y1;
-            ne.y0=Math.max(ne.y0,m.y0);
-            ne.y1=Math.min(ne.y1,m.y1);
-            ne.key=b.id+"/"+m.id+"/"+slug(ne.fam)+"/"+ne.hp+"/"+m.engines.length;
-            var sp=spec(ne);
-            ne.gk=ne.famKey+(sp.ev?"|"+(sp.kwh||""):"");
-            ne.disp=sp.ev?sp.kwh:sp.disp;
-            m.engines.push(ne);
-            r.engines++;
-          }
-        });
-      }
-    });
-  });
-
-  CAT.forEach(function(b){
-    b.models.forEach(function(m){
-      var have={};
-      m.engines.forEach(function(e){
-        var lc=ladderKey(e.code);
-        Object.keys(LADDER).forEach(function(k){
-          if(lc.indexOf(k)===0){
-            if(!have[k]){have[k]=[];}
-            have[k].push(e);
-          }
-        });
-      });
-      Object.keys(have).forEach(function(k){
-        var ref=have[k][0],hps=have[k].map(function(e){return e.hp;});
-        LADDER[k].forEach(function(hp){
-          if(hps.indexOf(hp)>=0){return;}
-          if(addEngTo(m,b,ref.fam,hp,ref.code,ref.fuel,ref.y0,ref.y1,ref.tech,ref.disp)==="add"){r.engines++;}
-        });
-      });
-    });
-  });
-
-  reindex();
-  return r;
 }
 
 function maintain(){
@@ -2657,8 +2677,8 @@ function maintain(){
     var fams={};
     (EIX.byBrand[b.id]||[]).forEach(function(e){fams[e.famKey]=e;});
     Object.keys(fams).forEach(function(fk){
-      var lc=ladderKey(fams[fk].code),kk=null;
-      Object.keys(REVK).forEach(function(k){if(lc.indexOf(k)===0){kk=k;}});
+      var c=String(fams[fk].code||"").toUpperCase(),kk=null;
+      Object.keys(REVK).forEach(function(k){if(c.indexOf(k)===0){kk=k;}});
       if(!kk){return;}
       var id="GEN-R-"+b.id+"-"+kk;
       if(rids[id]){return;}
@@ -2977,6 +2997,12 @@ function selfCheck(){
   add(!!AUDIT,"Audit integrite",AUDIT?AUDIT.score+"% "+AUDIT.bad+" bloquante(s)":"");
   add(!!$("v-gap"),"Recherche de lacunes",GAPS.length+" detectee(s)");
   add(!!sa&&sa.ok,"Audit source ASCII",sa?(sa.ok?"0 ligne problematique":sa.total+" ligne(s) problematique(s)"):"audit non execute",!sa||!sa.ok);
+  add(
+    USE_LADDER===false&&Object.keys(LADDER).length===0,
+    "Mode reel strict",
+    "aucune puissance auto-inventee",
+    USE_LADDER||Object.keys(LADDER).length>0
+  );
   add((K.errors||[]).length===0,"Aucune erreur JS",(K.errors||[]).length?(K.errors||[]).slice(-3).join(" | "):"ok",(K.errors||[]).length>0);
   return L;
 }
@@ -3218,7 +3244,10 @@ function bind(){
     var v=($("pwNew").value||"").trim();
     if(v.length<5){toast("Mot de passe trop court (min. 5 caracteres)","wa");return;}
     try{localStorage.setItem(LS.pw,v);}catch(e){toast("Stockage indisponible","ba");return;}
-    window.__pwSeen=v;$("pwNew").value="";$("pwCur").value=v;ping();
+    window.__pwSeen=v;
+    var pn=$("pwNew");if(pn){pn.value="";}
+    var pc=$("pwCur");if(pc){pc.value=v;}
+    ping();
     notify("pw","Mot de passe tiers modifie par l'administrateur","application immediate");
     renderTiers();K.set(selfCheck());
     toast("Mot de passe tiers applique en temps reel","te");
@@ -3263,7 +3292,7 @@ function bind(){
     }
     if(e.altKey&&(e.key==="r"||e.key==="R")){e.preventDefault();newSearch();}
     if(e.altKey&&(e.key==="u"||e.key==="U")){e.preventDefault();if(canW()){runUpdate(false);}}
-    if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();var q=$("q");if(q){q.focus();}}
+    if(e.key==="/"&&!/input|textarea|select/i.test((document.activeElement&&document.activeElement.tagName)||"")){e.preventDefault();var q=$("q");if(q){q.focus();}}
   });
 
   var af=$("afDom");
@@ -3323,7 +3352,10 @@ function bind(){
       oldKm:+$("arOK").value||0,newKm:+$("arNK").value||0,oldMo:+$("arOM").value||0,newMo:+$("arNM").value||0,
       src:$("arS").value.trim(),note:$("arN").value.trim(),y0:2006,y1:2027});
     persist();audit();renderAll();e.target.reset();
-    $("arOK").value=240000;$("arNK").value=160000;$("arOM").value=120;$("arNM").value=96;
+    var arOK=$("arOK");if(arOK){arOK.value=240000;}
+    var arNK=$("arNK");if(arNK){arNK.value=160000;}
+    var arOM=$("arOM");if(arOM){arOM.value=120;}
+    var arNM=$("arNM");if(arNM){arNM.value=96;}
     toast("Intervalle revise enregistre","ok",undo);
   };}
 
