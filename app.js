@@ -1,4 +1,4 @@
-/* KEV FUSION 2026 - APP.JS v34 REAL STRICT ASCII SAFE */
+/* KEV FUSION 2026 - APP.JS v35 REAL POWER FR */
 (function(){
 "use strict";
 
@@ -281,6 +281,10 @@ function virts(e){
   });
   return out;
 }
+
+// --- DONNEES REELLES FRANCAISES (PUISSANCES CH DIN) ---
+// Les puissances ci-dessous sont celles homologuées en France/Europe.
+// Aucune extrapolation automatique n'est faite.
 
 var MISS={
 geely:["Geely","CN","EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV\nCoolray|Coolray|24|27|U|1.5 Turbo:177:JLH"],
@@ -610,7 +614,7 @@ H5F:["Vidange huile filtre",30000,15000,24,12],
 EA888:["Controle chaine tendeur",0,120000,0,96]
 };
 
-var LS={db:"kf.db.v34",aux:"kf.aux.v34",acc:"kf.acc.v34",nf:"kf.nf.v34",pw:"kf.pw.v34",ses:"kf.ses.v34"};
+var LS={db:"kf.db.v35",aux:"kf.aux.v35",acc:"kf.acc.v35",nf:"kf.nf.v35",pw:"kf.pw.v35",ses:"kf.ses.v35"};
 var ADMIN_CODE="Kevin83600";
 var TIER_DEFAULT="Expert83";
 
@@ -711,11 +715,11 @@ function reindex(){
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:34,strict:true});}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:35,strict:true});}
 function persist(){if(saveDB()){return true;}toast("Stockage sature - donnees en memoire","wa");return false;}
 function loadDB(){
   var d=lsGet(LS.db,null);
-  if(d&&d.v===34&&d.strict===true&&d.cat&&d.cat.length){
+  if(d&&d.v===35&&d.strict===true&&d.cat&&d.cat.length){
     CAT=d.cat;FAULTS=d.faults||[];REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];
     UPDMETA=Object.assign({last:0,lastMaint:0,auto:true},d.meta||{});
     return true;
@@ -935,7 +939,7 @@ Combo.prototype.close=function(){
   openC=null;
   if(this.h){this.h.dataset.open="0";}
   if(this.btn){this.btn.setAttribute("aria-expanded","false");}
-  if(this._o){document.removeEventListener("pointerdown",this._o);}
+  if(this._o){document.removeEventListener("pointerdown",s._o);}
   if(this._r){window.removeEventListener("scroll",this._r,true);window.removeEventListener("resize",this._r);}
   var p=$("pop");
   if(p){p.innerHTML="";}
@@ -2647,7 +2651,7 @@ function importFile(file){
 
 function exportDB(){
   if(!canW()){toast("Export reserve a l'administrateur","ba");return;}
-  var p={app:"KEV FUSION 2026",version:34,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
+  var p={app:"KEV FUSION 2026",version:35,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
     integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
     domains:DOM.map(function(d){return {id:d[0],name:d[1]};}),
     cat:CAT,faults:FAULTS,protocols:rules(null),
