@@ -560,9 +560,12 @@ td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
 <div id="aChecks" style="display:flex;flex-direction:column;gap:7px"></div><div id="aIssues" style="margin-top:13px"></div></div></section>
 
 <section class="vw" id="v-adm">
-<div class="pn pd" style="border-color:rgba(43,255,136,.35);margin-bottom:12px">
-<div class="sh"><div class="si k-gr"><svg class="i"><use href="#i-unlock"/></svg></div><div><h2>Tableau de bord administrateur</h2><div class="sb">Session expire à <b id="admExp" class="mo">—</b></div></div><span class="sp"></span><button class="bt r" id="bLock" type="button"><svg class="i"><use href="#i-lock"/></svg>Verrouiller</button></div>
-<div class="g4" id="admStats"></div></div>
+<div class="pn pd" style="margin-bottom:12px;border-color:rgba(255,45,155,.32)">
+<div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Mises à jour de la mégabase</h2><div class="sb" id="updSub">Manuelle admin · automatique 30 j (base) et 15 j (entretien + découvertes) · diffusion aux tiers</div></div><span class="sp"></span>
+<button class="tw" id="tgAuto" type="button" aria-pressed="true"><span class="k"></span>Auto</button>
+<button class="bt m" id="bUpdMan" type="button"><svg class="i"><use href="#i-cloud"/></svg>Mise à jour manuelle</button>
+<button class="bt t" id="bCast" type="button"><svg class="i"><use href="#i-send"/></svg>Diffuser aux tiers</button></div>
+<div class="g4" id="updStats" style="margin-bottom:12px"></div><div id="updLog" style="display:flex;flex-direction:column;gap:6px"></div></div>
 
 <div class="pn pd" style="margin-bottom:12px;border-color:rgba(0,255,200,.34)">
 <div class="sh"><div class="si k-te"><svg class="i"><use href="#i-users"/></svg></div><div><h2>Gestion des tiers</h2><div class="sb" id="tiersSub">Demandes d'accès · autorisation et révocation en temps réel</div></div><span class="sp"></span>
