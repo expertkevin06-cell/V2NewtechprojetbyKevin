@@ -1,0 +1,35 @@
+{
+  "name": "KEV FUSION 2026 — Mégabase diagnostic expert",
+  "short_name": "KEV FUSION",
+  "description": "Banc de diagnostic automobile expert 2006→2027 : mégabase marques/modèles/motorisations corrélées, pannes connues, campagnes, rappels, TSB, plans d'entretien réels, recherche de lacunes et tableau de bord administrateur.",
+  "id": "/kev-fusion-2026/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#05070C",
+  "theme_color": "#05070C",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%2305070C'/%3E%3Cpath d='M272 80 128 288h96l-16 144 160-224h-96z' fill='%2300E5FF'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2305070C'/%3E%3Cpath d='M288 128 176 288h72l-12 112 128-176h-72z' fill='%2300E5FF'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Diagnostic expert", "url": "./index.html#diag" },
+    { "name": "Recherche de lacunes", "url": "./index.html#gap" },
+    { "name": "Tableau de bord admin", "url": "./index.html#adm" }
+  ]
+}
