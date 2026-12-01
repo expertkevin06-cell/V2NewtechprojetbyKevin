@@ -1,5 +1,5 @@
-/* KEV FUSION 2026 — service worker : scripts toujours réseau, purge intégrale */
-const CACHE = "kevfusion26-v25";
+/* KEV FUSION 2026 — service worker v27 : scripts toujours réseau, purge intégrale */
+const CACHE = "kevfusion26-v27";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", e => {
