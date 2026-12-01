@@ -1,4 +1,4 @@
-/* ═══ KEV FUSION 2026 — MOTEUR COMPLET ═══ */
+/* ═══ KEV FUSION 2026 — MOTEUR ═══ */
 (function(){
 "use strict";
 var K=window.KF,E=window.ECM,D=window.KFD;
@@ -118,7 +118,7 @@ infiniti:["Infiniti","JP","Q30|Q30|17|20|K|1.6 Turbo:122,156:M270;2.0 Turbo:211:
 alpina:["Alpina","DE","B3|B3|20|27|B|3.0 Biturbo:462,495:S58\nB4|B4|21|27|X|3.0 Biturbo:495:S58\nXD3|XD3|18|27|W|3.0 Diesel:388,408:B57:D"],
 ineos:["Ineos","GB","Grenadier|Grenadier|23|27|W|3.0 Diesel:249,286:B57:D;3.0 Essence:360,405:B58\nQuartermaster|Quartermaster|24|27|P|3.0 Diesel:249,286:B57:D"],
 acura:["Acura","JP","MDX|MDX|17|24|W|3.5 V6:294:2GR;3.0 Type S:360:J30\nZDX|ZDX|24|27|J|Électrique:358@102,500@102:EV-ULT:EV"],
-buick:["Buick","US","EncoreGX|Encore GX|20|26|U|1.3 Turbo:155:A13\nElectraE5|Electra E5|24|27|J|Électrique:245@68:EV-ULT:EV"],
+buick:["Buick","US","EncoreGX|Encore GX|20|26|U|1.3 Turbo:155:A14\nElectraE5|Electra E5|24|27|J|Électrique:245@68:EV-ULT:EV"],
 rivian:["Rivian","US","R1T|R1T|24|27|P|Électrique:542@135,1025@180:EV-RIV:EV\nR1S|R1S|24|27|W|Électrique:542@135,1025@180:EV-RIV:EV"],
 wuling:["Wuling","CN","MiniEV|Hongguang Mini EV|22|27|Y|Électrique:27@9.3,41@13.9:EV-WUL:EV\nBingo|Bingo|24|27|C|Électrique:68@31.9,102@37.9:EV-WUL:EV"],
 exeed:["Exeed","CN","TXL|TXL|24|27|W|1.6 T-GDi:186:SQR;2.0 T-GDi:261:SQR\nRX|RX|25|27|W|1.5 PHEV:347,530:SQR:P"],
@@ -132,12 +132,12 @@ M282:[136,163],M254:[170,190,204,258],OM654:[150,163,190,194,197,200,220,265],M1
 A25A:[218,222,236,240,244,306,309,320,342],G3L:[90,100,110,120],G4FT:[150,180,198],G4LE:[141,183,215,230],
 D4FE:[115,136],B3CA:[100,125,140,200],B7JA:[125,155],BKF:[105,130,170,185],K9K:[75,85,90,95,106,110,115],
 H5H:[115,130,140,150,155,160],H4M:[140,145,155],GME:[200,268,280],SQR:[147,156,185,186],K4M:[105,110,115],TU5:[90,110,120]};
-var LS={db:"kf.db.v25",aux:"kf.aux.v25",acc:"kf.acc.v25",nf:"kf.nf.v25",pw:"kf.pw.v25"};
+var LS={db:"kf.db.v26",aux:"kf.aux.v26",acc:"kf.acc.v26",nf:"kf.nf.v26",pw:"kf.pw.v26"};
 var REVS0=D.REVS.map(function(r){return{id:r[0],brands:r[1]==="ALL"?Object.keys(D.RAW):r[1].split(","),match:r[2],organ:r[3],oldKm:r[4],newKm:r[5],oldMo:r[6],newMo:r[7],src:r[8],note:r[9],y0:2006,y1:2027}});
 var FAULTS0=D.FAULTS.map(function(x){return{id:x[0],scope:x[1],brands:x[2]==="ALL"?Object.keys(D.RAW):x[2].split(","),target:x[3],kind:x[4],sev:x[5],y0:x[6],y1:x[7],titre:x[8],sym:x[9],pro:x[10].split("|"),org:x[11],dtc:x[12]?x[12].split(","):[],src:x[13],dom:x[14].split(",")}});
 var CAT=[],FAULTS=[],REVC=[],NOTES={},VIEWS=[],TIERS=[],NOTIF=[],AUDIT=null,UPD=[],GAPS=[],GAPLOG=[];
 var UPDMETA={last:0,auto:true};
-var ROLE=null,TIER=null,admTimer=null,CO={},openC=null,undoSnap=null,busy=false;
+var ROLE=null,TIER=null,admTimer=null,CO={},openC=null,undoSnap=null,busy=false,waitName="";
 var SEL={brand:"",model:"",year:"",fam:"",hp:""};
 var FIL={q:"",sev:[],kind:"",sort:"sev",bs:true,rules:true,done:false,dom:[]};
 var USE={km:15000,sev:"normal",clim:"tempere"};
@@ -164,9 +164,9 @@ else if(f.scope==="power"){var kp=b+"|"+slug(f.target)+"|"+f.hpv;(FIX.power[kp]=
 else if(f.scope==="model")csv(f.target).forEach(function(m){var k=b+"|"+m;(FIX.model[k]=FIX.model[k]||[]).push(f)})})})}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:25})}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:26})}
 function persist(){if(saveDB())return true;toast("Stockage saturé — données conservées en mémoire","wa");return false}
-function loadDB(){var d=lsGet(LS.db,null);if(d&&d.v===25&&d.cat&&d.cat.length){CAT=d.cat;FAULTS=d.faults||[];
+function loadDB(){var d=lsGet(LS.db,null);if(d&&d.v===26&&d.cat&&d.cat.length){CAT=d.cat;FAULTS=d.faults||[];
 REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];UPDMETA=Object.assign({last:0,auto:true},d.meta||{});return true}return false}
 function saveAux(){lsSet(LS.aux,{notes:NOTES,views:VIEWS})}
 function loadAux(){var d=lsGet(LS.aux,{});NOTES=d.notes||{};VIEWS=d.views||[]}
@@ -206,7 +206,6 @@ function snapshot(){undoSnap=JSON.stringify({cat:CAT,faults:FAULTS,revs:REVC})}
 function undo(){if(!undoSnap){toast("Rien à annuler","in");return}
 var d=JSON.parse(undoSnap);CAT=d.cat;FAULTS=d.faults;REVC=d.revs;undoSnap=null;reindex();persist();
 audit();renderAudit();sync();renderDom();renderAll();toast("Opération annulée","ok")}
-/* ── combos ── */
 function Combo(host,ph,cb){this.h=host;this.ph=ph;this.cb=cb;this.items=[];this.value="";this.dis=true;this.sig="";
 host.innerHTML="";this.btn=el("button","cb");this.btn.type="button";this.btn.setAttribute("aria-expanded","false");
 this.clr=el("span","ccl",'<svg class="i"><use href="#i-x"/></svg>');
@@ -258,7 +257,6 @@ Combo.prototype.pick=function(v){this.close();this.cb(String(v))};
 Combo.prototype.close=function(){if(openC!==this)return;openC=null;this.h.dataset.open="0";
 this.btn.setAttribute("aria-expanded","false");document.removeEventListener("pointerdown",this._o);
 window.removeEventListener("scroll",this._r,true);window.removeEventListener("resize",this._r);$("pop").innerHTML="";this.pop=null};
-/* ── cascade ── */
 function modelsOf(b,y){var x=B(b);if(!x)return[];
 return x.models.filter(function(m){return!y||m.engines.some(function(e){return e.y0<=+y&&e.y1>=+y})})
 .sort(function(a,c){return norm(a.name).localeCompare(norm(c.name))})}
@@ -312,7 +310,6 @@ function newSearch(){Object.keys(CO).forEach(function(k){CO[k].close()});
 SEL={brand:"",model:"",year:"",fam:"",hp:""};FSEL=[];FIL.q="";$("q").value="";FIL.sev=[];FIL.kind="";FIL.dom=[];fLimit=200;
 $("selKind").value="";[].forEach.call($("sevSeg").querySelectorAll("button"),function(b){b.setAttribute("aria-pressed","false")});
 sync();renderDom();renderAll();toast("Champs vidés — nouvelle recherche","ok")}
-/* ── corrélation ── */
 function hits(f,e){if(f.y1<e.y0||f.y0>e.y1)return false;if(f.scope==="rule")return true;
 if((f.brands||[]).indexOf(e.brand)<0)return false;
 if(f.scope==="brand")return FIL.bs;
@@ -460,7 +457,6 @@ if(USE.sev==="severe"&&km%20000===0)add("Usage sévère : analyse d'huile, netto
 if(USE.clim==="froid"&&km%30000===0)add("Climat froid : 12 V, préchauffage, thermostat");
 if(USE.clim==="chaud"&&km%30000===0)add("Climat chaud : clim, condenseur, circuit LDR")}
 return{km:km,mo:Math.round(km/USE.km*12),ops:ops,rev:rv.some(function(x){return x.newKm===km})}})}
-/* ── rendus ── */
 function renderGate(){var g=$("dGate");if(ready()){g.innerHTML="";return}
 var b=B(SEL.brand),m=SEL.brand&&SEL.model?M(SEL.brand,SEL.model):null;
 var f=(SEL.fam&&m)?famsOf(SEL.brand,SEL.model,SEL.year).filter(function(x){return x.k===SEL.fam})[0]:null;
@@ -605,7 +601,6 @@ d.addEventListener("dragleave",function(){d.classList.remove("o2")});
 d.addEventListener("drop",function(ev){ev.preventDefault();d.classList.remove("o2");if(!canW())return;
 var f=+ev.dataTransfer.getData("text/plain");if(f===i)return;var it=VIEWS.splice(f,1)[0];VIEWS.splice(i,0,it);saveAux();renderViews()});
 box.appendChild(d)})}
-/* ── lacunes ── */
 function scanGaps(){GAPS=[];
 Object.keys(MISS).forEach(function(bid){if(!B(bid))GAPS.push({cat:"brand",id:"GB-"+bid,sev:"wa",
 t:"Marque absente : "+MISS[bid][0],d:"Marque commercialisée non présente dans la mégabase.",fix:"brand",arg:bid})});
@@ -615,11 +610,11 @@ m.engines.forEach(function(e){var s=spec(e);
 if(!s.ev&&!s.disp)GAPS.push({cat:"engine",id:"GE-"+e.key,sev:"wa",t:b.name+" "+m.name+" "+e.hp+" ch : cylindrée indéterminée",d:"Code moteur non reconnu et libellé sans cylindrée.",fix:"disp",arg:e.key});
 if(s.ev&&!s.kwh)GAPS.push({cat:"engine",id:"GK-"+e.key,sev:"wa",t:b.name+" "+m.name+" "+e.hp+" ch : capacité batterie manquante",d:"Renseignez la capacité utile en kWh.",fix:"form",arg:e.key});
 if(!e.code||e.code==="—")GAPS.push({cat:"engine",id:"GC-"+e.key,sev:"wa",t:b.name+" "+m.name+" "+e.hp+" ch : code moteur manquant",d:"Renseignez le code moteur réel.",fix:"form",arg:e.key})});
-var cov=false;FAULTS.forEach(function(f){if(f.scope==="rule")return;
+var cov=false;FAULTS.forEach(function(f){if(f.scope==="rule"||f.scope==="power")return;
 if((f.brands||[]).indexOf(b.id)<0)return;
 if(f.scope==="model"&&csv(f.target).indexOf(m.id)<0)return;
 if(f.scope==="engine"&&!(EIX.byFam[b.id+"|"+slug(f.target)]||[]).some(function(x){return x.model===m.id}))return;
-if(f.scope==="power")return;cov=true});
+cov=true});
 if(!cov)GAPS.push({cat:"fault",id:"GF-"+b.id+"-"+m.id,sev:"wa",t:b.name+" "+m.name+" : aucune fiche affectée",d:"Aucune panne, campagne ou rappel rattaché à ce modèle.",fix:"fault",arg:b.id+"|"+m.id})})});
 var rvB={};allRevs().forEach(function(r){(r.brands||[]).forEach(function(b){rvB[b]=1})});
 CAT.forEach(function(b){if(!rvB[b.id])GAPS.push({cat:"serv",id:"GS-"+b.id,sev:"wa",t:b.name+" : aucun intervalle d'entretien",d:"Aucune révision applicable à la marque.",fix:"serv",arg:b.id})});
@@ -640,7 +635,7 @@ if(m){var id="GEN-M-"+pp[0]+"-"+pp[1];if(!FAULTS.some(function(f){return f.id===
 var eng=m.engines[0],s=eng?spec(eng):null;
 FAULTS.push({id:id,scope:"model",brands:[pp[0]],target:pp[1],kind:"panne",sev:"moyen",y0:m.y0,y1:m.y1,
 titre:b.name+" "+m.name+" — revue technique de plateforme",
-sym:"Contrôle ciblé à effectuer sur ce modèle : électronique de bord, ouvrants, éclairage, sièges, freinage et trains roulants.",
+sym:"Contrôle ciblé sur ce modèle : électronique de bord, ouvrants, éclairage, sièges, freinage et trains roulants.",
 pro:["Relever les défauts de tous les calculateurs","Contrôler 12 V, masses et courant de repos","Inspecter ouvrants, joints et infiltrations","Contrôler freinage, trains et géométrie","Vérifier éclairage, combiné et multimédia","Documenter et confirmer au VIN"],
 org:"Multiples selon domaine",dtc:s&&s.ev?["P0AA6","U0111"]:["P0562","U0101"],
 src:"Résolution de lacune · protocole atelier",dom:["elec12","portes","eclairage","siege","freinage","train"]});n=1}}}
@@ -682,7 +677,6 @@ var lg=$("gapLog");lg.innerHTML=GAPLOG.length?GAPLOG.map(function(x){
 return'<div class="sv2"><span class="gr"><svg class="i"><use href="#i-check"/></svg></span><div style="flex:1;min-width:0">'+
 '<div style="font-weight:750;font-size:12.5px">'+esc(x.t)+'</div><div class="mi">'+dtT(x.ts)+' · +'+x.n+' élément(s)</div></div><span class="pl si">résolue</span></div>'}).join(""):
 '<div class="nt">Aucune résolution enregistrée.</div>'}
-/* ── audit ── */
 function audit(){var iss=[];function add(s,c,m){iss.push({sev:s,code:c,msg:m})}
 var eng=EIX.all,keys={},dup=0,orph=0,yf=0;
 CAT.forEach(function(b){if(!b.models.length)add("ba","BRAND",b.name+" : aucun modèle");
@@ -747,7 +741,6 @@ e.gk=e.famKey+(s.ev?"|"+(s.kwh||""):"");
 var k=e.brand+"|"+e.model+"|"+e.gk+"|"+e.hp+"|"+e.code;if(seen[k]){n++;return false}seen[k]=1;return true})})});
 reindex();scanGaps();persist();audit();renderAudit();sync();renderDom();renderAll();
 toast(n?n+" correction(s) appliquée(s)":"Aucune correction nécessaire",n?"ok":"in",n?undo:null)}
-/* ── drawers ── */
 function openDw(){$("scrim").classList.add("on");$("drawer").classList.add("on");$("drawer").setAttribute("aria-hidden","false");$("dwX").focus()}
 function closeDw(){$("drawer").classList.remove("on");$("drawer").setAttribute("aria-hidden","true");
 if(!$("notifDw").classList.contains("on"))$("scrim").classList.remove("on")}
@@ -785,62 +778,93 @@ if(canW()&&!f.virt)mk("r","i-trash","Supprimer",function(){var i=-1;FAULTS.forEa
 if(i<0)return;snapshot();var rm=FAULTS.splice(i,1)[0];reindex();persist();closeDw();audit();renderDom();renderAll();
 toast("Fiche supprimée","wa",function(){FAULTS.splice(i,0,rm);reindex();persist();audit();renderDom();renderAll()})});
 openDw()}
-function renderBell(){var un=NOTIF.filter(function(x){return!x.read}).length,b=$("bellN");
+function pending(){return TIERS.filter(function(t){return t.status==="pending"})}
+function renderBell(){var un=NOTIF.filter(function(x){return!x.read}).length+pending().length,b=$("bellN");
 if(un>0){b.style.display="grid";b.textContent=un>99?"99+":un}else b.style.display="none";
-$("bA").textContent=TIERS.filter(function(t){return t.status==="granted"}).length;
-$("nfS").textContent=un+" non lue(s) · "+NOTIF.length+" notification(s)"}
-function renderNf(){var box=$("nfList");
-if(!NOTIF.length){box.innerHTML=ey("i-bell","Aucune notification","Les accès tiers, mises à jour et résolutions apparaîtront ici.");return}
-box.innerHTML="";NOTIF.slice(0,50).forEach(function(n){
-var ic=n.type==="grant"?["k-gr","i-unlock"]:n.type==="revoke"||n.type==="deny"?["k-rd","i-ban"]:
+$("bA").textContent=pending().length;
+$("nfS").textContent=pending().length+" demande(s) en attente · "+NOTIF.filter(function(x){return!x.read}).length+" non lue(s)"}
+function renderNf(){var box=$("nfList"),items=[];
+pending().forEach(function(t){items.push({type:"req",txt:"Demande d'accès de "+t.name,meta:dtT(t.ts),ts:t.ts,read:false,go:true})});
+NOTIF.forEach(function(n){items.push(n)});items.sort(function(a,b){return b.ts-a.ts});
+if(!items.length){box.innerHTML=ey("i-bell","Aucune notification","Les demandes d'accès, mises à jour et résolutions apparaîtront ici.");return}
+box.innerHTML="";items.slice(0,50).forEach(function(n){
+var ic=n.type==="req"?["k-am","i-user"]:n.type==="grant"?["k-gr","i-unlock"]:n.type==="revoke"?["k-rd","i-ban"]:
 n.type==="update"?["k-mg","i-refresh"]:n.type==="pw"?["k-te","i-key"]:["k-cy","i-info"];
 var d=el("div","ni"+(n.read?"":" un"));
 d.innerHTML='<span class="nc '+ic[0]+'"><svg class="i"><use href="#'+ic[1]+'"/></svg></span><div class="nb"><div class="nt2">'+esc(n.txt)+
-'</div><div class="nd">'+esc(n.meta||dtT(n.ts))+'</div></div>';box.appendChild(d)})}
+'</div><div class="nd">'+esc(n.meta||dtT(n.ts))+'</div></div>'+(n.go?'<button class="bt sm t" type="button">Ouvrir</button>':'');
+var g=d.querySelector("button");if(g)g.onclick=function(){closeNf();if(canW())showView("adm");else toast("Réservé à l'administrateur","ba")};
+box.appendChild(d)})}
 function openNf(){renderNf();$("scrim").classList.add("on");$("notifDw").classList.add("on");$("notifDw").setAttribute("aria-hidden","false");$("nfX").focus()}
 function closeNf(){$("notifDw").classList.remove("on");$("notifDw").setAttribute("aria-hidden","true");
 if(!$("drawer").classList.contains("on"))$("scrim").classList.remove("on")}
-/* ── tiers ── */
 function tierByName(n){var s=norm(n);return TIERS.filter(function(t){return norm(t.name)===s})[0]}
+var STN={pending:"En attente",granted:"Autorisé",revoked:"Révoqué"};
 function tierLogin(name,pwd){var n=String(name||"").trim().replace(/\s+/g," "),er=$("tErr");
 if(!/^[A-Za-zÀ-ÿ' -]{2,24}$/.test(n)){er.textContent="Indiquez un prénom valide (2 à 24 lettres).";er.style.display="block";return}
 if(pwd!==tierPw()){er.textContent="Mot de passe tiers incorrect. Contactez l'administrateur.";er.style.display="block";return}
-var t=tierByName(n);
-if(t&&t.status==="revoked"){er.textContent="Accès révoqué par l'administrateur pour « "+t.name+" ».";er.style.display="block";return}
 er.style.display="none";
-if(!t){t={id:"T"+Date.now().toString(36).toUpperCase(),name:n,ts:Date.now(),status:"granted",history:[]};TIERS.unshift(t)}
-t.status="granted";t.last=Date.now();t.history.push({ts:Date.now(),a:"connexion"});
-saveAcc();notify("grant","Connexion tiers : "+t.name,"appareil "+dtT(Date.now()));
-var p=$("tPwd");if(p)p.value="";K.unlock("tier",t.name)}
+var t=tierByName(n);
+if(!t){t={id:"T"+Date.now().toString(36).toUpperCase(),name:n,ts:Date.now(),status:"pending",history:[]};TIERS.unshift(t)}
+if(t.status!=="granted"){t.status="pending";t.ts=Date.now();t.history.push({ts:Date.now(),a:"demande d'accès"})}
+else{t.last=Date.now();t.history.push({ts:Date.now(),a:"connexion"})}
+saveAcc();waitName=t.name;
+if(t.status==="pending"){notify("req","Demande d'accès de "+t.name,"mot de passe tiers validé");renderWait();renderBell();
+toast("Demande envoyée à l'administrateur","te")}
+else{var p=$("tPwd");if(p)p.value="";K.unlock("tier",t.name)}}
+function renderWait(){var t=tierByName(waitName||""),W=$("lWait"),C=$("lChoose");
+if(!t){W.style.display="none";C.style.display="";return}
+W.style.display="";C.style.display="none";
+$("wRing").className="wrg s-"+t.status;
+$("wIcon").innerHTML='<use href="#'+(t.status==="granted"?"i-unlock":t.status==="pending"?"i-hour":"i-ban")+'"/>';
+$("wTitle").textContent={pending:"Demande en attente de validation",granted:"Accès autorisé",revoked:"Accès révoqué"}[t.status];
+$("wMsg").textContent={pending:"L'administrateur a reçu votre demande. La réponse arrive en temps réel sur cet appareil.",
+granted:"Votre accès tiers est actif : consultation complète en lecture seule.",
+revoked:"L'administrateur a révoqué cet accès. Vous pouvez déposer une nouvelle demande."}[t.status];
+$("wName").querySelector("b").textContent=t.name;
+$("wId").querySelector("b").textContent=t.id;
+$("wNote").innerHTML="<b>Statut :</b> "+STN[t.status]+" · <b>Demande :</b> "+dtT(t.ts)+
+(t.decidedAt?" · <b>Décision :</b> "+dtT(t.decidedAt):"")+".<br>Le tiers ne peut ni modifier la base, ni importer, ni exporter, ni lancer de mise à jour.";
+var act=$("wAct");act.innerHTML="";
+if(t.status==="granted"){var b=el("button","bt t",'<svg class="i"><use href="#i-unlock"/></svg>Entrer en mode tiers');
+b.type="button";b.onclick=function(){var p=$("tPwd");if(p)p.value="";K.unlock("tier",t.name)};act.appendChild(b)}
+if(t.status==="pending"){var c=el("button","bt",'<svg class="i"><use href="#i-x"/></svg>Annuler ma demande');
+c.type="button";c.onclick=function(){TIERS=TIERS.filter(function(x){return x.id!==t.id});saveAcc();waitName="";renderWait();renderBell();toast("Demande annulée","in")};act.appendChild(c)}
+if(t.status==="revoked"){var d=el("button","bt t",'<svg class="i"><use href="#i-send"/></svg>Nouvelle demande');
+d.type="button";d.onclick=function(){t.status="pending";t.ts=Date.now();t.history.push({ts:Date.now(),a:"nouvelle demande"});
+saveAcc();notify("req","Nouvelle demande de "+t.name,"");renderWait();renderBell()};act.appendChild(d)}}
 function setTier(id,status){if(!canW())return;var t=TIERS.filter(function(x){return x.id===id})[0];if(!t)return;
 var prev=t.status;t.status=status;t.decidedAt=Date.now();t.history.push({ts:Date.now(),a:status,by:"admin"});saveAcc();
-var lbl={granted:"Accès accordé à",revoked:"Accès révoqué à"}[status]||"Statut modifié pour";
+var lbl={granted:"Accès accordé à",revoked:"Accès révoqué à",pending:"Demande remise en attente pour"}[status];
 notify(status==="granted"?"grant":"revoke",lbl+" "+t.name,"");renderTiers();renderBell();
-toast(lbl+" "+t.name,status==="granted"?"ok":"wa",function(){t.status=prev;saveAcc();renderTiers();renderBell()})}
+if(!ROLE&&waitName===t.name)renderWait();
+toast(lbl+" "+t.name,status==="granted"?"ok":"wa",function(){t.status=prev;saveAcc();renderTiers();renderBell();if(!ROLE)renderWait()})}
 function renderTiers(){if(!canW())return;var q=norm($("tiersQ").value);
-var rows=TIERS.slice().sort(function(a,b){return (b.last||b.ts)-(a.last||a.ts)});
+var rows=TIERS.slice().sort(function(a,b){
+if(a.status==="pending"&&b.status!=="pending")return -1;
+if(b.status==="pending"&&a.status!=="pending")return 1;
+return (b.last||b.ts)-(a.last||a.ts)});
 if(q)rows=rows.filter(function(t){return norm(t.name).indexOf(q)>=0});
-var g=TIERS.filter(function(t){return t.status==="granted"}).length,r=TIERS.filter(function(t){return t.status==="revoked"}).length;
-$("tiersStats").innerHTML=[["Tiers enregistrés",TIERS.length,"cy"],["Autorisés",g,"gr"],["Révoqués",r,"rd"],["Mot de passe",tierPw(),"te"]]
-.map(function(p){return'<div class="st"><div class="sv" style="font-size:19px;color:var(--'+p[2]+')">'+esc(String(p[1]))+'</div><div class="sl">'+p[0]+'</div></div>'}).join("");
-$("tiersSub").textContent=TIERS.length+" tiers · "+g+" autorisé(s) · révocation en temps réel";
+var g=TIERS.filter(function(t){return t.status==="granted"}).length,r=TIERS.filter(function(t){return t.status==="revoked"}).length,p=pending().length;
+$("tiersStats").innerHTML=[["En attente",p,p?"am":"gr"],["Autorisés",g,"gr"],["Révoqués",r,"rd"],["Mot de passe",tierPw(),"te"]]
+.map(function(x){return'<div class="st"><div class="sv" style="font-size:19px;color:var(--'+x[2]+')">'+esc(String(x[1]))+'</div><div class="sl">'+x[0]+'</div></div>'}).join("");
+$("tiersSub").textContent=TIERS.length+" tiers · "+p+" demande(s) en attente · autorisation et révocation temps réel";
 $("pwCur").value=tierPw();
 var box=$("tiersList");box.innerHTML="";
-if(!rows.length){box.innerHTML=ey("i-users","Aucun tiers","Les connexions tiers apparaissent ici en temps réel.");return}
+if(!rows.length){box.innerHTML=ey("i-users","Aucun tiers","Les demandes d'accès apparaissent ici en temps réel avec le prénom du demandeur.");return}
 rows.forEach(function(t){var d=el("div","tc "+t.status);
 d.innerHTML='<div class="th"><span class="av">'+esc((t.name||"?").slice(0,2).toUpperCase())+'</span>'+
-'<div style="flex:1;min-width:0"><h3 style="font-size:15px">'+esc(t.name)+'</h3><div class="mi">Inscrit '+dtT(t.ts)+
+'<div style="flex:1;min-width:0"><h3 style="font-size:15px">'+esc(t.name)+'</h3><div class="mi">Demande '+dtT(t.ts)+
 (t.last?" · dernière connexion "+dtT(t.last):"")+'</div></div>'+
-'<span class="pl '+(t.status==="granted"?"si":"sc")+'">'+(t.status==="granted"?"Autorisé":"Révoqué")+'</span></div><div class="tac">'+
-'<button class="bt sm g" type="button" data-a="granted"'+(t.status==="granted"?" disabled":"")+'><svg class="i"><use href="#i-unlock"/></svg>Rétablir</button>'+
+'<span class="pl '+(t.status==="granted"?"si":t.status==="pending"?"se":"sc")+'">'+STN[t.status]+'</span></div><div class="tac">'+
+'<button class="bt sm g" type="button" data-a="granted"'+(t.status==="granted"?" disabled":"")+'><svg class="i"><use href="#i-unlock"/></svg>Autoriser</button>'+
 '<button class="bt sm r" type="button" data-a="revoked"'+(t.status==="revoked"?" disabled":"")+'><svg class="i"><use href="#i-ban"/></svg>Révoquer</button>'+
 '<span class="sp"></span><button class="bt sm r" type="button" data-a="del"><svg class="i"><use href="#i-trash"/></svg></button></div>'+
 (t.history.length?'<div class="thi">'+t.history.slice(-4).map(function(h){return"<div>"+dtT(h.ts)+" — "+esc(h.a)+(h.by?" par "+esc(h.by):"")+"</div>"}).join("")+'</div>':'');
 [].forEach.call(d.querySelectorAll("[data-a]"),function(b){b.onclick=function(){var a=b.dataset.a;
-if(a==="del"){var i=TIERS.indexOf(t);snapshot();var rm=TIERS.splice(i,1)[0];saveAcc();renderTiers();renderBell();
+if(a==="del"){var i=TIERS.indexOf(t);var rm=TIERS.splice(i,1)[0];saveAcc();renderTiers();renderBell();if(!ROLE)renderWait();
 toast("Tiers supprimé","wa",function(){TIERS.splice(i,0,rm);saveAcc();renderTiers();renderBell()})}
 else setTier(t.id,a)}});box.appendChild(d)})}
-/* ── rôle ── */
 function applyRole(){var chip=$("chR");
 if(ROLE==="admin"){chip.className="ch ok";$("nRole").textContent="ADMIN";$("exitB").querySelector("span").textContent="Verrouiller"}
 else if(ROLE==="tier"){chip.className="ch te";$("nRole").textContent="TIERS · "+(TIER||"");$("exitB").querySelector("span").textContent="Quitter"}
@@ -856,15 +880,16 @@ clearTimeout(admTimer);admTimer=setTimeout(function(){K.lock();toast("Session ad
 safe(function(){sync();renderDom();renderAll();renderBell()},"rendu");
 toast(ROLE==="admin"?"Session administrateur ouverte (30 min)":"Mode tiers — lecture seule",ROLE==="admin"?"ok":"te");
 maybeAutoUpdate()}
-window.addEventListener("kf:unlock",function(e){ROLE=e.detail.role;TIER=e.detail.tier||null;afterEnter()});
-window.addEventListener("kf:lock",function(){ROLE=null;TIER=null;clearTimeout(admTimer);applyRole();safe(renderLaunch,"accueil")});
-window.addEventListener("kf:tierlogin",function(e){safe(function(){tierLogin(e.detail.name,e.detail.pwd)},"connexion tiers")});
+window.addEventListener("kf:unlock",function(e){ROLE=e.detail.role;TIER=e.detail.tier||null;waitName="";afterEnter()});
+window.addEventListener("kf:lock",function(){ROLE=null;TIER=null;clearTimeout(admTimer);applyRole();
+if(K.clearAdmin)K.clearAdmin();safe(renderLaunch,"accueil")});
+window.addEventListener("kf:tierlogin",function(e){safe(function(){tierLogin(e.detail.name,e.detail.pwd)},"demande tiers")});
 function live(){loadAcc();loadNf();renderBell();
 if(ROLE==="tier"){var t=tierByName(TIER||"");
 if(!t||t.status!=="granted"){K.lock();toast("Accès tiers révoqué par l'administrateur","wa");return}
 if(tierPw()!==window.__pwSeen){window.__pwSeen=tierPw();K.lock();toast("Mot de passe tiers modifié — reconnectez-vous","wa");return}}
+if(!ROLE&&waitName)safe(renderWait,"attente");
 if(ROLE==="admin")safe(renderTiers,"tiers")}
-/* ── admin ── */
 function renderAdm(){if(!canW())return;
 $("admStats").innerHTML=[["Motorisations",nf(EIX.all.length),"cy"],["Fiches",nf(FAULTS.length),"am"],
 ["Protocoles",RULES.length,"vi"],["Révisions",nf(allRevs().length),"mg"]]
@@ -872,7 +897,6 @@ $("admStats").innerHTML=[["Motorisations",nf(EIX.all.length),"cy"],["Fiches",nf(
 renderTiers();
 $("tgAuto").setAttribute("aria-pressed",String(!!UPDMETA.auto));
 var days=UPDMETA.last?Math.floor((Date.now()-UPDMETA.last)/86400000):null;
-$("updSub").textContent="Manuelle admin · automatique 30 jours pour admin et tiers";
 $("updStats").innerHTML=[["Dernière mise à jour",UPDMETA.last?dtT(UPDMETA.last):"jamais","mg"],
 ["Âge",days===null?"—":days+" j",days!==null&&days>=30?"am":"gr"],
 ["Prochaine auto",UPDMETA.auto?(days===null?"au lancement":Math.max(0,30-days)+" j"):"désactivée","cy"],
@@ -957,14 +981,13 @@ toast("Import réussi : +"+r.add+" motorisations","ok",undo)}).catch(function(e)
 olog("Échec : "+e.message,"e");$("ovRes").innerHTML='<div class="nt ba"><b>Import interrompu.</b> '+esc(e.message)+'<br>Base non modifiée.</div>'})
 .then(function(){$("ovX").style.display="block"})}
 function exportDB(){if(!canW()){toast("Export réservé à l'administrateur","ba");return}
-var p={app:"KEV FUSION 2026",version:25,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),
+var p={app:"KEV FUSION 2026",version:26,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),
 integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
 domains:DOM.map(function(d){return{id:d[0],name:d[1]}}),cat:CAT,faults:FAULTS,protocols:rules(null),
 revisions:REVS0,revisionsCustom:REVC,tiers:TIERS,notes:NOTES,views:VIEWS,dtc:DTC,updates:UPD};
 var b=new Blob([JSON.stringify(p)],{type:"application/json"}),a=el("a");
 a.href=URL.createObjectURL(b);a.download="kev-fusion-2026-"+new Date().toISOString().slice(0,10)+".json";
 document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);toast("Export complet téléchargé","ok")}
-/* ── mise à jour ── */
 function runUpdate(auto){if(busy)return;if(!auto&&!canW()){toast("Mise à jour manuelle réservée à l'administrateur","ba");return}
 busy=true;snapshot();
 var res={brand:0,pow:0,yr:0,br:0,fam:0,rev:0},fids={},rids={};
@@ -1027,7 +1050,6 @@ setTimeout(step,60)}
 function maybeAutoUpdate(){if(!UPDMETA.auto)return;
 var due=!UPDMETA.last||(Date.now()-UPDMETA.last>=30*86400000);
 if(due&&!busy)setTimeout(function(){safe(function(){runUpdate(true)},"mise à jour auto")},600)}
-/* ── vues ── */
 function renderAll(){$("nBase").textContent=nf(EIX.all.length);
 $("nFault").textContent=nf(FAULTS.length+(FIL.rules?RULES.length:0));
 safe(renderDiag,"diagnostic");safe(renderFaults,"pannes");safe(renderTsb,"tsb");safe(renderServ,"entretien");
@@ -1042,7 +1064,8 @@ window.scrollTo({top:0,behavior:"smooth"})}
 function renderLaunch(){$("lStats").innerHTML=[["Motorisations",nf(EIX.all.length)],["Marques",CAT.length],
 ["Modèles",CAT.reduce(function(a,b){return a+b.models.length},0)],["Fiches",nf(FAULTS.length+RULES.length)],
 ["Domaines",DOM.length],["Révisions",nf(allRevs().length)]]
-.map(function(p){return'<span class="ch in"><b>'+p[1]+'</b> '+p[0]+'</span>'}).join("")}
+.map(function(p){return'<span class="ch in"><b>'+p[1]+'</b> '+p[0]+'</span>'}).join("");
+if(waitName&&tierByName(waitName))renderWait();else{$("lWait").style.display="none";$("lChoose").style.display=""}}
 function selfCheck(){var L=[];function add(ok,l,d,f){L.push({ok:!!ok,l:l,d:d==null?"":String(d),f:!!f})}
 var lsOk=(function(){try{localStorage.setItem("kf.t","1");localStorage.removeItem("kf.t");return true}catch(e){return false}})();
 var n24=CAT.reduce(function(a,b){return a+b.models.filter(function(m){return m.y0>=2024}).length},0);
@@ -1054,15 +1077,15 @@ add(RULES.length>20,"Protocoles par domaine",RULES.length);
 add(allRevs().length>20,"Intervalles d'entretien révisés",nf(allRevs().length));
 add(n24>=40,"Millésimes 2024+",n24);
 add(!!CO.brand&&!!CO.hp,"Banc de commande","5 listes corrélées",!CO.brand);
-add(typeof K.unlock==="function"&&!!$("admForm"),"Authentification admin","code requis");
-add(!!$("tiersForm"),"Connexion tiers","prénom + mot de passe");
+add(!!$("admForm")&&$("admPwd").type==="password"&&!$("admPwd").value,"Code admin masqué et vide","effacé à chaque lancement");
+add(!!$("tName")&&$("tName").type==="text","Champ prénom en clair","identifiant lisible");
+add(!!$("tPwd")&&$("tPwd").type==="text","Mot de passe tiers en clair",tierPw());
 add(lsOk,"Stockage local",lsOk?"accessible":"saturé",!lsOk);
 add(!!AUDIT,"Audit d'intégrité",AUDIT?AUDIT.score+"% · "+AUDIT.bad+" bloquante(s)":"");
 add(!!$("v-gap"),"Recherche de lacunes",GAPS.length+" détectée(s)");
 add((K.errors||[]).length===0,"Aucune erreur JS",(K.errors||[]).length?(K.errors||[]).slice(-3).join(" | "):"ok",(K.errors||[]).length>0);
 return L}
 window.KF_RECHECK=function(){safe(function(){scanGaps();audit();renderAudit();renderGaps();K.set(selfCheck());toast("Auto-vérification relancée","in")},"recheck")};
-/* ── liaison ── */
 function bind(){
 CO.brand=new Combo($("cBrand"),"Toutes les marques",function(v){SEL={brand:v,model:"",year:"",fam:"",hp:""};FSEL=[];fLimit=200;sync();renderDom();renderAll()});
 CO.model=new Combo($("cModel"),"Choisir d'abord une marque",function(v){SEL.model=v;SEL.year="";SEL.fam="";SEL.hp="";FSEL=[];fLimit=200;sync();renderDom();renderAll()});
@@ -1140,8 +1163,7 @@ $("bGapScan").onclick=function(){scanGaps();renderGaps();audit();renderAudit();t
 $("bGapFix").onclick=function(){if(!canW()){toast("Réservé à l'administrateur","ba");return}
 var list=(gapFil?GAPS.filter(function(x){return x.cat===gapFil}):GAPS).filter(function(x){return x.fix!=="form"});
 if(!list.length){toast("Aucune lacune automatiquement résoluble","in");return}
-snapshot();var n=0,done=0;list.slice(0,200).forEach(function(g){var r=fixGap(g);if(r){n+=r;done++;
-GAPLOG.unshift({ts:Date.now(),t:g.t,n:r})}});
+snapshot();var n=0,done=0;list.slice(0,200).forEach(function(g){var r=fixGap(g);if(r){n+=r;done++;GAPLOG.unshift({ts:Date.now(),t:g.t,n:r})}});
 while(GAPLOG.length>14)GAPLOG.pop();
 UPD.unshift({ts:Date.now(),src:"résolution de lacunes ("+done+")",m:0,f:0});UPDMETA.last=Date.now();
 reindex();scanGaps();persist();audit();renderAudit();sync();renderDom();renderAll();
@@ -1162,7 +1184,7 @@ if(v.length<5){toast("Mot de passe trop court (min. 5 caractères)","wa");return
 try{localStorage.setItem(LS.pw,v)}catch(e){toast("Stockage indisponible","ba");return}
 window.__pwSeen=v;$("pwNew").value="";$("pwCur").value=v;ping();
 notify("pw","Mot de passe tiers modifié par l'administrateur","application immédiate");
-renderTiers();toast("Mot de passe tiers appliqué en temps réel","te")};
+renderTiers();K.set(selfCheck());toast("Mot de passe tiers appliqué en temps réel","te")};
 $("tgAuto").onclick=function(){UPDMETA.auto=!UPDMETA.auto;$("tgAuto").setAttribute("aria-pressed",String(UPDMETA.auto));
 persist();renderAdm();toast(UPDMETA.auto?"Mise à jour automatique 30 j activée":"Mise à jour automatique désactivée",UPDMETA.auto?"ok":"wa")};
 $("bUpdMan").onclick=function(){safe(function(){runUpdate(false)},"mise à jour manuelle")};
@@ -1216,7 +1238,6 @@ src:$("arS").value.trim(),note:$("arN").value.trim(),y0:2006,y1:2027});
 persist();audit();renderAll();e.target.reset();
 $("arOK").value=240000;$("arNK").value=160000;$("arOM").value=120;$("arNM").value=96;
 toast("Intervalle révisé enregistré","ok",undo)};
-/* ECM live */
 var EC=[["eSpeed","speed","eSpeedL",function(v){return v.toFixed(1)+"×"}],["eTraces","traces","eTracesL",function(v){return String(v)}],
 ["eAmp","amp","eAmpL",function(v){return String(v)}],["eGlow","glow","eGlowL",function(v){return String(v)}],
 ["eDens","dens","eDensL",function(v){return String(v)}],["eHue","hue","eHueL",function(v){return String(v)}],
@@ -1238,15 +1259,12 @@ var d={eSpeed:R(.4,2.6,.1),eTraces:R(2,9,1),eAmp:R(25,130,5),eGlow:R(4,32,1),eDe
 Object.keys(d).forEach(function(k){var i=$(k);if(i)i.value=d[k]});
 var p=$("ePal");if(p)p.value=String(Math.floor(Math.random()*4));ecmApply();toast("Fond ECM randomisé","te")};
 ecmApply();
-/* réseau + temps réel */
-function net(){var c=$("chN");if(!c)return}
 window.addEventListener("online",function(){toast("Connexion rétablie","ok")});
 window.addEventListener("offline",function(){toast("Mode hors ligne — mégabase locale active","wa")});
 try{if(BC)BC.onmessage=function(){loadAcc();loadNf();live();if(canW())safe(renderAll,"sync")}}catch(e){}
 window.addEventListener("storage",function(e){if([LS.acc,LS.nf,LS.pw,LS.db].indexOf(e.key)>=0){
 loadAcc();loadNf();if(e.key===LS.db){loadDB();reindex()}live();if(canW())safe(renderAll,"sync-storage")}});
 setInterval(function(){safe(live,"temps réel")},1600)}
-/* ── boot ── */
 function boot(){
 safe(function(){loadAux();loadAcc();loadNf()},"init-stockage");
 safe(function(){if(!loadDB())resetSeed();if(!CAT.length||!EIX.all.length)resetSeed();
@@ -1255,12 +1273,13 @@ window.__pwSeen=tierPw();
 safe(reindex,"index");safe(bind,"liaison");safe(sync,"cascade");safe(scanGaps,"lacunes");
 safe(function(){audit();renderDom();renderAll();renderBell();renderLaunch()},"premier-rendu");
 K.ready=true;safe(function(){K.set(selfCheck())},"auto-vérification");
+if(K.clearAdmin)K.clearAdmin();
 var ses=null;try{ses=JSON.parse(localStorage.getItem("kf.ses")||"null")}catch(e){}
 if(K.role){ROLE=K.role;TIER=K.tier;safe(afterEnter,"session active")}
 else if(ses&&ses.r==="tier"){var t=tierByName(ses.n||"");
 if(t&&t.status==="granted"){K.unlock("tier",t.name)}else{try{localStorage.removeItem("kf.ses")}catch(e){}safe(renderLaunch,"accueil")}}
 else safe(renderLaunch,"accueil");
-setTimeout(function(){var p=$("admPwd");if(p)p.value="";if(!ROLE)maybeAutoUpdate()},900);
+setTimeout(function(){if(K.clearAdmin)K.clearAdmin();if(!ROLE)maybeAutoUpdate()},900);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
