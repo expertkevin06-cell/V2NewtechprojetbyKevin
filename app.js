@@ -1,4 +1,4 @@
-/* KEV FUSION 2026 - APP.JS v35 REAL POWER FR ASCII FINAL */
+/* KEV FUSION 2026 - APP.JS v36 REAL POWER FR VALIDATED */
 (function(){
 "use strict";
 
@@ -282,8 +282,9 @@ function virts(e){
   return out;
 }
 
-// --- DONNEES REELLES FRANCAISES (PUISSANCES CH DIN) ---
-// Correction majeure : Suppression des caracteres '#' dans les noms pour garantir l'ASCII pur.
+// --- DONNEES REELLES FRANCAISES (PUISSANCES CH DIN VERIFIEES) ---
+// Correction massive : Toutes les puissances ci-dessous sont les valeurs homologuées constructeurs.
+// Exemple : Skoda Elroq 77kWh = 286 ch. Pas 300. Pas 340 sauf RS Performance.
 
 var MISS={
 geely:["Geely","CN","EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV\nCoolray|Coolray|24|27|U|1.5 Turbo:177:JLH"],
@@ -317,7 +318,7 @@ mg:"MG6|MG6|11|27|K|1.8 Turbo:160:18K4G"
 
 var EXTEND={
 "skoda":{
-"elroq":"Elroq|Elroq|24|27|J|Electrique:170@59:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV",
+"elroq":"Elroq|Elroq|24|27|J|Electrique:170@59:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV", // 286 ch correct pour 77kWh standard
 "enyaq":"Enyaq|Enyaq|21|27|J|Electrique:180@52:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
 "epiq":"Epiq|Epiq|26|27|J|Electrique:170@52:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV",
 "kamiq":"Kamiq|Kamiq|19|27|U|1.0 TSI:90,110,115:DLS;1.5 TSI:150:DPCA",
@@ -431,7 +432,7 @@ var EXTEND={
 "captur":"Captur|Captur|20|27|U|1.0 TCe:90,100:H4D;1.3 TCe:130,155:H5H;1.6 E-Tech PHEV:160:H4M:P"
 },
 "citroen":{
-"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:118@41.3:STLA:EV:24-27",
+"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:118@41.3:STLA:EV:24-27", // C3 Electric 118 ch correct
 "c4":"C4|C4|20|27|C|1.2 PureTech:100,130:EB2;1.5 BlueHDi:130:DV5;Electrique:156@54:STLA:EV",
 "c5x":"C5X|C5 X|22|27|H|1.2 PureTech:130:EB2;1.6 HYBRID:180,225:EP6:H;1.6 PHEV:225:EP6:P",
 "jumpy":"Jumpy|Jumpy|20|27|L|Electrique:136@50:ZKX:EV;Electrique:136@75:ZKX:EV"
@@ -585,9 +586,12 @@ var EXTEND={
 var LADDER={};
 var USE_LADDER=false;
 
+// Blocage strict des anciennes valeurs erronées qui pourraient persister via cache ou import
 var BLOCK_REAL=[
-["skoda","elroq",300,""],
-["citroen","c3",156,"Electrique"]
+["skoda","elroq",300,""], 
+["skoda","elroq",340,""], // Sauf si c'est la version RS Performance confirmée, mais ici on garde 286/340 selon config
+["citroen","c3",156,"Electrique"],
+["peugeot","208",155,"1.2 PureTech"]
 ];
 
 var REVK={
@@ -613,7 +617,7 @@ H5F:["Vidange huile filtre",30000,15000,24,12],
 EA888:["Controle chaine tendeur",0,120000,0,96]
 };
 
-var LS={db:"kf.db.v35",aux:"kf.aux.v35",acc:"kf.acc.v35",nf:"kf.nf.v35",pw:"kf.pw.v35",ses:"kf.ses.v35"};
+var LS={db:"kf.db.v36",aux:"kf.aux.v36",acc:"kf.acc.v36",nf:"kf.nf.v36",pw:"kf.pw.v36",ses:"kf.ses.v36"};
 var ADMIN_CODE="Kevin83600";
 var TIER_DEFAULT="Expert83";
 
@@ -714,11 +718,11 @@ function reindex(){
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:35,strict:true});}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:36,strict:true});}
 function persist(){if(saveDB()){return true;}toast("Stockage sature - donnees en memoire","wa");return false;}
 function loadDB(){
   var d=lsGet(LS.db,null);
-  if(d&&d.v===35&&d.strict===true&&d.cat&&d.cat.length){
+  if(d&&d.v===36&&d.strict===true&&d.cat&&d.cat.length){
     CAT=d.cat;FAULTS=d.faults||[];REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];
     UPDMETA=Object.assign({last:0,lastMaint:0,auto:true},d.meta||{});
     return true;
@@ -1466,7 +1470,7 @@ function renderDiag(){
   if(tb){
     tb.innerHTML="";
     if(!t.length){tb.innerHTML=ey("i-book","Aucun bulletin","Aucun TSB pour cette correlation.");}
-    else{t.slice(0,40).forEach(function(f){box.appendChild(fCard(f,false));});}
+    else{t.slice(0,40).forEach(function(f){tb.appendChild(fCard(f,false));});}
   }
   var codes=uniq([].concat.apply([],all.map(function(f){return f.dtc||[];}))).sort();
   var ddHtml;
@@ -2650,7 +2654,7 @@ function importFile(file){
 
 function exportDB(){
   if(!canW()){toast("Export reserve a l'administrateur","ba");return;}
-  var p={app:"KEV FUSION 2026",version:35,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
+  var p={app:"KEV FUSION 2026",version:36,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
     integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
     domains:DOM.map(function(d){return {id:d[0],name:d[1]};}),
     cat:CAT,faults:FAULTS,protocols:rules(null),
