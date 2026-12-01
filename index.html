@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070C">
+<title>KEV FUSION 2026 — Mégabase diagnostic expert 2006→2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070C'/%3E%3Cpath d='M17 5 8 18h6l-1 9 10-14h-6z' fill='%2300E5FF'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--v0:#05070C;--v1:#080C14;--v2:#0C1220;--v3:#111A2C;--v4:#18243C;--ln:#1E3050;--ln2:#16233A;
+--cy:#00E5FF;--cy2:#0091B3;--mg:#FF2D9B;--am:#FFB300;--rd:#FF3B4E;--gr:#2BFF88;--vi:#A56BFF;--bl:#3D8BFF;--te:#00FFC8;
+--ink:#E6F0FA;--m1:#93A9C4;--m2:#657C99;--m3:#44586F;--mo:ui-monospace,Menlo,Consolas,monospace;
+--sa:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--hh:56px;--nh:50px;--r1:10px;--r2:16px;--r3:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sa);background:var(--v0);color:var(--ink);min-height:100vh;font-size:14.5px;line-height:1.5;overflow-x:hidden;padding-top:calc(var(--hh) + var(--nh))}
+body.lk{overflow:hidden}
+#ecm{position:fixed;inset:0;z-index:0;display:block}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(1100px 620px at 18% -8%,rgba(0,229,255,.10),transparent 62%),radial-gradient(900px 560px at 92% 104%,rgba(255,45,155,.09),transparent 60%),linear-gradient(180deg,rgba(5,7,12,.58),rgba(5,7,12,.80))}
+*{scrollbar-width:thin;scrollbar-color:var(--cy2) var(--v2)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--v2);border-left:1px solid var(--ln2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cy),var(--vi));border:2px solid var(--v2);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--te),var(--mg))}
+::selection{background:rgba(0,229,255,.32);color:#fff}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none}button:disabled{cursor:not-allowed;opacity:.4}
+a{color:var(--cy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hd{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:60;background:rgba(8,12,20,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--ln)}
+.hdi{max-width:1660px;margin:0 auto;height:100%;padding:0 12px;display:flex;align-items:center;gap:10px}
+.mk{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--cy),var(--vi),var(--mg),var(--am),var(--cy));position:relative}
+.mk::after{content:"";position:absolute;inset:2px;border-radius:8px;background:var(--v0)}
+.mk svg{position:relative;z-index:1;width:18px;height:18px;color:var(--cy)}
+.bn{font-size:14px;font-weight:850;letter-spacing:.06em;background:linear-gradient(92deg,var(--cy),var(--te) 34%,var(--vi) 66%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.bs{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--m2);font-weight:800;white-space:nowrap}
+.sp{flex:1}.chs{display:flex;align-items:center;gap:6px}
+.ch{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:8px;font-size:10.5px;font-weight:800;border:1px solid var(--ln);background:rgba(17,26,44,.8);color:var(--m1);white-space:nowrap}
+.ch b{color:var(--ink);font-family:var(--mo)}
+.ch.ok{border-color:rgba(43,255,136,.4);color:var(--gr)}.ch.wa{border-color:rgba(255,179,0,.45);color:var(--am)}
+.ch.ba{border-color:rgba(255,59,78,.45);color:#FF9AA6}.ch.in{border-color:rgba(0,229,255,.4);color:var(--cy)}
+.ch.te{border-color:rgba(0,255,200,.4);color:var(--te)}.ch.mg{border-color:rgba(255,45,155,.4);color:var(--mg)}
+.ib{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--ln);background:var(--v3);color:var(--m1);position:relative}
+.ib:hover{border-color:var(--cy);color:var(--cy)}.ib svg{width:15px;height:15px}
+.ib .bd{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:var(--rd);color:#fff;font-family:var(--mo);font-size:9.5px;font-weight:800;display:grid;place-items:center;border:1.5px solid var(--v0)}
+.snd{height:32px;padding:0 11px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;border:1px solid rgba(0,255,200,.45);background:rgba(0,255,200,.10);color:var(--te)}
+.snd.off{border-color:var(--ln);background:var(--v3);color:var(--m2)}.snd svg{width:15px;height:15px}
+.lb{height:32px;padding:0 11px;border-radius:9px;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--v3);color:var(--m1)}
+.lb:hover{border-color:var(--mg);color:var(--mg)}
+@media(max-width:1080px){.bs,#chB,#chF,.snd span{display:none}}
+@media(max-width:700px){#chI,#chU{display:none}.lb span{display:none}}
+.nv{position:fixed;top:var(--hh);left:0;right:0;height:var(--nh);z-index:55;background:rgba(12,18,32,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+.nvi{max-width:1660px;margin:0 auto;height:100%;padding:0 8px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.nvi::-webkit-scrollbar{height:0}
+.tb{position:relative;height:100%;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--m2);white-space:nowrap}
+.tb svg{width:15px;height:15px}.tb:hover{color:var(--ink)}.tb[aria-selected="true"]{color:#fff}
+.tb[aria-selected="true"]::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--cy),var(--mg))}
+.tb .n{font-family:var(--mo);font-size:9.5px;padding:1px 5px;border-radius:20px;background:var(--v4);color:var(--m1)}
+.tb[aria-selected="true"] .n{background:rgba(0,229,255,.2);color:var(--cy)}.tb.hid{display:none}
+.wr{position:relative;z-index:2;max-width:1660px;margin:0 auto;padding:14px 12px 80px}
+.vw{display:none;animation:vi .38s cubic-bezier(.22,1,.36,1)}.vw.on{display:block}
+@keyframes vi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pn{background:linear-gradient(168deg,rgba(12,18,32,.94),rgba(8,12,20,.96));border:1px solid var(--ln);border-radius:var(--r3);position:relative;overflow:hidden;box-shadow:0 20px 44px -24px rgba(0,0,0,.9)}
+.pn::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cy),var(--mg),transparent);opacity:.7}
+.pd{padding:16px}@media(max-width:640px){.pd{padding:12px}}
+.sh{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.si{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;border:1px solid var(--ln)}.si svg{width:16px;height:16px}
+.k-cy{background:rgba(0,229,255,.13);color:var(--cy);border-color:rgba(0,229,255,.34)}
+.k-mg{background:rgba(255,45,155,.13);color:var(--mg);border-color:rgba(255,45,155,.34)}
+.k-am{background:rgba(255,179,0,.13);color:var(--am);border-color:rgba(255,179,0,.34)}
+.k-rd{background:rgba(255,59,78,.13);color:#FF9AA6;border-color:rgba(255,59,78,.34)}
+.k-gr{background:rgba(43,255,136,.13);color:var(--gr);border-color:rgba(43,255,136,.34)}
+.k-vi{background:rgba(165,107,255,.15);color:var(--vi);border-color:rgba(165,107,255,.36)}
+.k-bl{background:rgba(61,139,255,.13);color:#9CC5FF;border-color:rgba(61,139,255,.34)}
+.k-te{background:rgba(0,255,200,.13);color:var(--te);border-color:rgba(0,255,200,.34)}
+h2{font-size:clamp(16px,2.2vw,21px);font-weight:850;line-height:1.2}h3{font-size:14.5px;font-weight:800}
+.sb{font-size:11.5px;color:var(--m2);margin-top:2px}.mo{font-family:var(--mo)}.mi{font-size:10px;color:var(--m3)}
+.be{position:sticky;top:calc(var(--hh) + var(--nh));z-index:40;margin-bottom:13px;background:linear-gradient(170deg,rgba(17,26,44,.97),rgba(8,12,20,.97));border:1px solid var(--ln);border-radius:var(--r3);backdrop-filter:blur(10px)}
+.bet{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--ln2);flex-wrap:wrap;background:radial-gradient(600px 100px at 10% -30%,rgba(0,229,255,.14),transparent 70%)}
+.btl{font-size:9.5px;font-weight:850;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);display:flex;align-items:center;gap:6px}.btl svg{width:14px;height:14px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:11px 12px 8px}
+@media(max-width:1200px){.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.g5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.g5{grid-template-columns:1fr}}
+.fl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.la{font-size:8.5px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:var(--m3);display:flex;align-items:center;gap:4px}
+.la .n{width:14px;height:14px;border-radius:4px;background:var(--v4);color:var(--cy);display:grid;place-items:center;font-size:8.5px;font-family:var(--mo)}
+.la .n.dn{background:rgba(43,255,136,.2);color:var(--gr)}
+.ct{height:40px;width:100%;padding:0 10px;border-radius:var(--r1);background:var(--v3);border:1.5px solid var(--ln);color:var(--ink);font-size:13px;font-weight:650;min-width:0}
+.ct:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,229,255,.16);outline:none}
+textarea.ct{height:auto;min-height:70px;padding:9px 10px;resize:vertical;font-family:var(--mo);font-size:11.5px}
+select.ct{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A9C4' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:13px;padding-right:26px}
+select.ct option{background:#0C1220}
+.cmb{position:relative;min-width:0}
+.cb{width:100%;min-height:42px;padding:5px 30px 5px 10px;border-radius:var(--r1);background:var(--v3);border:1.5px solid var(--ln);color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cb .v{font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .m{font-size:9.5px;color:var(--m2);font-family:var(--mo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .p{font-size:12.5px;color:var(--m3)}
+.cb .ar{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--m2);transition:.2s}
+.cmb[data-open="1"] .cb{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,229,255,.16)}
+.cmb[data-open="1"] .ar{transform:translateY(-50%) rotate(180deg);color:var(--cy)}
+.cmb[data-f="1"] .cb{border-color:rgba(0,229,255,.45);background:linear-gradient(100deg,rgba(0,229,255,.12),var(--v3) 62%)}
+.cl{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:5px;display:none;place-items:center;background:rgba(255,59,78,.2);border:1px solid rgba(255,59,78,.4);color:#FF9AA6;z-index:2}
+.cl svg{width:9px;height:9px}.cmb[data-f="1"] .cl{display:grid}
+#pop{position:fixed;inset:0;z-index:200;pointer-events:none}
+.pp{position:fixed;pointer-events:auto;background:linear-gradient(175deg,#101A2C,#080D16);border:1.5px solid rgba(0,229,255,.5);border-radius:13px;box-shadow:0 26px 56px -20px #000;overflow:hidden;display:flex;flex-direction:column}
+.pps{padding:7px;border-bottom:1px solid var(--ln)}
+.pps input{width:100%;height:30px;border-radius:8px;background:var(--v0);border:1px solid var(--ln);padding:0 9px;font-size:12px;color:var(--ink)}
+.ppl{overflow-y:auto;padding:4px;flex:1}
+.op{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.op:hover,.op.cu{background:rgba(0,229,255,.14)}
+.op[aria-selected="true"]{background:rgba(0,229,255,.22)}
+.op .t{flex:1;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op .s{font-size:9.5px;color:var(--m2);font-family:var(--mo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op .b{font-family:var(--mo);font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:rgba(0,229,255,.16);color:var(--cy)}
+.ppf{padding:4px 9px;border-top:1px solid var(--ln);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--m3);font-weight:800;display:flex;justify-content:space-between}
+.bts{display:flex;align-items:flex-end;gap:6px;padding:0 12px 10px;flex-wrap:wrap}
+.bt{height:33px;padding:0 11px;border-radius:9px;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--v3);color:var(--ink);white-space:nowrap}
+.bt svg{width:14px;height:14px}.bt:hover:not(:disabled){border-color:var(--cy);background:var(--v4)}
+.bt.p{background:linear-gradient(135deg,var(--cy2),#00697F);border-color:rgba(0,229,255,.5);color:#fff}
+.bt.m{background:linear-gradient(135deg,#C2185B,#8E0E42);border-color:rgba(255,45,155,.5);color:#fff}
+.bt.g{background:linear-gradient(135deg,#12A150,#0B7A3C);border-color:rgba(43,255,136,.5);color:#fff}
+.bt.a{background:linear-gradient(135deg,#B37400,#8A5800);border-color:rgba(255,179,0,.5);color:#fff}
+.bt.r{background:linear-gradient(135deg,#C2182B,#8E0E1D);border-color:rgba(255,59,78,.5);color:#fff}
+.bt.v{background:linear-gradient(135deg,#6D3BC2,#4E2790);border-color:rgba(165,107,255,.5);color:#fff}
+.bt.t{background:linear-gradient(135deg,#00A187,#00795F);border-color:rgba(0,255,200,.5);color:#fff}
+.bt.sm{height:28px;padding:0 8px;font-size:10.5px}.bt.sm svg{width:12px;height:12px}
+.sg{display:inline-flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden;background:var(--v3)}
+.sg button{height:31px;padding:0 9px;font-size:10.5px;font-weight:800;color:var(--m2);border-right:1px solid var(--ln2)}
+.sg button:last-child{border-right:none}
+.sg button[aria-pressed="true"]{background:rgba(0,229,255,.16);color:var(--cy)}
+.sg button.c1[aria-pressed="true"]{background:rgba(255,59,78,.2);color:#FF9AA6}
+.sg button.c2[aria-pressed="true"]{background:rgba(255,179,0,.2);color:var(--am)}
+.tw{display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 9px;border-radius:9px;border:1px solid var(--ln);background:var(--v3);font-size:10.5px;font-weight:800;color:var(--m1)}
+.tw .k{width:30px;height:16px;border-radius:20px;background:var(--v4);position:relative;flex:none}
+.tw .k::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--m2);transition:.2s}
+.tw[aria-pressed="true"]{color:var(--cy);border-color:rgba(0,229,255,.4)}
+.tw[aria-pressed="true"] .k{background:rgba(0,229,255,.35)}
+.tw[aria-pressed="true"] .k::after{left:16px;background:var(--cy)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:20px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg),var(--am))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;border-radius:50%;background:var(--v0);border:2.5px solid var(--cy)}
+input[type=range]::-moz-range-track{height:6px;border-radius:20px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg))}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--v0);border:2.5px solid var(--cy)}
+.ds{padding:0 12px 10px}.dsh{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.dw{display:flex;gap:5px;overflow-x:auto;padding-bottom:5px}
+.dc{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 8px;border-radius:8px;font-size:10.5px;font-weight:800;border:1px solid var(--ln);background:var(--v3);color:var(--m1);white-space:nowrap}
+.dc svg{width:12px;height:12px}.dc .q{font-family:var(--mo);font-size:9px;padding:0 4px;border-radius:20px;background:var(--v4)}
+.dc.z{opacity:.4}.dc[data-on="1"]{background:rgba(0,229,255,.2);border-color:var(--cy);color:var(--cy)}
+.vc{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;padding:15px;border-radius:var(--r2);border:1px solid rgba(0,229,255,.3);background:linear-gradient(120deg,rgba(0,229,255,.14),rgba(255,45,155,.09) 58%,transparent);margin-bottom:12px}
+@media(max-width:900px){.vc{grid-template-columns:1fr}}
+.vb{width:60px;height:60px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,var(--v4),var(--v2));border:1px solid rgba(0,229,255,.35);font-family:var(--mo);font-size:10.5px;font-weight:850;color:var(--cy);text-align:center;line-height:1.15}
+.vt{font-size:clamp(17px,2.4vw,24px);font-weight:850}
+.vm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tg{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:800;border:1px solid var(--ln);background:var(--v3);color:var(--m1);white-space:nowrap}
+.tg.mo{font-family:var(--mo)}
+.tg.E{background:rgba(255,179,0,.16);color:var(--am);border-color:rgba(255,179,0,.36)}
+.tg.D{background:rgba(61,139,255,.14);color:#9CC5FF;border-color:rgba(61,139,255,.36)}
+.tg.H{background:rgba(43,255,136,.14);color:var(--gr);border-color:rgba(43,255,136,.36)}
+.tg.P{background:rgba(0,255,200,.14);color:var(--te);border-color:rgba(0,255,200,.36)}
+.tg.EV{background:rgba(0,229,255,.18);color:var(--cy);border-color:rgba(0,229,255,.4)}
+.tg.G{background:rgba(165,107,255,.16);color:var(--vi);border-color:rgba(165,107,255,.36)}
+.tg.dt{background:rgba(255,45,155,.16);color:var(--mg);border-color:rgba(255,45,155,.4)}
+.vs{display:flex;gap:6px;flex-wrap:wrap}
+.vst{min-width:68px;padding:6px 9px;border-radius:10px;background:rgba(8,12,20,.7);border:1px solid var(--ln);text-align:center}
+.vst b{display:block;font-family:var(--mo);font-size:17px;font-weight:850}
+.vst span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--m3);font-weight:800}
+.g4s{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.gs{padding:11px;border-radius:var(--r1);border:1px dashed var(--ln);background:var(--v3);display:flex;align-items:center;gap:9px;text-align:left;width:100%}
+.gs.dn{border-style:solid;border-color:rgba(43,255,136,.4);background:rgba(43,255,136,.08)}
+.gs .gn{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-family:var(--mo);font-size:11px;font-weight:850;background:var(--v4);color:var(--m1)}
+.gs.dn .gn{background:rgba(43,255,136,.2);color:var(--gr)}
+.gs .gt{font-size:11.5px;font-weight:800}.gs .gv{font-size:10px;color:var(--m2);font-family:var(--mo)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:7px}
+.spi{padding:9px 11px;border-radius:var(--r1);border:1px solid var(--ln);background:linear-gradient(160deg,var(--v3),var(--v2));position:relative;overflow:hidden}
+.spi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cy2)}
+.spi.a::after{background:var(--am)}.spi.b::after{background:var(--rd)}.spi.c::after{background:var(--gr)}.spi.d::after{background:var(--vi)}
+.spi .sk{font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--m3);font-weight:850}
+.spi .sv{font-family:var(--mo);font-size:15.5px;font-weight:850;margin-top:2px;color:#fff}
+.spi .sd{font-size:10px;color:var(--m2)}
+.fl2{display:flex;flex-direction:column;gap:9px}
+.fc{position:relative;border-radius:var(--r2);border:1px solid var(--ln);background:rgba(12,18,32,.8);padding:13px 14px 13px 18px;cursor:pointer;overflow:hidden}
+.fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--m3)}
+.fc.critique::before{background:linear-gradient(180deg,var(--rd),#8E0E1D)}
+.fc.eleve::before{background:linear-gradient(180deg,var(--am),#8A5800)}
+.fc.moyen::before{background:linear-gradient(180deg,var(--bl),#1A4FA1)}
+.fc.info::before{background:linear-gradient(180deg,var(--te),var(--cy2))}
+.fc:hover{border-color:rgba(0,229,255,.42);background:var(--v3)}
+.fc.dn{opacity:.5}.fc.dn .ft{text-decoration:line-through}
+.fh{display:flex;align-items:flex-start;gap:8px}
+.fk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--m3);flex:none;display:grid;place-items:center;background:var(--v3);margin-top:2px}
+.fk[aria-checked="true"]{background:var(--cy);border-color:var(--cy)}
+.fk svg{width:10px;height:10px;color:var(--v0);opacity:0}.fk[aria-checked="true"] svg{opacity:1}
+.ft{font-size:13.5px;font-weight:800;line-height:1.35;flex:1;min-width:0}
+.fm{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.pl{display:inline-flex;align-items:center;gap:3px;height:19px;padding:0 6px;border-radius:5px;font-size:8.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ln);background:var(--v3);color:var(--m2)}
+.pl svg{width:10px;height:10px}
+.pl.kr{background:rgba(255,59,78,.18);color:#FF9AA6;border-color:rgba(255,59,78,.4)}
+.pl.kc{background:rgba(255,179,0,.18);color:var(--am);border-color:rgba(255,179,0,.4)}
+.pl.kt{background:rgba(61,139,255,.16);color:#9CC5FF;border-color:rgba(61,139,255,.4)}
+.pl.kp{background:rgba(165,107,255,.16);color:var(--vi);border-color:rgba(165,107,255,.4)}
+.pl.sc{background:rgba(255,59,78,.14);color:#FF9AA6}.pl.se{background:rgba(255,179,0,.14);color:var(--am)}
+.pl.sm{background:rgba(61,139,255,.12);color:#9CC5FF}.pl.si{background:rgba(0,255,200,.12);color:var(--te)}
+.pl.mx{background:rgba(0,229,255,.18);color:var(--cy);border-color:rgba(0,229,255,.45)}
+.fs{font-size:12px;color:var(--m1);margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dr{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.dtc{font-family:var(--mo);font-size:10px;font-weight:850;padding:2px 6px;border-radius:5px;background:rgba(255,59,78,.22);border:1px solid rgba(255,59,78,.42);color:#FFC2C9}
+.fsr{font-size:10px;color:var(--m3);margin-top:7px}
+.plan{display:flex;flex-direction:column;gap:10px}
+.stp{display:grid;grid-template-columns:136px 1fr;gap:13px;padding:13px;border-radius:var(--r2);border:1px solid var(--ln);background:rgba(12,18,32,.8)}
+.stp.rv{border-color:rgba(255,45,155,.45)}
+@media(max-width:640px){.stp{grid-template-columns:1fr}}
+.kmb{padding:9px 7px;border-radius:11px;text-align:center;background:linear-gradient(150deg,var(--cy2),#00566B);border:1px solid rgba(0,229,255,.45)}
+.kmb b{display:block;font-family:var(--mo);font-size:17px;font-weight:850;color:#fff}
+.kmb span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:800}
+.kmb .tm{display:block;margin-top:3px;font-family:var(--mo);font-size:10.5px;color:#fff;background:rgba(0,0,0,.3);border-radius:5px;padding:2px}
+.kmb.al{background:linear-gradient(150deg,#B37400,#7A4E00);border-color:rgba(255,179,0,.45)}
+.ops{display:flex;flex-direction:column;gap:5px}
+.op2{display:flex;align-items:flex-start;gap:7px;font-size:12.5px}
+.op2 svg{width:14px;height:14px;margin-top:2px;flex:none;color:var(--gr)}
+.op2.cr svg{color:var(--am)}.op2.rv svg{color:var(--mg)}
+.ot{font-size:8.5px;font-weight:850;text-transform:uppercase;padding:1px 5px;border-radius:4px;background:rgba(255,179,0,.18);color:var(--am);margin-left:4px}
+.ot.rv{background:rgba(255,45,155,.2);color:var(--mg)}
+.rc{border:1px solid rgba(255,45,155,.35);border-radius:var(--r2);background:linear-gradient(150deg,rgba(255,45,155,.09),rgba(12,18,32,.85) 55%);padding:13px;position:relative;overflow:hidden}
+.rc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--mg),#8E0E42)}
+.rh{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.rns{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.rn{padding:6px 10px;border-radius:9px;background:var(--v3);border:1px solid var(--ln);min-width:106px}
+.rn .rl{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--m3);font-weight:850}
+.rn .rv{font-family:var(--mo);font-size:14.5px;font-weight:850;margin-top:2px}
+.rn.ol .rv{color:var(--m1);text-decoration:line-through}
+.rn.nw{border-color:rgba(43,255,136,.45);background:rgba(43,255,136,.1)}.rn.nw .rv{color:var(--gr)}
+.arw{color:var(--mg);font-size:18px;font-weight:900}
+.dl{font-family:var(--mo);font-size:10.5px;font-weight:850;padding:2px 6px;border-radius:6px;background:rgba(255,59,78,.16);border:1px solid rgba(255,59,78,.35);color:#FF9AA6}
+.dl.up{background:rgba(43,255,136,.16);border-color:rgba(43,255,136,.35);color:var(--gr)}
+.cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:7px}
+.cvi{padding:9px 10px;border-radius:var(--r1);border:1px solid var(--ln);background:var(--v3);display:flex;align-items:center;gap:8px;text-align:left;width:100%}
+.cvi .ci{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--ln)}.cvi .ci svg{width:14px;height:14px}
+.cvi .cn{flex:1;min-width:0;font-size:11px;font-weight:800}
+.cvi .cq{font-family:var(--mo);font-size:14px;font-weight:850}.cvi.z{opacity:.45}
+.twrap{overflow-x:auto;border-radius:var(--r2);border:1px solid var(--ln)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:860px}
+thead th{position:sticky;top:0;background:var(--v3);text-align:left;padding:8px 10px;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--m2);font-weight:850;border-bottom:1px solid var(--ln);white-space:nowrap;z-index:2}
+thead th.so{cursor:pointer}thead th.ac{color:var(--cy)}
+tbody td{padding:7px 10px;border-bottom:1px solid var(--ln2)}
+tbody tr:hover{background:rgba(0,229,255,.05)}tbody tr.sl{background:rgba(0,229,255,.1)}
+td.mo{font-family:var(--mo);font-size:11px}.tn{font-weight:750}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
+.st{padding:13px;border-radius:var(--r2);border:1px solid var(--ln);background:linear-gradient(155deg,rgba(0,229,255,.07),rgba(255,45,155,.05) 60%,var(--v2))}
+.st .sv{font-family:var(--mo);font-size:clamp(20px,3.4vw,28px);font-weight:850;line-height:1}
+.st .sl{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--m3);font-weight:850;margin-top:5px}
+.ey{padding:26px 16px;text-align:center;border-radius:var(--r2);border:1px dashed var(--ln);background:rgba(17,26,44,.4)}
+.ey svg{width:30px;height:30px;color:var(--m3);margin-bottom:9px}
+.ey p{color:var(--m2);font-size:12.5px;max-width:440px;margin:0 auto}
+.nt{padding:10px 12px;border-radius:var(--r1);font-size:12px;line-height:1.55;border:1px solid var(--ln);background:var(--v3);color:var(--m1)}
+.nt.wa{border-color:rgba(255,179,0,.35);background:rgba(255,179,0,.09);color:#FFE0A3}
+.nt.ba{border-color:rgba(255,59,78,.35);background:rgba(255,59,78,.09);color:#FFC2C9}
+.nt.ok{border-color:rgba(43,255,136,.35);background:rgba(43,255,136,.09);color:#B3FFD4}
+.nt.in{border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.09);color:#A5F1FF}
+.nt.mg{border-color:rgba(255,45,155,.35);background:rgba(255,45,155,.09);color:#FFC2E1}
+.nt b{color:#fff}
+.nt details summary{cursor:pointer;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:850}
+.scl{margin-top:6px;display:flex;flex-direction:column;gap:3px;font-family:var(--mo);font-size:10.5px}
+.scr{position:fixed;inset:0;z-index:180;background:rgba(3,5,9,.78);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:.26s}
+.scr.on{opacity:1;pointer-events:auto}
+.dwr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:185;background:linear-gradient(180deg,var(--v2),var(--v0));border-left:1px solid rgba(0,229,255,.32);transform:translateX(102%);transition:transform .3s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+.dwr.on{transform:none}
+.dh{padding:13px 15px;border-bottom:1px solid var(--ln);display:flex;align-items:flex-start;gap:10px}
+.db{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:13px}
+.df{padding:11px 15px;border-top:1px solid var(--ln);display:flex;gap:6px;flex-wrap:wrap;background:var(--v2)}
+.dsc{border:1px solid var(--ln);border-radius:var(--r1);overflow:hidden}
+.dsc-h{padding:7px 11px;background:var(--v3);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:850;color:var(--m2);display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--ln)}
+.dsc-h svg{width:12px;height:12px}.dsc-b{padding:11px;font-size:12.5px;line-height:1.6}
+.pt{counter-reset:s;display:flex;flex-direction:column;gap:7px}
+.pt li{list-style:none;display:flex;gap:8px;font-size:12.3px}
+.pt li::before{counter-increment:s;content:counter(s);flex:none;width:19px;height:19px;border-radius:5px;background:rgba(0,229,255,.16);border:1px solid rgba(0,229,255,.4);color:var(--cy);font-family:var(--mo);font-size:10px;font-weight:850;display:grid;place-items:center}
+.xb{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--v3);color:var(--m1);display:grid;place-items:center}
+.xb svg{width:14px;height:14px}
+.tst{position:fixed;right:11px;bottom:11px;z-index:210;display:flex;flex-direction:column;gap:7px;max-width:min(380px,calc(100vw - 22px))}
+.to{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--r1);border:1px solid var(--ln);background:var(--v3);font-size:12px;animation:ti .28s}
+@keyframes ti{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.to svg{width:16px;height:16px;flex:none}
+.to.ok{border-color:rgba(43,255,136,.45)}.to.ok svg{color:var(--gr)}
+.to.ba{border-color:rgba(255,59,78,.45)}.to.ba svg{color:var(--rd)}
+.to.wa{border-color:rgba(255,179,0,.45)}.to.wa svg{color:var(--am)}
+.to.in{border-color:rgba(0,229,255,.45)}.to.in svg{color:var(--cy)}
+.to.te{border-color:rgba(0,255,200,.45)}.to.te svg{color:var(--te)}
+.to .ud{margin-left:auto;height:24px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:850;background:rgba(0,229,255,.16);border:1px solid rgba(0,229,255,.4);color:var(--cy)}
+.ov{position:fixed;inset:0;z-index:190;background:rgba(3,5,9,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:13px}
+.ov.on{display:flex}
+.ovb{width:min(580px,100%);max-height:92vh;overflow-y:auto;border-radius:var(--r3);border:1px solid rgba(0,229,255,.35);background:linear-gradient(170deg,var(--v3),var(--v0));padding:18px}
+.lg{background:var(--v0);border:1px solid var(--ln);border-radius:var(--r1);padding:9px 11px;max-height:170px;overflow-y:auto;font-family:var(--mo);font-size:10.5px;line-height:1.7}
+.li{color:#7DE8FF}.ls{color:var(--gr)}.lw{color:var(--am)}.le{color:#FF9AA6}
+.bb{height:12px;border-radius:20px;background:var(--v0);border:1px solid rgba(0,229,255,.3);overflow:hidden}
+.bb>i{display:block;height:100%;width:0;transition:width .4s;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg),var(--am))}
+.gg{width:120px;height:120px}.gg circle{fill:none;stroke-linecap:round}
+.gg .tk{stroke:var(--v4);stroke-width:11}.gg .vl{stroke:url(#grd);stroke-width:11;transition:stroke-dashoffset 1s}
+.gg text{fill:#fff;font-family:var(--mo);font-weight:850;text-anchor:middle}
+.sv2{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r1);border:1px solid var(--ln);background:var(--v3)}
+.sv2.dg{opacity:.4}.sv2.o2{border-color:var(--cy)}
+.gr{cursor:grab;color:var(--m3);width:18px}.gr svg{width:14px;height:14px}
+.ln{position:fixed;inset:0;z-index:300;background:radial-gradient(1000px 620px at 18% -10%,rgba(0,229,255,.16),transparent 60%),radial-gradient(880px 560px at 92% 106%,rgba(255,45,155,.14),transparent 60%),rgba(5,7,12,.86);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+.ln.off{display:none}
+.lni{width:min(960px,100%);margin:auto}
+.lhd{text-align:center;margin-bottom:18px}
+.lhd .mk{width:66px;height:66px;margin:0 auto 12px;border-radius:20px}.lhd .mk svg{width:30px;height:30px}
+.ltt{font-size:clamp(24px,5vw,38px);font-weight:900;background:linear-gradient(96deg,var(--cy),var(--te) 30%,var(--vi) 62%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lsb{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--m2);font-weight:850;margin-top:7px}
+.lst{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.lcs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.lcs{grid-template-columns:1fr}}
+.lc{border-radius:var(--r3);border:1px solid var(--ln);background:linear-gradient(165deg,rgba(12,18,32,.95),rgba(8,12,20,.96));padding:18px;position:relative;overflow:hidden}
+.lc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px}
+.lc.ad::before{background:linear-gradient(90deg,var(--cy),var(--vi))}
+.lc.ts::before{background:linear-gradient(90deg,var(--te),var(--gr))}
+.lch{display:flex;align-items:center;gap:10px;margin-bottom:4px}.lch h3{font-size:17px;font-weight:850}
+.lft{display:flex;flex-direction:column;gap:4px;margin:11px 0 13px}
+.lft div{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;color:var(--m1)}
+.lft svg{width:13px;height:13px;margin-top:2px;color:var(--gr)}.lft .no svg{color:var(--rd)}
+.lfm{display:flex;flex-direction:column;gap:8px}
+.lfo{margin-top:14px;text-align:center;font-size:10.5px;color:var(--m3)}
+.pw{position:relative}.pw .ct{padding-right:42px}
+.pe{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:29px;height:29px;border-radius:7px;display:grid;place-items:center;color:var(--m2);border:1px solid var(--ln);background:var(--v3);z-index:3}
+.pe svg{width:13px;height:13px}
+.tc{border:1px solid var(--ln);border-radius:var(--r2);background:rgba(12,18,32,.8);padding:13px;position:relative;overflow:hidden}
+.tc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--m3)}
+.tc.granted::before{background:var(--gr)}.tc.revoked::before{background:var(--rd)}
+.th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--mo);font-size:13px;font-weight:900;color:#fff;background:linear-gradient(140deg,var(--cy2),var(--vi))}
+.tac{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.thi{margin-top:9px;border-top:1px solid var(--ln2);padding-top:7px;display:flex;flex-direction:column;gap:3px}
+.thi div{font-size:10px;color:var(--m3);font-family:var(--mo)}
+.nls{display:flex;flex-direction:column;gap:7px}
+.ni{display:flex;gap:9px;padding:10px;border-radius:var(--r1);border:1px solid var(--ln);background:var(--v3)}
+.ni.un{border-color:rgba(255,179,0,.4);background:rgba(255,179,0,.08)}
+.ni .nc{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--ln)}.ni .nc svg{width:13px;height:13px}
+.ni .nb{flex:1;min-width:0}.ni .nt2{font-size:12px;font-weight:800}
+.ni .nd{font-size:10px;color:var(--m3);font-family:var(--mo);margin-top:2px}
+.rob{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:var(--r1);border:1px solid rgba(0,255,200,.35);background:rgba(0,255,200,.09);color:#9CFFE8;font-size:11.5px;margin-bottom:12px}
+.rob svg{width:14px;height:14px}
+.gap{border:1px solid var(--ln);border-radius:var(--r1);background:var(--v3);padding:11px;display:flex;align-items:flex-start;gap:9px}
+.gap .gi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.gap .gb{flex:1;min-width:0}.gap .gt{font-size:12.5px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.hd,.nv,.be,.tst,.dwr,.scr,#pop,.ln,#ecm,#veil{display:none!important}body{padding:0;background:#fff;color:#000}}
+</style>
+</head>
+<body class="lk">
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-13h-6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6h14l2 6v4h-2M5 17H3v-4"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4a3 3 0 0 0-3 3v10a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3Z"/><path d="M9 8H7a3 3 0 0 0 0 6h2M15 8h2a3 3 0 0 1 0 6h-2"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17.5v.01"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 1 0 5 5L21 21l-3-3-9.5-9.5a4 4 0 0 1 6-2Z"/><path d="m6 15-3 3 3 3 3-3"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13M6 12l6 6 6-6M4 21h16"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V7M6 12l6-6 6 6M4 3h16"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5a3.5 3.5 0 0 1-.5 8.5H7Z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3" fill="currentColor"/><circle cx="15" cy="6" r="1.3" fill="currentColor"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/><circle cx="9" cy="18" r="1.3" fill="currentColor"/><circle cx="15" cy="18" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H4V4Z"/><path d="M20 4h-3a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H20V4Z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v6h8V3M8 21v-6h8v6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8"/><path d="M6.5 6.7C4 8.3 2 12 2 12s3.6 6.5 10 6.5c1.7 0 3.2-.4 4.5-1M19.5 15.3C21.2 13.8 22 12 22 12s-3.6-6.5-10-6.5c-.8 0-1.5.1-2.2.3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="15" r="1.6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-piston" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="8" rx="2"/><path d="M8 6h8M12 11v4M9 15h6l-1.5 6h-3z"/></symbol>
+<symbol id="i-batt" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10v4M6 10v4M10 10v4M14 10v4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chain" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 0 6h-1a3 3 0 0 1 0-6z"/><path d="M16 12a3 3 0 0 1 0 6h-1a3 3 0 0 1 0-6z"/><path d="M11 9h3M10 15h3"/></symbol>
+<symbol id="i-inj" viewBox="0 0 24 24"><path d="M10 2h4v6l2 3v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8l2-3z"/><path d="M10 13h4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M4 12h6M14 12h6"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-turbo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 6c3 2 3 4 0 6s-3 4 0 6M6 12c2-3 4-3 6 0s4 3 6 0"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></symbol>
+<symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></symbol>
+<symbol id="i-abs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 15V9l2.5 6L13 9v6M16 9v6"/></symbol>
+<symbol id="i-airbag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M16 16l4 4M4 20h8"/></symbol>
+<symbol id="i-belt" viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M9 21h6M12 17v4"/></symbol>
+<symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4h5a3 3 0 0 1 3 3v8H7z"/><path d="M5 15h13l2 5H5z"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4v5.6M12 14.4V20M4 12h5.6M14.4 12H20"/></symbol>
+<symbol id="i-align" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/><path d="M18 9v6"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4l11-2v20z"/><path d="M13 12h.01M3 21h18"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9M17 17l2-2M14 14l2-2"/></symbol>
+<symbol id="i-hv" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M21 10v4"/><path d="m11 9-2 3h3l-2 3"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M12 3a2 2 0 0 1 2 2v8a4 4 0 1 1-4 0V5a2 2 0 0 1 2-2Z"/><path d="M12 9v6"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 12 4 6a9 9 0 1 0 8-3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 12l5 5"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.5V16H8v-2.5A6 6 0 0 1 12 3Z"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M6 16v2M18 16v2M3 12h18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.6 3.6 0 0 1 0 6.6M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7L21 3Z"/><path d="m10 13.5 4-4"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 16l-4-4 4-4M5 12h11"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+<symbol id="i-gap" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M14 4h6v6h-6z" stroke-dasharray="2 2"/><path d="M4 14h6v6H4z" stroke-dasharray="2 2"/></symbol>
+</svg>
+
+<canvas id="ecm"></canvas><div id="veil"></div>
+
+<header class="hd"><div class="hdi">
+<div style="display:flex;align-items:center;gap:9px;min-width:0">
+<div class="mk"><svg class="i"><use href="#i-bolt"/></svg></div>
+<div><div class="bn">KEV FUSION 2026</div><div class="bs">Mégabase expert · 2006 → 2027</div></div></div>
+<div class="sp"></div>
+<div class="chs">
+<span class="ch in" id="chB"><svg class="i" style="width:12px;height:12px"><use href="#i-db"/></svg><b id="nBase">0</b></span>
+<span class="ch wa" id="chF"><svg class="i" style="width:12px;height:12px"><use href="#i-warn"/></svg><b id="nFault">0</b></span>
+<span class="ch ok" id="chI"><svg class="i" style="width:12px;height:12px"><use href="#i-ok"/></svg><b id="nInt">—</b></span>
+<span class="ch mg" id="chU"><svg class="i" style="width:12px;height:12px"><use href="#i-refresh"/></svg><b id="nUpd">—</b></span>
+<span class="ch" id="chR"><svg class="i" style="width:12px;height:12px"><use href="#i-user"/></svg><b id="nRole">—</b></span>
+<button class="snd" id="sndB" type="button" aria-pressed="true"><svg class="i"><use href="#i-sound"/></svg><span>ECM ON</span></button>
+<button class="ib" id="bellB" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="bd" id="bellN" style="display:none">0</span></button>
+<button class="lb" id="exitB" type="button"><svg class="i" style="width:13px;height:13px"><use href="#i-exit"/></svg><span>Quitter</span></button>
+</div></div></header>
+
+<nav class="nv"><div class="nvi" role="tablist">
+<button class="tb" type="button" aria-selected="true" data-v="diag"><svg class="i"><use href="#i-brain"/></svg>Diagnostic</button>
+<button class="tb" type="button" aria-selected="false" data-v="faults"><svg class="i"><use href="#i-warn"/></svg>Pannes<span class="n" id="bF">0</span></button>
+<button class="tb" type="button" aria-selected="false" data-v="tsb"><svg class="i"><use href="#i-book"/></svg>TSB<span class="n" id="bT">0</span></button>
+<button class="tb" type="button" aria-selected="false" data-v="serv"><svg class="i"><use href="#i-wrench"/></svg>Entretien<span class="n" id="bR">0</span></button>
+<button class="tb" type="button" aria-selected="false" data-v="dom"><svg class="i"><use href="#i-grid"/></svg>Domaines</button>
+<button class="tb" type="button" aria-selected="false" data-v="cat"><svg class="i"><use href="#i-db"/></svg>Mégabase<span class="n" id="bC">0</span></button>
+<button class="tb" type="button" aria-selected="false" data-v="gap"><svg class="i"><use href="#i-gap"/></svg>Lacunes<span class="n" id="bG">0</span></button>
+<button class="tb" type="button" aria-selected="false" data-v="int"><svg class="i"><use href="#i-ok"/></svg>Intégrité</button>
+<button class="tb hid" type="button" aria-selected="false" data-v="adm" id="tbAdm"><svg class="i"><use href="#i-shield"/></svg>Tableau de bord<span class="n" id="bA">0</span></button>
+</div></nav>
+
+<main class="wr">
+<div class="rob" id="roB" style="display:none"><svg class="i"><use href="#i-lock"/></svg><span><b>Mode tiers — lecture seule.</b> Diagnostic, pannes, TSB, entretien, mégabase et lacunes en consultation. Mise à jour, import et export réservés à l'administrateur.</span></div>
+
+<section class="be">
+<div class="bet"><span class="btl"><svg class="i"><use href="#i-gauge"/></svg>Corrélation ingénieur</span>
+<span class="ch" id="beState" style="height:23px;font-size:10px">Aucune sélection</span><span class="sp"></span>
+<span class="mi" id="beHint" style="max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Recherche sans accent — « skoda », « citroen »</span>
+<button class="bt sm a" id="bNew" type="button"><svg class="i"><use href="#i-refresh"/></svg>Nouvelle recherche</button></div>
+<div class="g5">
+<div class="fl"><span class="la"><span class="n" id="s1">1</span>Marque</span><div class="cmb" id="cBrand"></div></div>
+<div class="fl"><span class="la"><span class="n" id="s2">2</span>Modèle</span><div class="cmb" id="cModel"></div></div>
+<div class="fl"><span class="la"><span class="n" id="s3">3</span>Date fabrication</span><div class="cmb" id="cYear"></div></div>
+<div class="fl"><span class="la"><span class="n" id="s4">4</span>Cylindrée · type</span><div class="cmb" id="cFam"></div></div>
+<div class="fl"><span class="la"><span class="n" id="s5">5</span>Puissance réelle</span><div class="cmb" id="cHp"></div></div>
+</div>
+<div class="bts">
+<div class="fl" style="flex:1;min-width:180px"><label class="la" for="q"><svg class="i" style="width:10px;height:10px"><use href="#i-search"/></svg>Symptôme · DTC · organe</label>
+<input class="ct" id="q" type="search" placeholder="courroie, P0087, ABS, siège, éclairage…" style="height:31px"></div>
+<div class="sg" id="sevSeg"><button type="button" data-s="critique" class="c1" aria-pressed="false">Critique</button><button type="button" data-s="eleve" class="c2" aria-pressed="false">Élevé</button><button type="button" data-s="moyen" aria-pressed="false">Moyen</button><button type="button" data-s="info" aria-pressed="false">Info</button></div>
+<div class="fl" style="min-width:118px"><label class="la" for="selKind">Nature</label><select class="ct" id="selKind" style="height:31px;font-size:11.5px"><option value="">Toutes</option><option value="rappel">Rappels</option><option value="campagne">Campagnes</option><option value="tsb">TSB</option><option value="panne">Pannes</option></select></div>
+<div class="fl" style="min-width:108px"><label class="la" for="selSort">Tri</label><select class="ct" id="selSort" style="height:31px;font-size:11.5px"><option value="sev">Sévérité</option><option value="year">Année ↓</option><option value="alpha">A → Z</option><option value="src">Source</option></select></div>
+<div class="fl" style="min-width:138px"><label class="la" for="kmY">Usage · <b class="mo" id="kmYL" style="color:var(--cy)">15 000 km/an</b></label><input type="range" id="kmY" min="5000" max="60000" step="1000" value="15000"></div>
+<div class="fl" style="min-width:116px"><label class="la" for="selSev">Sollicitation</label><select class="ct" id="selSev" style="height:31px;font-size:11.5px"><option value="normal">Normale</option><option value="mixte">Mixte</option><option value="severe">Sévère</option></select></div>
+<div class="fl" style="min-width:108px"><label class="la" for="selClim">Climat</label><select class="ct" id="selClim" style="height:31px;font-size:11.5px"><option value="tempere">Tempéré</option><option value="froid">Froid</option><option value="chaud">Chaud</option></select></div>
+<button class="tw" id="tgB" type="button" aria-pressed="true"><span class="k"></span>Fiches marque</button>
+<button class="tw" id="tgR" type="button" aria-pressed="true"><span class="k"></span>Protocoles</button>
+<button class="tw" id="tgD" type="button" aria-pressed="false"><span class="k"></span>Traitées</button>
+<button class="bt sm" id="bRand" type="button"><svg class="i"><use href="#i-dice"/></svg>Aléatoire</button>
+<button class="bt sm v" id="bSave" type="button"><svg class="i"><use href="#i-save"/></svg>Mémoriser</button>
+</div>
+<div class="ds"><div class="dsh"><span class="la" style="color:var(--vi)"><svg class="i" style="width:11px;height:11px"><use href="#i-grid"/></svg>29 domaines · <b id="domSel" style="color:var(--cy)">tous</b></span><span class="sp"></span><button class="bt sm" id="bDomAll" type="button"><svg class="i"><use href="#i-refresh"/></svg>Tous</button></div><div class="dw" id="domStrip"></div></div>
+</section>
+
+<section class="vw on" id="v-diag"><div id="dGate"></div><div id="dVeh"></div><div id="dSpec"></div>
+<div class="g2" style="align-items:start">
+<div class="pn pd"><div class="sh"><div class="si k-am"><svg class="i"><use href="#i-warn"/></svg></div><div><h2>Pannes, campagnes &amp; rappels</h2><div class="sb" id="dFSub">—</div></div></div><div id="dF" class="fl2"></div></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="pn pd"><div class="sh"><div class="si k-bl"><svg class="i"><use href="#i-book"/></svg></div><div><h2>TSB &amp; bulletins</h2><div class="sb" id="dTSub">—</div></div></div><div id="dT" class="fl2"></div></div>
+<div class="pn pd"><div class="sh"><div class="si k-rd"><svg class="i"><use href="#i-bolt"/></svg></div><div><h2>Codes DTC corrélés</h2><div class="sb">Définitions · causes · contrôles</div></div></div><div id="dD"></div>
+<div style="display:flex;gap:6px;margin-top:11px;flex-wrap:wrap"><input class="ct" id="dtcIn" placeholder="Décodeur P0420, U0111…" style="flex:1;min-width:150px;height:35px;font-family:var(--mo);text-transform:uppercase"><button class="bt p" id="bDtc" type="button"><svg class="i"><use href="#i-search"/></svg>Décoder</button></div><div id="dtcOut" style="margin-top:9px"></div></div>
+</div></div></section>
+
+<section class="vw" id="v-faults"><div id="fVeh"></div>
+<div class="pn pd"><div class="sh"><div class="si k-rd"><svg class="i"><use href="#i-warn"/></svg></div><div><h2>Exploration corrélée</h2><div class="sb" id="fSub">—</div></div><span class="sp"></span>
+<button class="bt sm" id="bSelAll" type="button"><svg class="i"><use href="#i-check"/></svg>Tout</button>
+<button class="bt sm g" id="bBulkDone" type="button" disabled><svg class="i"><use href="#i-check"/></svg>Traitées</button>
+<button class="bt sm" id="bBulkCopy" type="button" disabled><svg class="i"><use href="#i-copy"/></svg>Copier</button></div><div id="fList" class="fl2"></div></div></section>
+
+<section class="vw" id="v-tsb"><div id="tVeh"></div>
+<div class="pn pd"><div class="sh"><div class="si k-bl"><svg class="i"><use href="#i-book"/></svg></div><div><h2>TSB &amp; bulletins techniques</h2><div class="sb" id="tSub">—</div></div><span class="sp"></span>
+<input class="ct" id="tsbQ" type="search" placeholder="Filtrer bulletin, organe, code…" style="width:min(240px,100%);height:33px"></div><div id="tList" class="fl2"></div></div></section>
+
+<section class="vw" id="v-serv"><div id="sVeh"></div><div id="sSpec"></div>
+<div class="pn pd" style="margin-bottom:12px;border-color:rgba(255,45,155,.32)"><div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-clock"/></svg></div><div><h2>Intervalles révisés constructeur</h2><div class="sb" id="rSub">—</div></div><span class="sp"></span><button class="bt sm" id="bRevAll" type="button"><svg class="i"><use href="#i-list"/></svg>Référentiel</button></div><div id="revList" style="display:flex;flex-direction:column;gap:10px"></div></div>
+<div class="pn pd"><div class="sh"><div class="si k-gr"><svg class="i"><use href="#i-wrench"/></svg></div><div><h2>Plan d'entretien réel</h2><div class="sb" id="sSub">—</div></div><span class="sp"></span><button class="bt sm" id="bPrint" type="button"><svg class="i"><use href="#i-book"/></svg>Imprimer</button><button class="bt sm" id="bCopyPlan" type="button"><svg class="i"><use href="#i-copy"/></svg>Copier</button></div><div id="sPlan" class="plan"></div></div>
+<div class="pn pd" id="revAllBox" style="margin-top:12px;display:none"><div class="sh"><div class="si k-vi"><svg class="i"><use href="#i-db"/></svg></div><div><h2>Référentiel des révisions</h2><div class="sb" id="revAllSub">—</div></div><span class="sp"></span><input class="ct" id="revQ" type="search" placeholder="Filtrer…" style="width:min(220px,100%);height:33px"></div><div id="revAllList" style="display:flex;flex-direction:column;gap:10px"></div></div>
+</section>
+
+<section class="vw" id="v-dom">
+<div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-vi"><svg class="i"><use href="#i-grid"/></svg></div><div><h2>Couverture des 29 domaines</h2><div class="sb" id="covSub">—</div></div><span class="sp"></span><button class="bt sm" id="bCovClear" type="button"><svg class="i"><use href="#i-refresh"/></svg>Réinitialiser</button></div><div class="cov" id="covGrid"></div></div>
+<div class="pn pd"><div class="sh"><div class="si k-am"><svg class="i"><use href="#i-list"/></svg></div><div><h2 id="domTitle">Fiches du référentiel</h2><div class="sb" id="domSub">—</div></div></div><div id="domList" class="fl2"></div></div></section>
+
+<section class="vw" id="v-cat"><div class="g4" style="margin-bottom:12px" id="catStats"></div>
+<div class="pn pd"><div class="sh"><div class="si k-cy"><svg class="i"><use href="#i-db"/></svg></div><div><h2>Mégabase motorisations</h2><div class="sb" id="catSub">—</div></div><span class="sp"></span>
+<input class="ct" id="catQ" type="search" placeholder="marque, modèle, code, 1.6 tdi…" style="width:min(240px,100%);height:33px">
+<button class="bt sm" id="bCatAll" type="button"><svg class="i"><use href="#i-check"/></svg>Tout</button><button class="bt sm v" id="bCatLoad" type="button" disabled><svg class="i"><use href="#i-eye"/></svg>Charger</button></div>
+<div class="twrap"><table id="catT"><thead><tr><th style="width:30px"></th>
+<th class="so ac" data-k="brand">Marque</th><th class="so" data-k="model">Modèle</th><th class="so" data-k="years">Fabrication</th>
+<th class="so" data-k="fam">Cylindrée · type</th><th class="so" data-k="disp">cm³ / kWh</th><th class="so" data-k="hp">ch</th>
+<th class="so" data-k="kw">kW</th><th class="so" data-k="code">Code</th><th class="so" data-k="fuel">Énergie</th><th>Technologie</th><th style="width:52px"></th></tr></thead><tbody id="catB"></tbody></table></div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:11px"><span class="mi" id="catPg">—</span><span class="sp"></span><button class="bt sm" id="catP" type="button">← Préc.</button><button class="bt sm" id="catN" type="button">Suiv. →</button></div></div>
+<div class="pn pd" style="margin-top:12px"><div class="sh"><div class="si k-vi"><svg class="i"><use href="#i-save"/></svg></div><div><h2>Vues mémorisées</h2><div class="sb">Glisser pour réordonner</div></div></div><div id="views" style="display:flex;flex-direction:column;gap:6px"></div></div></section>
+
+<section class="vw" id="v-gap">
+<div class="g4" style="margin-bottom:12px" id="gapStats"></div>
+<div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-am"><svg class="i"><use href="#i-gap"/></svg></div><div><h2>Recherche de lacunes</h2><div class="sb" id="gapSub">Absences de marques, modèles, motorisations, pannes et entretien</div></div><span class="sp"></span>
+<select class="ct" id="gapFil" style="width:min(180px,100%);height:33px;font-size:11.5px"><option value="">Toutes catégories</option><option value="brand">Marques</option><option value="model">Modèles</option><option value="engine">Motorisations</option><option value="fault">Affectation pannes</option><option value="serv">Entretien</option><option value="domain">Domaines</option></select>
+<button class="bt p" id="bGapScan" type="button"><svg class="i"><use href="#i-search"/></svg>Relancer</button>
+<button class="bt g" id="bGapFix" type="button"><svg class="i"><use href="#i-wrench"/></svg>Tout résoudre</button></div>
+<div id="gapList" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="pn pd"><div class="sh"><div class="si k-cy"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Journal des résolutions</h2><div class="sb">Chaque lacune résolue est appliquée comme mise à jour</div></div></div><div id="gapLog" style="display:flex;flex-direction:column;gap:6px"></div></div></section>
+
+<section class="vw" id="v-int"><div class="pn pd">
+<div class="sh"><div class="si k-gr"><svg class="i"><use href="#i-ok"/></svg></div><div><h2>Intégrité de la mégabase</h2><div class="sb">Marque → modèle → fabrication → motorisation → puissance → domaines → entretien</div></div><span class="sp"></span>
+<button class="bt p" id="bAudit" type="button"><svg class="i"><use href="#i-refresh"/></svg>Relancer</button><button class="bt a" id="bRepair" type="button"><svg class="i"><use href="#i-wrench"/></svg>Corriger</button></div>
+<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+<svg class="gg" viewBox="0 0 120 120"><defs><linearGradient id="grd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="52" stop-color="#A56BFF"/><stop offset="100" stop-color="#2BFF88"/></linearGradient></defs>
+<circle class="tk" cx="60" cy="60" r="50"/><circle class="vl" id="gVal" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="314"/>
+<text x="60" y="58" font-size="25" id="gTxt">0%</text><text x="60" y="76" font-size="8.5" fill="#657C99" letter-spacing="2">INTÉGRITÉ</text></svg>
+<div class="g4" style="flex:1;min-width:240px" id="aStats"></div></div>
+<div id="aChecks" style="display:flex;flex-direction:column;gap:7px"></div><div id="aIssues" style="margin-top:13px"></div></div></section>
+
+<section class="vw" id="v-adm">
+<div class="pn pd" style="border-color:rgba(43,255,136,.35);margin-bottom:12px">
+<div class="sh"><div class="si k-gr"><svg class="i"><use href="#i-unlock"/></svg></div><div><h2>Tableau de bord administrateur</h2><div class="sb">Session expire à <b id="admExp" class="mo">—</b></div></div><span class="sp"></span><button class="bt r" id="bLock" type="button"><svg class="i"><use href="#i-lock"/></svg>Verrouiller</button></div>
+<div class="g4" id="admStats"></div></div>
+
+<div class="pn pd" style="margin-bottom:12px;border-color:rgba(0,255,200,.34)">
+<div class="sh"><div class="si k-te"><svg class="i"><use href="#i-users"/></svg></div><div><h2>Gestion des tiers</h2><div class="sb" id="tiersSub">Connexion prénom + mot de passe · révocation temps réel</div></div><span class="sp"></span>
+<input class="ct" id="tiersQ" type="search" placeholder="Rechercher prénom…" style="width:min(170px,100%);height:33px">
+<button class="bt r sm" id="bRevAllT" type="button"><svg class="i"><use href="#i-ban"/></svg>Tout révoquer</button></div>
+<div class="g3" style="margin-bottom:12px">
+<div class="fl"><label class="la" for="pwCur">Mot de passe tiers actuel</label><input class="ct" id="pwCur" readonly></div>
+<div class="fl"><label class="la" for="pwNew">Nouveau mot de passe tiers</label><input class="ct" id="pwNew" placeholder="min. 5 caractères"></div>
+<div class="fl"><label class="la">&nbsp;</label><button class="bt t" id="bPwSet" type="button" style="height:40px"><svg class="i"><use href="#i-key"/></svg>Appliquer en temps réel</button></div></div>
+<div class="g4" style="margin-bottom:12px" id="tiersStats"></div><div id="tiersList" style="display:flex;flex-direction:column;gap:9px"></div></div>
+
+<div class="pn pd" style="margin-bottom:12px;border-color:rgba(255,45,155,.32)">
+<div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-refresh"/></svg></div><div><h2>Mises à jour de la mégabase</h2><div class="sb" id="updSub">Manuelle admin · automatique 30 jours admin et tiers</div></div><span class="sp"></span>
+<button class="tw" id="tgAuto" type="button" aria-pressed="true"><span class="k"></span>Auto 30 j</button>
+<button class="bt m" id="bUpdMan" type="button"><svg class="i"><use href="#i-cloud"/></svg>Mise à jour manuelle</button></div>
+<div class="g4" id="updStats" style="margin-bottom:12px"></div><div id="updLog" style="display:flex;flex-direction:column;gap:6px"></div></div>
+
+<div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-vi"><svg class="i"><use href="#i-save"/></svg></div><div><h2>Import / export — administrateur seul</h2></div></div>
+<div class="g2">
+<label class="bt" style="height:48px;justify-content:center;cursor:pointer"><svg class="i"><use href="#i-up"/></svg>Importer JSON<input type="file" id="fileImp" accept=".json,application/json" style="display:none"></label>
+<button class="bt" id="bExp" type="button" style="height:48px;justify-content:center"><svg class="i"><use href="#i-down"/></svg>Exporter la mégabase</button></div>
+<div class="nt in" style="margin-top:11px">Formats acceptés : export KEV complet, <span class="mo">vehicles / faults / revisions / tiers</span>, sauvegarde auto-diagnostic (<span class="mo">customs / recalls / tsb / modelsExtra / overrides</span>). Un fichier vide laisse la base intacte.</div></div>
+
+<div class="pn pd" style="margin-bottom:12px;border-color:rgba(0,229,255,.3)"><div class="sh"><div class="si k-cy"><svg class="i"><use href="#i-wave"/></svg></div><div><h2>Fond ECM — réglages live</h2><div class="sb">Canvas multicolore, tracés engine control module, son synchronisé</div></div><span class="sp"></span>
+<button class="bt sm" id="ecmReset" type="button"><svg class="i"><use href="#i-refresh"/></svg>Réinitialiser</button>
+<button class="bt sm v" id="ecmRand" type="button"><svg class="i"><use href="#i-dice"/></svg>Aléatoire</button></div>
+<div class="g4">
+<div class="fl"><label class="la" for="eSpeed">Vitesse · <b class="mo" id="eSpeedL">1.0×</b></label><input type="range" id="eSpeed" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="fl"><label class="la" for="eTraces">Tracés · <b class="mo" id="eTracesL">5</b></label><input type="range" id="eTraces" min="1" max="10" step="1" value="5"></div>
+<div class="fl"><label class="la" for="eAmp">Amplitude · <b class="mo" id="eAmpL">60</b></label><input type="range" id="eAmp" min="10" max="140" step="5" value="60"></div>
+<div class="fl"><label class="la" for="eGlow">Lueur · <b class="mo" id="eGlowL">14</b></label><input type="range" id="eGlow" min="0" max="34" step="1" value="14"></div>
+<div class="fl"><label class="la" for="eDens">Particules · <b class="mo" id="eDensL">70</b></label><input type="range" id="eDens" min="0" max="220" step="10" value="70"></div>
+<div class="fl"><label class="la" for="eHue">Rotation teinte · <b class="mo" id="eHueL">8</b></label><input type="range" id="eHue" min="0" max="40" step="1" value="8"></div>
+<div class="fl"><label class="la" for="eVol">Volume ECM · <b class="mo" id="eVolL">28 %</b></label><input type="range" id="eVol" min="0" max="100" step="2" value="28"></div>
+<div class="fl"><label class="la" for="ePal">Palette</label><select class="ct" id="ePal"><option value="0">Cyan · Magenta · Ambre</option><option value="1">Acide · Bleu · Violet</option><option value="2">Turquoise · Rose · Or</option><option value="3">Spectre complet</option></select></div>
+<div class="fl"><label class="la">Affichage</label><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tw" id="eGrid" type="button" aria-pressed="true"><span class="k"></span>Grille</button><button class="tw" id="ePart" type="button" aria-pressed="true"><span class="k"></span>Particules</button></div></div>
+</div></div>
+
+<div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-cy"><svg class="i"><use href="#i-plus"/></svg></div><div><h2>Ajouter une motorisation</h2></div></div>
+<form id="addEng" class="g3">
+<div class="fl"><label class="la" for="aeB">Marque</label><input class="ct" id="aeB" list="brandList" required placeholder="Peugeot"></div>
+<div class="fl"><label class="la" for="aeM">Modèle</label><input class="ct" id="aeM" required placeholder="308 III"></div>
+<div class="fl"><label class="la" for="aeY">Fabrication</label><input class="ct" id="aeY" required placeholder="2021-2026"></div>
+<div class="fl"><label class="la" for="aeF">Cylindrée · type</label><input class="ct" id="aeF" required placeholder="1.2 PureTech"></div>
+<div class="fl"><label class="la" for="aeH">Puissance ch</label><input class="ct" id="aeH" type="number" min="1" max="2500" required placeholder="130"></div>
+<div class="fl"><label class="la" for="aeC">Code moteur</label><input class="ct" id="aeC" required placeholder="EB2DTS"></div>
+<div class="fl"><label class="la" for="aeU">Énergie</label><select class="ct" id="aeU"><option value="E">Essence</option><option value="D">Diesel</option><option value="H">Hybride</option><option value="P">PHEV</option><option value="EV">Électrique</option><option value="G">GPL</option></select></div>
+<div class="fl"><label class="la" for="aeD">cm³ ou kWh</label><input class="ct" id="aeD" placeholder="1199 ou 77"></div>
+<div class="fl"><label class="la" for="aeT">Technologie</label><input class="ct" id="aeT" placeholder="Courroie humide"></div>
+<div style="grid-column:1/-1"><button class="bt g" type="submit" style="height:40px"><svg class="i"><use href="#i-plus"/></svg>Ajouter à la mégabase</button></div></form><datalist id="brandList"></datalist></div>
+
+<div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-am"><svg class="i"><use href="#i-plus"/></svg></div><div><h2>Ajouter une fiche panne / campagne / TSB</h2></div></div>
+<form id="addF" class="g2">
+<div class="fl"><label class="la" for="afT">Titre</label><input class="ct" id="afT" required></div>
+<div class="fl"><label class="la" for="afSc">Portée</label><select class="ct" id="afSc"><option value="engine">Famille moteur</option><option value="model">Modèle</option><option value="brand">Marque</option></select></div>
+<div class="fl"><label class="la" for="afB">Marques (virgules)</label><input class="ct" id="afB" required placeholder="peugeot, citroen"></div>
+<div class="fl"><label class="la" for="afG">Famille moteur / id modèle</label><input class="ct" id="afG"></div>
+<div class="fl"><label class="la" for="afK">Nature</label><select class="ct" id="afK"><option value="panne">Panne</option><option value="rappel">Rappel</option><option value="campagne">Campagne</option><option value="tsb">TSB</option></select></div>
+<div class="fl"><label class="la" for="afS">Sévérité</label><select class="ct" id="afS"><option value="critique">Critique</option><option value="eleve">Élevé</option><option value="moyen">Moyen</option><option value="info">Info</option></select></div>
+<div class="fl"><label class="la" for="afY0">Année début</label><input class="ct" id="afY0" type="number" min="2000" max="2030" value="2006"></div>
+<div class="fl"><label class="la" for="afY1">Année fin</label><input class="ct" id="afY1" type="number" min="2000" max="2030" value="2027"></div>
+<div class="fl" style="grid-column:1/-1"><label class="la">Domaines</label><div class="dw" id="afDom"></div></div>
+<div class="fl" style="grid-column:1/-1"><label class="la" for="afSy">Symptômes détaillés</label><textarea class="ct" id="afSy" rows="2"></textarea></div>
+<div class="fl" style="grid-column:1/-1"><label class="la" for="afP">Protocole (une étape par ligne)</label><textarea class="ct" id="afP" rows="3"></textarea></div>
+<div class="fl"><label class="la" for="afO">Organes</label><input class="ct" id="afO"></div>
+<div class="fl"><label class="la" for="afD">DTC</label><input class="ct" id="afD" placeholder="P0016, P0521"></div>
+<div class="fl" style="grid-column:1/-1"><label class="la" for="afSr">Source</label><input class="ct" id="afSr" required placeholder="Rappel Conso / TSB constructeur"></div>
+<div style="grid-column:1/-1"><button class="bt a" type="submit" style="height:40px"><svg class="i"><use href="#i-plus"/></svg>Enregistrer</button></div></form></div>
+
+<div class="pn pd" style="margin-bottom:12px"><div class="sh"><div class="si k-mg"><svg class="i"><use href="#i-clock"/></svg></div><div><h2>Ajouter un intervalle révisé</h2></div></div>
+<form id="addRev" class="g3">
+<div class="fl"><label class="la" for="arB">Marques</label><input class="ct" id="arB" required placeholder="ford"></div>
+<div class="fl"><label class="la" for="arM">Famille / code regex</label><input class="ct" id="arM" required placeholder="2\.0 EcoBlue|BKF"></div>
+<div class="fl"><label class="la" for="arO">Organe</label><input class="ct" id="arO" required placeholder="Chaîne de distribution"></div>
+<div class="fl"><label class="la" for="arOK">Ancien km</label><input class="ct" id="arOK" type="number" min="0" step="5000" value="240000"></div>
+<div class="fl"><label class="la" for="arNK">Nouveau km</label><input class="ct" id="arNK" type="number" min="0" step="5000" required value="160000"></div>
+<div class="fl"><label class="la" for="arOM">Ancien mois</label><input class="ct" id="arOM" type="number" min="0" step="6" value="120"></div>
+<div class="fl"><label class="la" for="arNM">Nouveau mois</label><input class="ct" id="arNM" type="number" min="0" step="6" value="96"></div>
+<div class="fl"><label class="la" for="arS">Source</label><input class="ct" id="arS" required placeholder="TSB Ford"></div>
+<div class="fl" style="grid-column:1/-1"><label class="la" for="arN">Motif</label><input class="ct" id="arN"></div>
+<div style="grid-column:1/-1"><button class="bt v" type="submit" style="height:40px"><svg class="i"><use href="#i-plus"/></svg>Enregistrer</button></div></form></div>
+
+<div class="pn pd" style="border-color:rgba(255,59,78,.3)"><div class="sh"><div class="si k-rd"><svg class="i"><use href="#i-trash"/></svg></div><div><h2>Zone sensible</h2><div class="sb">Actions annulables</div></div></div>
+<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="bt" id="bClearN" type="button"><svg class="i"><use href="#i-x"/></svg>Effacer notes</button>
+<button class="bt r" id="bWipe" type="button"><svg class="i"><use href="#i-trash"/></svg>Réinitialiser la base</button>
+<button class="bt r" id="bFixCache" type="button"><svg class="i"><use href="#i-refresh"/></svg>Purger cache &amp; recharger</button></div></div>
+</section>
+</main>
+
+<div id="pop"></div><div class="scr" id="scrim"></div>
+
+<aside class="dwr" id="drawer" aria-hidden="true">
+<div class="dh"><div class="si k-vi" id="dwI"><svg class="i"><use href="#i-brain"/></svg></div>
+<div style="flex:1;min-width:0"><h3 id="dwT" style="font-size:15px">—</h3><div class="sb" id="dwS">—</div></div>
+<button class="xb" id="dwX" type="button" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="db" id="dwB"></div><div class="df" id="dwF"></div></aside>
+
+<aside class="dwr" id="notifDw" aria-hidden="true">
+<div class="dh"><div class="si k-am"><svg class="i"><use href="#i-bell"/></svg></div>
+<div style="flex:1;min-width:0"><h3 style="font-size:15px">Notifications</h3><div class="sb" id="nfS">—</div></div>
+<button class="xb" id="nfX" type="button" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="db"><div class="nls" id="nfList"></div></div>
+<div class="df"><button class="bt" id="nfRead" type="button"><svg class="i"><use href="#i-check"/></svg>Tout lire</button><button class="bt r" id="nfClear" type="button"><svg class="i"><use href="#i-trash"/></svg>Vider</button></div></aside>
+
+<div class="ov" id="ovl"><div class="ovb">
+<div style="text-align:center;margin-bottom:14px"><div class="si k-vi" style="width:52px;height:52px;margin:0 auto 10px;border-radius:16px"><svg class="i" style="width:24px;height:24px"><use href="#i-cloud"/></svg></div><h2 id="ovT">Traitement</h2><div class="sb" id="ovS">—</div></div>
+<div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:850;margin-bottom:5px"><span id="ovStep" style="color:var(--cy)">Étape 1/8</span><span class="mo" id="ovPct">0 %</span></div>
+<div class="bb"><i id="ovBar"></i></div><div class="mi" id="ovDet" style="margin:6px 0 12px">Initialisation…</div><div class="lg" id="ovLog"></div>
+<div class="g4" style="margin-top:12px"><div class="st" style="padding:9px"><div class="sv" style="font-size:19px" id="ovB">0</div><div class="sl">Avant</div></div>
+<div class="st" style="padding:9px"><div class="sv" style="font-size:19px;color:var(--gr)" id="ovA">+0</div><div class="sl">Ajouts</div></div>
+<div class="st" style="padding:9px"><div class="sv" style="font-size:19px;color:var(--am)" id="ovM">+0</div><div class="sl">Fiches</div></div>
+<div class="st" style="padding:9px"><div class="sv" style="font-size:19px;color:var(--cy)" id="ovAf">0</div><div class="sl">Après</div></div></div>
+<div id="ovRes" style="margin-top:12px"></div><button class="bt p" id="ovX" type="button" style="width:100%;height:40px;justify-content:center;margin-top:12px;display:none">Fermer</button></div></div>
+
+<div class="ln" id="launch"><div class="lni">
+<div class="lhd"><div class="mk"><svg class="i"><use href="#i-bolt"/></svg></div>
+<div class="ltt">KEV FUSION 2026</div><div class="lsb">Mégabase diagnostic · 2006 → 2027 · 29 domaines</div>
+<div class="lst" id="lStats"></div><div class="nt" id="selfBox" style="margin-top:12px;text-align:left">Auto-vérification…</div></div>
+<div class="lcs">
+<div class="lc ad"><div class="lch"><div class="si k-vi" style="width:40px;height:40px;border-radius:13px"><svg class="i" style="width:20px;height:20px"><use href="#i-shield"/></svg></div><div><h3>Administrateur</h3><div class="sb">Contrôle total · tableau de bord</div></div></div>
+<div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Mégabase, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Gestion tiers &amp; mot de passe temps réel</div><div><svg class="i"><use href="#i-check"/></svg>Mise à jour manuelle · import · export</div><div><svg class="i"><use href="#i-check"/></svg>Recherche de lacunes &amp; résolution</div></div>
+<form id="admForm" class="lfm">
+<label class="sr" for="admPwd">Code administrateur</label>
+<div class="pw"><input class="ct" id="admPwd" type="password" inputmode="text" placeholder="Code administrateur" autocomplete="off" autocapitalize="off" spellcheck="false" style="height:46px;letter-spacing:.24em;text-align:center;font-size:15px">
+<button class="pe" type="button" id="admEye" aria-label="Afficher"><svg class="i"><use href="#i-eye"/></svg></button></div>
+<button class="bt p" id="admGo" type="submit" style="height:44px;justify-content:center;font-size:13.5px"><svg class="i"><use href="#i-unlock"/></svg>Ouvrir le tableau de bord</button>
+<p id="admErr" class="nt ba" style="display:none;font-size:11.5px">Code administrateur incorrect.</p></form></div>
+<div class="lc ts"><div class="lch"><div class="si k-te" style="width:40px;height:40px;border-radius:13px"><svg class="i" style="width:20px;height:20px"><use href="#i-user"/></svg></div><div><h3>Accès tiers expert</h3><div class="sb">Prénom + mot de passe fourni</div></div></div>
+<div class="lft"><div><svg class="i"><use href="#i-check"/></svg>Diagnostic, pannes, TSB, entretien réel</div><div><svg class="i"><use href="#i-check"/></svg>Mégabase, domaines, lacunes, copie</div><div class="no"><svg class="i"><use href="#i-x"/></svg>Aucune modification ni import/export</div><div class="no"><svg class="i"><use href="#i-x"/></svg>Accès révocable à tout instant</div></div>
+<form id="tiersForm" class="lfm">
+<label class="sr" for="tName">Prénom</label>
+<input class="ct" id="tName" type="text" placeholder="Votre prénom (identifiant)" autocomplete="off" autocapitalize="words" maxlength="24" style="height:46px;text-align:center;font-size:15px;font-weight:750">
+<label class="sr" for="tPwd">Mot de passe tiers</label>
+<div class="pw"><input class="ct" id="tPwd" type="password" placeholder="Mot de passe tiers" autocomplete="off" style="height:46px;text-align:center;font-size:15px;letter-spacing:.14em">
+<button class="pe" type="button" id="tEye" aria-label="Afficher"><svg class="i"><use href="#i-eye"/></svg></button></div>
+<button class="bt t" type="submit" style="height:44px;justify-content:center;font-size:13.5px"><svg class="i"><use href="#i-unlock"/></svg>Se connecter en tiers</button>
+<p id="tErr" class="nt ba" style="display:none;font-size:11.5px">—</p>
+<p class="mi" style="text-align:center">Mot de passe par défaut : Expert83</p></form></div>
+</div>
+<div class="lfo">Base embarquée hors ligne · mise à jour automatique tous les 30 jours · aucune donnée envoyée sur un serveur.</div>
+</div></div>
+
+<div class="tst" id="toasts"></div>
+
+<script>
+/* ═══ NOYAU : fond ECM canvas + son + authentification + auto-vérification ═══ */
+(function(){
+var K=window.KF={errors:[],checks:[],role:null,ready:false,tier:null};
+K.$=function(i){return document.getElementById(i)};
+K.err=function(m){K.errors.push(String(m));if(K.errors.length>25)K.errors.shift();try{K.paint()}catch(e){}};
+window.addEventListener("error",function(e){K.err((e.message||"erreur")+(e.filename?" @"+String(e.filename).split("/").pop():"")+(e.lineno?":"+e.lineno:""))});
+window.addEventListener("unhandledrejection",function(e){K.err("promesse : "+((e.reason&&e.reason.message)||e.reason))});
+K.repair=function(){var done=function(){try{location.replace(location.pathname+"?r="+Date.now())}catch(e){location.reload()}};
+var p=Promise.resolve();
+try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p=p.then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){return Promise.all(r.map(function(x){return x.unregister().catch(function(){})}))})}catch(e){}
+try{if(window.caches&&caches.keys)p=p.then(function(){return caches.keys()}).then(function(k){return Promise.all(k.map(function(x){return caches.delete(x).catch(function(){})}))})}catch(e){}
+p.then(done,done);setTimeout(done,1800)};
+K.paint=function(){var b=K.$("selfBox");if(!b)return;
+var bad=K.checks.filter(function(c){return !c.ok}),fatal=bad.some(function(c){return c.f})||K.errors.length>0||!K.ready;
+b.className="nt "+(fatal?"ba":bad.length?"wa":"ok");
+var h="<b>Auto-vérification :</b> "+(K.checks.length-bad.length)+"/"+K.checks.length+" contrôles OK";
+if(!K.ready)h+=" — <b>moteur non chargé</b>";
+if(K.errors.length)h+=" — <b>"+K.errors.length+" erreur(s)</b>";
+h+=' <button class="bt sm" id="selfRe" type="button" style="margin-left:7px">Relancer</button>';
+if(fatal)h+=' <button class="bt sm r" id="selfFix" type="button" style="margin-left:5px">Purger &amp; recharger</button>';
+h+='<details style="margin-top:6px"'+(fatal?" open":"")+'><summary>Détail</summary><div class="scl">';
+K.checks.forEach(function(c){h+='<div style="color:'+(c.ok?"var(--gr)":c.f?"var(--rd)":"var(--am)")+'">'+(c.ok?"✓":"✗")+" "+c.l+(c.d?" — "+c.d:"")+"</div>"});
+K.errors.slice(-5).forEach(function(m){h+='<div style="color:var(--rd)">✗ '+String(m).replace(/[<>&]/g,"")+"</div>"});
+if(!K.checks.length&&!K.errors.length)h+='<div style="color:var(--m2)">Initialisation…</div>';
+h+="</div></details>";b.innerHTML=h;
+var r=K.$("selfRe");if(r)r.onclick=function(){if(window.KF_RECHECK)window.KF_RECHECK();else K.paint()};
+var f=K.$("selfFix");if(f)f.onclick=function(){f.disabled=true;f.textContent="Purge…";K.repair()}};
+K.set=function(l){K.checks=l||[];K.paint()};
+K.unlock=function(role,tier){K.role=role;K.tier=tier||null;var L=K.$("launch");if(L)L.classList.add("off");
+document.body.classList.remove("lk");
+try{if(role==="tier")localStorage.setItem("kf.ses",JSON.stringify({r:"tier",n:tier}));else localStorage.removeItem("kf.ses")}catch(e){}
+try{window.dispatchEvent(new CustomEvent("kf:unlock",{detail:{role:role,tier:tier||null}}))}catch(e){}};
+K.lock=function(){K.role=null;K.tier=null;var L=K.$("launch");if(L)L.classList.remove("off");document.body.classList.add("lk");
+try{localStorage.removeItem("kf.ses")}catch(e){}
+["admPwd","tPwd"].forEach(function(i){var p=K.$(i);if(p){p.value="";p.type="password"}});
+try{window.dispatchEvent(new CustomEvent("kf:lock"))}catch(e){}};
+var E=window.ECM={speed:1,traces:5,amp:60,glow:14,dens:70,hue:8,vol:.28,pal:0,grid:true,part:true,sound:true};
+var PAL=[[188,320,42],[100,215,275],[168,335,50],[0,60,120,180,240,300]];
+var cv=K.$("ecm"),cx=cv.getContext("2d"),W=0,H=0,DPR=1,t0=performance.now(),phase=0,parts=[],beat=0,lastBeat=-1;
+function size(){DPR=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
+parts=[];for(var i=0;i<220;i++)parts.push({x:Math.random()*W,y:Math.random()*H,v:.12+Math.random()*.5,r:.6+Math.random()*1.7})}
+window.addEventListener("resize",size);
+function wave(u){u=u-Math.floor(u);
+function g(c,w,a){var d=Math.abs(u-c);return d<w?a*Math.cos(d/w*Math.PI/2):0}
+return g(.16,.045,.16)+g(.28,.012,-.14)+g(.30,.016,1)+g(.325,.014,-.26)+g(.50,.075,.30)}
+function hue(i,tt){var p=PAL[E.pal]||PAL[0];return (p[i%p.length]+tt*E.hue)%360}
+var AC=null,humG=null;
+function audio(){if(AC||!E.sound)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();
+humG=AC.createGain();humG.gain.value=0;humG.connect(AC.destination);
+var o=AC.createOscillator();o.type="sawtooth";o.frequency.value=58;
+var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=180;
+o.connect(lp);lp.connect(humG);o.start();humG.gain.value=E.vol*.05}catch(e){AC=null}}
+function blip(){if(!AC||!E.sound)return;try{var o=AC.createOscillator(),g=AC.createGain();
+o.type="sine";o.frequency.value=1180;g.gain.value=0;o.connect(g);g.connect(AC.destination);
+var n=AC.currentTime;g.gain.linearRampToValueAtTime(E.vol*.16,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+.13);
+o.frequency.exponentialRampToValueAtTime(760,n+.12);o.start(n);o.stop(n+.15)}catch(e){}}
+function setSound(on){E.sound=on;var b=K.$("sndB");
+b.className="snd"+(on?"":" off");b.setAttribute("aria-pressed",String(on));
+b.innerHTML='<svg class="i"><use href="#'+(on?"i-sound":"i-mute")+'"/></svg><span>ECM '+(on?"ON":"OFF")+'</span>';
+if(on){audio();if(AC&&AC.state==="suspended")AC.resume();if(humG)humG.gain.value=E.vol*.05}else if(humG)humG.gain.value=0}
+window.ECM_SETSOUND=setSound;window.ECM_AUDIO=audio;
+function loop(now){var dt=Math.min((now-t0)/1000,.05);t0=now;phase+=dt*E.speed*.55;
+cx.clearRect(0,0,W,H);
+var grd=cx.createLinearGradient(0,0,W,H);
+grd.addColorStop(0,"hsla("+hue(0,phase*8)+",85%,7%,1)");
+grd.addColorStop(.5,"rgba(5,7,12,1)");
+grd.addColorStop(1,"hsla("+hue(1,phase*8)+",80%,8%,1)");
+cx.fillStyle=grd;cx.fillRect(0,0,W,H);
+if(E.grid){cx.strokeStyle="rgba(30,48,80,.5)";cx.lineWidth=1;cx.beginPath();
+for(var x=0;x<W;x+=44){cx.moveTo(x,0);cx.lineTo(x,H)}
+for(var y=0;y<H;y+=44){cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke()}
+if(E.part){for(var i=0;i<Math.min(E.dens,parts.length);i++){var p=parts[i];
+p.x+=p.v*E.speed*1.4;if(p.x>W+4)p.x=-4;
+cx.fillStyle="hsla("+hue(i%3,phase*8)+",95%,68%,.34)";
+cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
+var n=Math.max(1,E.traces),span=H/(n+1);
+for(var k=0;k<n;k++){var base=span*(k+1),hu=hue(k,phase*8),am=E.amp*(1-k*.055);
+cx.save();cx.shadowBlur=E.glow;cx.shadowColor="hsla("+hu+",100%,60%,.9)";
+cx.strokeStyle="hsla("+hu+",100%,"+(k===0?66:58)+"%,"+(k===0?.98:.62)+")";
+cx.lineWidth=k===0?2.3:1.5;cx.beginPath();
+var step=Math.max(2,W/460);
+for(var px=0;px<=W;px+=step){var u=px/W*2.1-phase-k*.13,v=wave(u),yy=base-v*am;
+if(px===0)cx.moveTo(px,yy);else cx.lineTo(px,yy)}
+cx.stroke();cx.restore()}
+var b=Math.floor(phase*2.1);if(b!==lastBeat){lastBeat=b;beat=1;blip()}
+beat*=.9;cx.fillStyle="hsla("+hue(2,phase*8)+",100%,64%,"+(beat*.10)+")";cx.fillRect(0,0,W,H);
+requestAnimationFrame(loop)}
+size();requestAnimationFrame(loop);
+function bind(){
+var ap=K.$("admPwd"),af=K.$("admForm"),ae=K.$("admErr"),ay=K.$("admEye"),ag=K.$("admGo");
+function adminGo(ev){if(ev)ev.preventDefault();var v=((ap&&ap.value)||"").trim();
+if(v==="Kevin83600"){if(ae)ae.style.display="none";if(ap)ap.value="";audio();K.unlock("admin")}
+else{if(ae)ae.style.display="block";if(ap){ap.value="";ap.focus()}}}
+if(af)af.addEventListener("submit",adminGo,false);
+if(ag)ag.addEventListener("click",adminGo,false);
+if(ap)ap.addEventListener("keydown",function(e){if(e.key==="Enter")adminGo(e)},false);
+if(ay&&ap)ay.addEventListener("click",function(){var s=ap.type==="password";ap.type=s?"text":"password";
+ay.innerHTML='<svg class="i"><use href="#'+(s?"i-eyeoff":"i-eye")+'"/></svg>';ap.focus()},false);
+var tp=K.$("tPwd"),ty=K.$("tEye");
+if(ty&&tp)ty.addEventListener("click",function(){var s=tp.type==="password";tp.type=s?"text":"password";
+ty.innerHTML='<svg class="i"><use href="#'+(s?"i-eyeoff":"i-eye")+'"/></svg>';tp.focus()},false);
+var tf=K.$("tiersForm");
+if(tf)tf.addEventListener("submit",function(ev){ev.preventDefault();audio();
+try{window.dispatchEvent(new CustomEvent("kf:tierlogin",{detail:{name:(K.$("tName").value||"").trim(),pwd:(tp.value||"").trim()}}))}catch(e){K.err(e.message)}},false);
+K.$("sndB").onclick=function(){setSound(!E.sound)};
+K.$("exitB").onclick=function(){K.lock()};
+var bc=K.$("bFixCache");if(bc)bc.onclick=function(){K.repair()};
+setSound(true);K.paint();setTimeout(function(){if(!K.ready)K.paint()},4000);
+var st=Date.now();
+function load(src,cb){var s=document.createElement("script");s.src=src+"?k="+st;
+s.onload=function(){if(cb)cb()};
+s.onerror=function(){K.err("Échec de chargement de "+src);K.paint()};document.body.appendChild(s)}
+load("data.js",function(){load("app.js")})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
+})();
+</script>
+</body>
+</html>
