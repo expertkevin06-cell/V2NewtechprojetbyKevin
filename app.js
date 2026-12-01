@@ -1,4 +1,4 @@
-/* ═══ KEV FUSION 2026 - APP.JS v31 ASCII SAFE ═══ */
+/* KEV FUSION 2026 - APP.JS v32 ASCII SAFE */
 (function(){
 "use strict";
 
@@ -7,14 +7,26 @@ if(!K){K=window.KF={};}
 if(!K.errors){K.errors=[];}
 if(typeof K.err!=="function"){K.err=function(m){K.errors.push(String(m));};}
 if(typeof K.set!=="function"){K.set=function(){};}
-if(typeof K.unlock!=="function"){K.unlock=function(role,tier){window.dispatchEvent(new CustomEvent("kf:unlock",{detail:{role:role,tier:tier||null}}));};}
-if(typeof K.lock!=="function"){K.lock=function(){window.dispatchEvent(new CustomEvent("kf:lock",{}));};}
-if(typeof K.clearAdmin!=="function"){K.clearAdmin=function(){var p=document.getElementById("admPwd");if(p){p.value="";}};}
+if(typeof K.unlock!=="function"){K.unlock=function(role,tier){
+  window.dispatchEvent(new CustomEvent("kf:unlock",{detail:{role:role,tier:tier||null}}));
+};}
+if(typeof K.lock!=="function"){K.lock=function(){
+  window.dispatchEvent(new CustomEvent("kf:lock",{}));
+};}
+if(typeof K.clearAdmin!=="function"){K.clearAdmin=function(){
+  var p=document.getElementById("admPwd");
+  if(p){p.value="";}
+};}
 
 var E=window.ECM;
-if(!E){E=window.ECM={speed:1,traces:5,amp:60,glow:14,dens:70,hue:8,vol:.28,grid:true,part:true,pal:0,sound:false};}
+if(!E){E=window.ECM={};}
+var ED={speed:1,traces:5,amp:60,glow:14,dens:70,hue:8,vol:.28,grid:true,part:true,pal:0,sound:false};
+Object.keys(ED).forEach(function(k){
+  if(E[k]===undefined){E[k]=ED[k];}
+});
 
 var D=window.KFD;
+
 function $(id){return document.getElementById(id);}
 function esc(s){
   return String(s==null?"":s).replace(/[&<>"']/g,function(c){
@@ -25,20 +37,32 @@ function esc(s){
     return "&#39;";
   });
 }
-function el(t,c,h){var n=document.createElement(t);if(c){n.className=c;}if(h!=null){n.innerHTML=h;}return n;}
-function safe(f,n){try{return f();}catch(e){K.err(n+": "+((e&&e.message)||e));return null;}}
+function el(t,c,h){
+  var n=document.createElement(t);
+  if(c){n.className=c;}
+  if(h!=null){n.innerHTML=h;}
+  return n;
+}
+function safe(f,n){
+  try{return f();}
+  catch(e){K.err(n+": "+((e&&e.message)||e));return null;}
+}
 function on(id,evt,fn){
   var e=$(id);
   if(!e){return false;}
-  try{e[evt]=fn;return true;}catch(ex){
-    try{e.addEventListener(evt.replace(/^on/,""),fn,false);return true;}catch(ex2){return false;}
+  try{e[evt]=fn;return true;}
+  catch(ex){
+    try{e.addEventListener(evt.replace(/^on/,""),fn,false);return true;}
+    catch(ex2){return false;}
   }
 }
 function onAll(sel,evt,fn){
   var nodes=document.querySelectorAll(sel);
   for(var i=0;i<nodes.length;i++){
-    try{nodes[i][evt]=fn;}catch(ex){
-      try{nodes[i].addEventListener(evt.replace(/^on/,""),fn,false);}catch(ex2){}
+    try{nodes[i][evt]=fn;}
+    catch(ex){
+      try{nodes[i].addEventListener(evt.replace(/^on/,""),fn,false);}
+      catch(ex2){}
     }
   }
   return nodes.length;
@@ -49,7 +73,12 @@ function cls(id,v){var e=$(id);if(e){e.className=v;}}
 function attr(id,a,v){var e=$(id);if(e){e.setAttribute(a,v);}}
 function dis(id,v){var e=$(id);if(e){e.disabled=!!v;}}
 function disp(id,v){var e=$(id);if(e){e.style.display=v;}}
-function toggleClass(id,c,force){var e=$(id);if(e){if(force===undefined){e.classList.toggle(c);}else{e.classList.toggle(c,!!force);}}}
+function toggleClass(id,c,force){
+  var e=$(id);
+  if(!e){return;}
+  if(force===undefined){e.classList.toggle(c);}
+  else{e.classList.toggle(c,!!force);}
+}
 
 if(!D||!D.RAW||!D.FAULTS){
   K.set([{ok:false,l:"data.js charge",d:"absent ou incomplet",f:true}]);
@@ -64,12 +93,12 @@ var TQ=D.TQ||{};
 var DTC=D.DTC||{};
 var P=D.P||{};
 var SEG=D.SEG||{};
+var RAW=D.RAW||{};
 var ENG=(D.ENG||[]).map(function(r){return[new RegExp(r[0]),r[1],r[2],r[3],r[4],r[5]];});
 var EVA=(D.EVA||[]).map(function(r){return[new RegExp(r[0]),r[1],r[2],r[3]];});
 var RULES_SRC=D.RULES||[];
 var REVS_SRC=D.REVS||[];
 var FAULTS_SRC=D.FAULTS||[];
-var RAW=D.RAW||{};
 
 var DM={};
 DOM.forEach(function(d){DM[d[0]]={n:d[1],i:d[2],c:d[3]};});
@@ -95,7 +124,9 @@ function moT(m){
   if(r){a.push(r+" mois");}
   return a.join(" ")||"-";
 }
-function dtT(t){return new Date(t).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});}
+function dtT(t){
+  return new Date(t).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
 
 function spec(e){
   var code=String(e.code||"").toUpperCase();
@@ -125,15 +156,14 @@ function spec(e){
 
   var fl=(String(e.fam||"").match(/(\d[.,]\d)/)||[])[1];
   var nom=fl?Math.round(parseFloat(fl.replace(",","."))*1000):null;
-  var disp=s?s[1]:nom;
-  var cyl=s?s[2]:(disp?(disp<1300?3:disp<2600?4:disp<3400?6:8):null);
+  var dsp=s?s[1]:nom;
+  var cyl=s?s[2]:(dsp?(dsp<1300?3:dsp<2600?4:dsp<3400?6:8):null);
   var t=TQ[slug(String(e.code||"").split(/[^A-Za-z0-9-]/)[0])+"|"+e.hp]||TQ[slug(e.fam)+"|"+e.hp]||null;
-
   var techN=norm(e.tech||"");
   var dist=s?s[5]:(/chain/.test(techN)?"Chaine":(/courroie/.test(techN)?"Courroie":"-"));
 
   var o={
-    ev:0,kwh:null,disp:disp,exact:!!s,cyl:cyl,
+    ev:0,kwh:null,disp:dsp,exact:!!s,cyl:cyl,
     lay:s?s[3]:(cyl?cyl+" en ligne":"-"),
     feed:s?s[4]:(e.fuel==="D"?"Diesel common rail":"Essence injection"),
     dist:dist,
@@ -141,7 +171,7 @@ function spec(e){
   };
 
   if(!t&&e.hp){
-    o.tq=Math.round(e.hp*1.36*(e.fuel==="D"?1.9:(/turbo/.test(norm(o.feed))?1.35:.95))*((disp||1600)/1600)*.62/5)*5;
+    o.tq=Math.round(e.hp*1.36*(e.fuel==="D"?1.9:(/turbo/.test(norm(o.feed))?1.35:.95))*((dsp||1600)/1600)*.62/5)*5;
     o.tqE=1;
   }
   return o;
@@ -165,7 +195,7 @@ function famM(e){
 }
 
 function cond(c,e,s){
-  var techN=norm((e.tech||"")+" "+s.feed+" "+famL(e));
+  var techN=norm((e.tech||"")+" "+s.feed+" "+String(e.fam||""));
   var distN=norm(s.dist);
   switch(c){
     case "ice":return !s.ev;
@@ -283,269 +313,269 @@ mg:"MG6|MG6|11|27|K|1.8 Turbo:160:18K4G"
 };
 
 var EXTEND={
-skoda:{
-elroq:"Elroq|Elroq|24|27|J|Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV;Electrique:300@77:APP:EV",
-enyaq:"Enyaq|Enyaq|21|27|J|Electrique:180@52:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
-epiq:"Epiq|Epiq|26|27|J|Electrique:170@52:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV",
-kamiq:"Kamiq|Kamiq|19|27|U|1.0 TSI:90,110,115:DLS;1.5 TSI:150:DPCA",
-karoq:"Karoq|Karoq|17|27|E|1.0 TSI:115:DLS;1.5 TSI:150:DPCA;2.0 TSI:190:DAVA;2.0 TDI:115,150:DFUA",
-kodiaq:"Kodiaq|Kodiaq|17|27|V|1.5 TSI:150:DPCA;2.0 TSI:190:DAVA;2.0 TDI:150,200:DFUA",
-octavia:"Octavia|Octavia|13|27|K|1.0 TSI:110:CHZC;1.5 TSI:130,150:DPCA;2.0 TSI:190,245:DAVA;2.0 TDI:115,150,200:DFUA",
-superb:"Superb|Superb|15|27|H|1.5 TSI:150:DPCA;2.0 TSI:190,272:DAVA;2.0 TDI:150,200:DFUA",
-fabia:"Fabia|Fabia|14|27|Y|1.0 MPI:60,75:CSPA;1.0 TSI:95,110,115:DLS;1.5 TSI:150:DPCA"
+"skoda":{
+"elroq":"Elroq|Elroq|24|27|J|Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV;Electrique:300@77:APP:EV",
+"enyaq":"Enyaq|Enyaq|21|27|J|Electrique:180@52:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
+"epiq":"Epiq|Epiq|26|27|J|Electrique:170@52:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV",
+"kamiq":"Kamiq|Kamiq|19|27|U|1.0 TSI:90,110,115:DLS;1.5 TSI:150:DPCA",
+"karoq":"Karoq|Karoq|17|27|E|1.0 TSI:115:DLS;1.5 TSI:150:DPCA;2.0 TSI:190:DAVA;2.0 TDI:115,150:DFUA",
+"kodiaq":"Kodiaq|Kodiaq|17|27|V|1.5 TSI:150:DPCA;2.0 TSI:190:DAVA;2.0 TDI:150,200:DFUA",
+"octavia":"Octavia|Octavia|13|27|K|1.0 TSI:110:CHZC;1.5 TSI:130,150:DPCA;2.0 TSI:190,245:DAVA;2.0 TDI:115,150,200:DFUA",
+"superb":"Superb|Superb|15|27|H|1.5 TSI:150:DPCA;2.0 TSI:190,272:DAVA;2.0 TDI:150,200:DFUA",
+"fabia":"Fabia|Fabia|14|27|Y|1.0 MPI:60,75:CSPA;1.0 TSI:95,110,115:DLS;1.5 TSI:150:DPCA"
 },
-volkswagen:{
-id3:"ID.3|ID.3|20|27|J|Electrique:150@45:APP:EV;Electrique:204@58:APP:EV;Electrique:204@77:APP:EV;Electrique:286@79:APP:EV;Electrique:326@79:APP:EV",
-id4:"ID.4|ID.4|21|27|J|Electrique:148@52:APP:EV;Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
-id5:"ID.5|ID.5|22|27|J|Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV",
-id7:"ID.7|ID.7|23|27|H|Electrique:286@77:APP550:EV;Electrique:286@86:APP550:EV;Electrique:340@86:APP550:EV",
-idbuzz:"ID. Buzz|ID. Buzz|22|27|V|Electrique:204@77:APP:EV;Electrique:286@86:APP:EV;Electrique:340@86:APP:EV",
-golf:"Golf|Golf|13|27|C|1.0 TSI:110,130:CHZC;1.5 TSI:130,150:DPCA;2.0 TSI:245,320:DAVA;2.0 TDI:115,150:DFUA",
-tiguan:"Tiguan|Tiguan|16|27|E|1.5 TSI:150:DPCA;2.0 TSI:190,245:DAVA;2.0 TDI:150,200:DFUA",
-touareg:"Touareg|Touareg|18|27|J|3.0 TDI:231,286,340:CRCA;3.0 TSI:340:CVDA;V8 TDI:420:CRCA",
-polo:"Polo|Polo|17|27|Y|1.0 MPI:65,80:CSPA;1.0 TSI:95,110,115:DLS;1.5 TSI:150:DPCA",
-troc:"T-Roc|T-Roc|17|27|U|1.0 TSI:115,150:DLS;2.0 TSI:190:DAVA;2.0 TDI:115,150:DFUA"
+"volkswagen":{
+"id3":"ID.3|ID.3|20|27|J|Electrique:150@45:APP:EV;Electrique:204@58:APP:EV;Electrique:204@77:APP:EV;Electrique:286@79:APP:EV;Electrique:326@79:APP:EV",
+"id4":"ID.4|ID.4|21|27|J|Electrique:148@52:APP:EV;Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
+"id5":"ID.5|ID.5|22|27|J|Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV",
+"id7":"ID.7|ID.7|23|27|H|Electrique:286@77:APP550:EV;Electrique:286@86:APP550:EV;Electrique:340@86:APP550:EV",
+"idbuzz":"ID. Buzz|ID. Buzz|22|27|V|Electrique:204@77:APP:EV;Electrique:286@86:APP:EV;Electrique:340@86:APP:EV",
+"golf":"Golf|Golf|13|27|C|1.0 TSI:110,130:CHZC;1.5 TSI:130,150:DPCA;2.0 TSI:245,320:DAVA;2.0 TDI:115,150:DFUA",
+"tiguan":"Tiguan|Tiguan|16|27|E|1.5 TSI:150:DPCA;2.0 TSI:190,245:DAVA;2.0 TDI:150,200:DFUA",
+"touareg":"Touareg|Touareg|18|27|J|3.0 TDI:231,286,340:CRCA;3.0 TSI:340:CVDA;V8 TDI:420:CRCA",
+"polo":"Polo|Polo|17|27|Y|1.0 MPI:65,80:CSPA;1.0 TSI:95,110,115:DLS;1.5 TSI:150:DPCA",
+"troc":"T-Roc|T-Roc|17|27|U|1.0 TSI:115,150:DLS;2.0 TSI:190:DAVA;2.0 TDI:115,150:DFUA"
 },
-tesla:{
-model3:"Model 3|Model 3|17|27|H|Electrique:283@60:3D3:EV;Electrique:351@75:3D3:EV;Electrique:440@79:3D3:EV;Electrique:510@79:3D3:EV",
-modely:"Model Y|Model Y|20|27|J|Electrique:299@60:3D3:EV;Electrique:440@79:3D3:EV;Electrique:534@79:3D3:EV;Electrique:510@75:3D3:EV",
-models:"Model S|Model S|13|27|H|Electrique:670@100:TS:EV;Electrique:750@100:TS:EV;Electrique:1020@100:TS:EV",
-modelx:"Model X|Model X|16|27|J|Electrique:670@100:TX:EV;Electrique:1020@100:TX:EV"
+"tesla":{
+"model3":"Model 3|Model 3|17|27|H|Electrique:283@60:3D3:EV;Electrique:351@75:3D3:EV;Electrique:440@79:3D3:EV;Electrique:510@79:3D3:EV",
+"modely":"Model Y|Model Y|20|27|J|Electrique:299@60:3D3:EV;Electrique:440@79:3D3:EV;Electrique:534@79:3D3:EV;Electrique:510@75:3D3:EV",
+"models":"Model S|Model S|13|27|H|Electrique:670@100:TS:EV;Electrique:750@100:TS:EV;Electrique:1020@100:TS:EV",
+"modelx":"Model X|Model X|16|27|J|Electrique:670@100:TX:EV;Electrique:1020@100:TX:EV"
 },
-byd:{
-atto3:"Atto 3|Atto 3|22|27|E|Electrique:204@49.9:BYD:EV;Electrique:204@60.5:BYD:EV",
-dolphin:"Dolphin|Dolphin|23|27|C|Electrique:95@44.9:BYD:EV;Electrique:176@60.4:BYD:EV;Electrique:204@60.4:BYD:EV",
-seal:"Seal|Seal|23|27|H|Electrique:313@82.5:BYD:EV;Electrique:530@82.5:BYD:EV",
-sealu:"Seal U|Seal U|24|27|E|Electrique:218@71.8:BYD:EV;Electrique:324@87:BYD:EV;1.5 DM-i:218@18.3:BYD-DMI:P",
-han:"Han|Han|22|27|H|Electrique:517@85.4:BYD:EV;Electrique:544@108.8:BYD:EV",
-tang:"Tang|Tang|22|27|J|Electrique:517@108.8:BYD:EV"
+"byd":{
+"atto3":"Atto 3|Atto 3|22|27|E|Electrique:204@49.9:BYD:EV;Electrique:204@60.5:BYD:EV",
+"dolphin":"Dolphin|Dolphin|23|27|C|Electrique:95@44.9:BYD:EV;Electrique:176@60.4:BYD:EV;Electrique:204@60.4:BYD:EV",
+"seal":"Seal|Seal|23|27|H|Electrique:313@82.5:BYD:EV;Electrique:530@82.5:BYD:EV",
+"sealu":"Seal U|Seal U|24|27|E|Electrique:218@71.8:BYD:EV;Electrique:324@87:BYD:EV;1.5 DM-i:218@18.3:BYD-DMI:P",
+"han":"Han|Han|22|27|H|Electrique:517@85.4:BYD:EV;Electrique:544@108.8:BYD:EV",
+"tang":"Tang|Tang|22|27|J|Electrique:517@108.8:BYD:EV"
 },
-hyundai:{
-ioniq5:"Ioniq 5|Ioniq 5|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:650@84:EM21:EV",
-ioniq6:"Ioniq 6|Ioniq 6|22|27|H|Electrique:151@53:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV",
-ioniq9:"Ioniq 9|Ioniq 9|25|27|J|Electrique:218@84:EM17:EV;Electrique:315@110.3:EM23:EV;Electrique:435@110.3:EM23:EV",
-kona:"Kona|Kona|17|27|U|1.0 T-GDi:120:G3L;1.6 T-GDi:198:G4FT;1.6 Hybrid:141:G4LE:H;Electrique:156@48:EM16:EV;Electrique:218@65:EM17:EV",
-tucson:"Tucson|Tucson|21|27|E|1.6 T-GDi:150,177:G4FT;1.6 Hybrid:215:G4LE:H;1.6 PHEV:265:G4LE:P",
-santafe:"Santa Fe|Santa Fe|21|27|J|2.2 CRDi:202:D4HB;1.6 T-GDi Hybrid:215:G4LE:H;1.6 PHEV:265:G4LE:P",
-inster:"Inster|Inster|24|27|U|Electrique:97@42.8:EM16:EV;Electrique:115@49:EM16:EV"
+"hyundai":{
+"ioniq5":"Ioniq 5|Ioniq 5|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:650@84:EM21:EV",
+"ioniq6":"Ioniq 6|Ioniq 6|22|27|H|Electrique:151@53:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV",
+"ioniq9":"Ioniq 9|Ioniq 9|25|27|J|Electrique:218@84:EM17:EV;Electrique:315@110.3:EM23:EV;Electrique:435@110.3:EM23:EV",
+"kona":"Kona|Kona|17|27|U|1.0 T-GDi:120:G3L;1.6 T-GDi:198:G4FT;1.6 Hybrid:141:G4LE:H;Electrique:156@48:EM16:EV;Electrique:218@65:EM17:EV",
+"tucson":"Tucson|Tucson|21|27|E|1.6 T-GDi:150,177:G4FT;1.6 Hybrid:215:G4LE:H;1.6 PHEV:265:G4LE:P",
+"santafe":"Santa Fe|Santa Fe|21|27|J|2.2 CRDi:202:D4HB;1.6 T-GDi Hybrid:215:G4LE:H;1.6 PHEV:265:G4LE:P",
+"inster":"Inster|Inster|24|27|U|Electrique:97@42.8:EM16:EV;Electrique:115@49:EM16:EV"
 },
-kia:{
-ev6:"EV6|EV6|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:585@77.4:EM21:EV",
-ev9:"EV9|EV9|23|27|J|Electrique:204@76:EM17:EV;Electrique:385@99.8:EM23:EV;Electrique:508@99.8:EM23:EV",
-niro:"Niro|Niro|16|27|E|1.6 Hybrid:141:G4LE:H;1.6 PHEV:183:G4LE:P;Electrique:204@64.8:EM17:EV",
-sportage:"Sportage|Sportage|22|27|E|1.6 T-GDi:177:G4FT;1.6 Hybrid:230:G4LE:H;1.6 PHEV:265:G4LE:P;2.0 CRDi:136,185:D4HC",
-sorento:"Sorento|Sorento|20|27|J|2.2 CRDi:202:D4HB;1.6 T-GDi Hybrid:230:G4LE:H;1.6 PHEV:265:G4LE:P",
-picanto:"Picanto|Picanto|17|27|Y|1.0 MPI:67:G3LA;1.2 MPI:84:G4LA"
+"kia":{
+"ev6":"EV6|EV6|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:585@77.4:EM21:EV",
+"ev9":"EV9|EV9|23|27|J|Electrique:204@76:EM17:EV;Electrique:385@99.8:EM23:EV;Electrique:508@99.8:EM23:EV",
+"niro":"Niro|Niro|16|27|E|1.6 Hybrid:141:G4LE:H;1.6 PHEV:183:G4LE:P;Electrique:204@64.8:EM17:EV",
+"sportage":"Sportage|Sportage|22|27|E|1.6 T-GDi:177:G4FT;1.6 Hybrid:230:G4LE:H;1.6 PHEV:265:G4LE:P;2.0 CRDi:136,185:D4HC",
+"sorento":"Sorento|Sorento|20|27|J|2.2 CRDi:202:D4HB;1.6 T-GDi Hybrid:230:G4LE:H;1.6 PHEV:265:G4LE:P",
+"picanto":"Picanto|Picanto|17|27|Y|1.0 MPI:67:G3LA;1.2 MPI:84:G4LA"
 },
-bmw:{
-i4:"i4|i4|21|27|H|Electrique:286@70.2:GEN5:EV;Electrique:340@83.9:GEN5:EV;Electrique:544@83.9:GEN5:EV",
-i5:"i5|i5|23|27|H|Electrique:340@81.2:GEN5:EV;Electrique:389@81.2:GEN5:EV;Electrique:601@81.2:GEN5:EV",
-ix1:"iX1|iX1|22|27|J|Electrique:204@64.7:GEN5:EV;Electrique:272@64.7:GEN5:EV;Electrique:313@64.7:GEN5:EV",
-ix:"iX|iX|21|27|J|Electrique:326@76.6:GEN5:EV;Electrique:523@111.5:GEN5:EV;Electrique:619@111.5:GEN5:EV",
-i7:"i7|i7|22|27|H|Electrique:340@101.7:GEN5:EV;Electrique:544@101.7:GEN5:EV;Electrique:660@101.7:GEN5:EV",
-x1:"X1|X1|22|27|J|1.5 TSI:136,170:B38;2.0 TSI:245,300:B48;2.0 d:150,211:B47",
-x3:"X3|X3|18|27|J|2.0 TSI:184,245,340:B48;3.0 TDI:286,340:B57;2.0 d:190,211:B47",
-x5:"X5|X5|18|27|J|3.0 TDI:286,340:B57;3.0 TSI:340,381,530:B58;4.4 V8:530:N63"
+"bmw":{
+"i4":"i4|i4|21|27|H|Electrique:286@70.2:GEN5:EV;Electrique:340@83.9:GEN5:EV;Electrique:544@83.9:GEN5:EV",
+"i5":"i5|i5|23|27|H|Electrique:340@81.2:GEN5:EV;Electrique:389@81.2:GEN5:EV;Electrique:601@81.2:GEN5:EV",
+"ix1":"iX1|iX1|22|27|J|Electrique:204@64.7:GEN5:EV;Electrique:272@64.7:GEN5:EV;Electrique:313@64.7:GEN5:EV",
+"ix":"iX|iX|21|27|J|Electrique:326@76.6:GEN5:EV;Electrique:523@111.5:GEN5:EV;Electrique:619@111.5:GEN5:EV",
+"i7":"i7|i7|22|27|H|Electrique:340@101.7:GEN5:EV;Electrique:544@101.7:GEN5:EV;Electrique:660@101.7:GEN5:EV",
+"x1":"X1|X1|22|27|J|1.5 TSI:136,170:B38;2.0 TSI:245,300:B48;2.0 d:150,211:B47",
+"x3":"X3|X3|18|27|J|2.0 TSI:184,245,340:B48;3.0 TDI:286,340:B57;2.0 d:190,211:B47",
+"x5":"X5|X5|18|27|J|3.0 TDI:286,340:B57;3.0 TSI:340,381,530:B58;4.4 V8:530:N63"
 },
-mercedes:{
-eqa:"EQA|EQA|20|27|E|Electrique:190@66.5:EVA:EV;Electrique:218@66.5:EVA:EV",
-eqb:"EQB|EQB|20|27|E|Electrique:190@66.5:EVA:EV;Electrique:228@66.5:EVA:EV",
-eqe:"EQE|EQE|22|27|H|Electrique:245@89:EVA:EV;Electrique:292@96:EVA:EV;Electrique:408@90.6:EVA:EV;Electrique:544@90.6:EVA:EV",
-eqs:"EQS|EQS|21|27|H|Electrique:333@107.8:EVA:EV;Electrique:360@107.8:EVA:EV;Electrique:453@107.8:EVA:EV;Electrique:523@107.8:EVA:EV",
-eqc:"EQC|EQC|19|24|J|Electrique:408@80:EVA:EV",
-cla:"CLA|CLA|19|27|C|1.3 TSI:140,163:M282;2.0 TSI:225:M260;2.0 CDI:150:OM654",
-gla:"GLA|GLA|20|27|E|1.3 TSI:140,163:M282;2.0 TSI:225:M260;2.0 CDI:150:OM654",
-glc:"GLC|GLC|19|27|J|2.0 TSI:197,258:M264;3.0 TDI:286,340:OM656;2.0 CDI:163,200:OM654"
+"mercedes":{
+"eqa":"EQA|EQA|20|27|E|Electrique:190@66.5:EVA:EV;Electrique:218@66.5:EVA:EV",
+"eqb":"EQB|EQB|20|27|E|Electrique:190@66.5:EVA:EV;Electrique:228@66.5:EVA:EV",
+"eqe":"EQE|EQE|22|27|H|Electrique:245@89:EVA:EV;Electrique:292@96:EVA:EV;Electrique:408@90.6:EVA:EV;Electrique:544@90.6:EVA:EV",
+"eqs":"EQS|EQS|21|27|H|Electrique:333@107.8:EVA:EV;Electrique:360@107.8:EVA:EV;Electrique:453@107.8:EVA:EV;Electrique:523@107.8:EVA:EV",
+"eqc":"EQC|EQC|19|24|J|Electrique:408@80:EVA:EV",
+"cla":"CLA|CLA|19|27|C|1.3 TSI:140,163:M282;2.0 TSI:225:M260;2.0 CDI:150:OM654",
+"gla":"GLA|GLA|20|27|E|1.3 TSI:140,163:M282;2.0 TSI:225:M260;2.0 CDI:150:OM654",
+"glc":"GLC|GLC|19|27|J|2.0 TSI:197,258:M264;3.0 TDI:286,340:OM656;2.0 CDI:163,200:OM654"
 },
-audi:{
-q4etron:"Q4 e-tron|Q4 e-tron|21|27|J|Electrique:170@52:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV",
-q6etron:"Q6 e-tron|Q6 e-tron|24|27|J|Electrique:292@94.9:PPE:EV;Electrique:388@94.9:PPE:EV;Electrique:517@94.9:PPE:EV",
-etrongt:"e-tron GT|e-tron GT|21|27|H|Electrique:476@93:J1:EV;Electrique:598@93:J1:EV;Electrique:646@93:J1:EV;Electrique:925@105:J1:EV",
-a3:"A3|A3|20|27|C|1.0 TFSI:110,150:CHZC;2.0 TFSI:204,300:DAVA;2.0 TDI:115,150:DFUA",
-a4:"A4|A4|15|27|H|2.0 TFSI:190,249:CYRC;2.0 TDI:150,190,200:DFUA",
-q3:"Q3|Q3|18|27|E|1.5 TSI:150:DPCA;2.0 TSI:190,230:DAVA;2.0 TDI:122,150:DFUA",
-q5:"Q5|Q5|17|27|J|2.0 TFSI:245,340:DAVA;2.0 TDI:163,204,231:DFUA;3.0 TDI:286,340:DDTB"
+"audi":{
+"q4etron":"Q4 e-tron|Q4 e-tron|21|27|J|Electrique:170@52:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV",
+"q6etron":"Q6 e-tron|Q6 e-tron|24|27|J|Electrique:292@94.9:PPE:EV;Electrique:388@94.9:PPE:EV;Electrique:517@94.9:PPE:EV",
+"etrongt":"e-tron GT|e-tron GT|21|27|H|Electrique:476@93:J1:EV;Electrique:598@93:J1:EV;Electrique:646@93:J1:EV;Electrique:925@105:J1:EV",
+"a3":"A3|A3|20|27|C|1.0 TFSI:110,150:CHZC;2.0 TFSI:204,300:DAVA;2.0 TDI:115,150:DFUA",
+"a4":"A4|A4|15|27|H|2.0 TFSI:190,249:CYRC;2.0 TDI:150,190,200:DFUA",
+"q3":"Q3|Q3|18|27|E|1.5 TSI:150:DPCA;2.0 TSI:190,230:DAVA;2.0 TDI:122,150:DFUA",
+"q5":"Q5|Q5|17|27|J|2.0 TFSI:245,340:DAVA;2.0 TDI:163,204,231:DFUA;3.0 TDI:286,340:DDTB"
 },
-porsche:{
-taycan:"Taycan|Taycan|19|27|H|Electrique:408@79.2:J1:EV;Electrique:476@93.4:J1:EV;Electrique:544@93.4:J1:EV;Electrique:680@93.4:J1:EV;Electrique:761@93.4:J1:EV",
-macan:"Macan|Macan|14|27|J|2.0 TSI:265,300,380:CYLA;2.9 V6 BiTurbo:354,440:DFGA;Electrique:340@80:J1:EV;Electrique:639@100:J1:EV",
-cayenne:"Cayenne|Cayenne|18|27|J|3.0 TSI:340,460:DFGA;4.0 V8:460,550:DJUA;3.0 TDI:231,286:CRCA"
+"porsche":{
+"taycan":"Taycan|Taycan|19|27|H|Electrique:408@79.2:J1:EV;Electrique:476@93.4:J1:EV;Electrique:544@93.4:J1:EV;Electrique:680@93.4:J1:EV;Electrique:761@93.4:J1:EV",
+"macan":"Macan|Macan|14|27|J|2.0 TSI:265,300,380:CYLA;2.9 V6 BiTurbo:354,440:DFGA;Electrique:340@80:J1:EV;Electrique:639@100:J1:EV",
+"cayenne":"Cayenne|Cayenne|18|27|J|3.0 TSI:340,460:DFGA;4.0 V8:460,550:DJUA;3.0 TDI:231,286:CRCA"
 },
-volvo:{
-ex30:"EX30|EX30|23|27|J|Electrique:272@51:SEA:EV;Electrique:272@69:SEA:EV;Electrique:428@69:SEA:EV",
-ex90:"EX90|EX90|24|27|J|Electrique:408@111:EV-EX9:EV;Electrique:517@111:EV-EX9:EV;Electrique:740@111:EV-EX9:EV",
-xc40:"XC40|XC40|17|27|E|1.5 T3:163:B3154;2.0 T4:190:B4204;2.0 B4:197:B4204:H;2.0 B5:250:B4204:H;Electrique:231@69:EV-EX4:EV;Electrique:408@82:EV-EX4:EV",
-c40:"C40 Recharge|C40 Recharge|22|27|J|Electrique:231@69:EV-EX4:EV;Electrique:408@82:EV-EX4:EV",
-xc60:"XC60|XC60|17|27|E|2.0 T5:250:B4204;2.0 T6:300:B4204;2.0 B5:250:B4204:H;2.0 T8 PHEV:390,455:B4204:P",
-xc90:"XC90|XC90|14|27|V|2.0 T6:300:B4204;2.0 T8 PHEV:405,455:B4204:P;3.0 T6:320:B6304"
+"volvo":{
+"ex30":"EX30|EX30|23|27|J|Electrique:272@51:SEA:EV;Electrique:272@69:SEA:EV;Electrique:428@69:SEA:EV",
+"ex90":"EX90|EX90|24|27|J|Electrique:408@111:EV-EX9:EV;Electrique:517@111:EV-EX9:EV;Electrique:740@111:EV-EX9:EV",
+"xc40":"XC40|XC40|17|27|E|1.5 T3:163:B3154;2.0 T4:190:B4204;2.0 B4:197:B4204:H;2.0 B5:250:B4204:H;Electrique:231@69:EV-EX4:EV;Electrique:408@82:EV-EX4:EV",
+"c40":"C40 Recharge|C40 Recharge|22|27|J|Electrique:231@69:EV-EX4:EV;Electrique:408@82:EV-EX4:EV",
+"xc60":"XC60|XC60|17|27|E|2.0 T5:250:B4204;2.0 T6:300:B4204;2.0 B5:250:B4204:H;2.0 T8 PHEV:390,455:B4204:P",
+"xc90":"XC90|XC90|14|27|V|2.0 T6:300:B4204;2.0 T8 PHEV:405,455:B4204:P;3.0 T6:320:B6304"
 },
-peugeot:{
-e208:"e-208|e-208|19|27|C|Electrique:136@46:ZKX:EV;Electrique:156@51:STLA:EV",
-e2008:"e-2008|e-2008|19|27|U|Electrique:136@50:ZKX:EV;Electrique:156@54:STLA:EV",
-e308:"e-308|e-308|23|27|K|Electrique:156@54:STLA:EV",
-e3008:"e-3008|e-3008|24|27|E|Electrique:210@73:STLA:EV;Electrique:230@97:STLA:EV;Electrique:320@97:STLA:EV",
-e508:"e-508|e-508|24|27|H|Electrique:210@73:STLA:EV",
+"peugeot":{
+"e-208":"e-208|e-208|19|27|C|Electrique:136@46:ZKX:EV;Electrique:156@51:STLA:EV",
+"e-2008":"e-2008|e-2008|19|27|U|Electrique:136@50:ZKX:EV;Electrique:156@54:STLA:EV",
+"e-308":"e-308|e-308|23|27|K|Electrique:156@54:STLA:EV",
+"e-3008":"e-3008|e-3008|24|27|E|Electrique:210@73:STLA:EV;Electrique:230@97:STLA:EV;Electrique:320@97:STLA:EV",
+"e-508":"e-508|e-508|24|27|H|Electrique:210@73:STLA:EV",
 "208":"208|208|19|27|C|1.2 PureTech:75,100,130:EB2;1.5 BlueHDi:100,130:DV5",
 "308":"308|308|21|27|K|1.2 PureTech:110,130:EB2;1.5 BlueHDi:130:DV5;1.6 HYBRID:180,225:EP6:H",
 "3008":"3008|3008|16|27|E|1.5 BlueHDi:120,130:DV5;1.6 THP:165,218:EP6;1.6 HYBRID:225:EP6:H;1.6 PHEV:225,300:EP6:P"
 },
-renault:{
-megane:"Megane E-Tech|Megane E-Tech|22|27|J|Electrique:130@40:6AK:EV;Electrique:220@60:6AK:EV",
-scenic:"Scenic E-Tech|Scenic E-Tech|24|27|J|Electrique:170@60:6AK:EV;Electrique:220@87:6AK:EV",
-r5:"Renault 5 E-Tech|Renault 5 E-Tech|24|27|J|Electrique:95@40:EV-R5:EV;Electrique:122@52:EV-R5:EV;Electrique:150@52:EV-R5:EV",
-r4:"Renault 4 E-Tech|Renault 4 E-Tech|25|27|J|Electrique:120@52:EV-R4:EV",
-clio:"Clio|Clio|19|27|Y|1.0 TCe:65,90,100:H4D;1.3 TCe:100,130:H5H;1.5 BlueHDi:100:K9K",
-captur:"Captur|Captur|20|27|U|1.0 TCe:90,100:H4D;1.3 TCe:130,155:H5H;1.6 E-Tech PHEV:160:H4M:P"
+"renault":{
+"megane-etech":"Megane E-Tech|Megane E-Tech|22|27|J|Electrique:130@40:6AK:EV;Electrique:220@60:6AK:EV",
+"scenic-etech":"Scenic E-Tech|Scenic E-Tech|24|27|J|Electrique:170@60:6AK:EV;Electrique:220@87:6AK:EV",
+"r5-etech":"Renault 5 E-Tech|Renault 5 E-Tech|24|27|J|Electrique:95@40:EV-R5:EV;Electrique:122@52:EV-R5:EV;Electrique:150@52:EV-R5:EV",
+"r4-etech":"Renault 4 E-Tech|Renault 4 E-Tech|25|27|J|Electrique:120@52:EV-R4:EV",
+"clio":"Clio|Clio|19|27|Y|1.0 TCe:65,90,100:H4D;1.3 TCe:100,130:H5H;1.5 BlueHDi:100:K9K",
+"captur":"Captur|Captur|20|27|U|1.0 TCe:90,100:H4D;1.3 TCe:130,155:H5H;1.6 E-Tech PHEV:160:H4M:P"
 },
-citroen:{
-c3:"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:156@54:STLA:EV",
-c4:"C4|C4|20|27|C|1.2 PureTech:100,130:EB2;1.5 BlueHDi:130:DV5;Electrique:156@54:STLA:EV",
-c5x:"C5 X|C5 X|22|27|H|1.2 PureTech:130:EB2;1.6 HYBRID:180,225:EP6:H;1.6 PHEV:225:EP6:P",
-jumpy:"ë-Jumpy|Jumpy|20|27|L|Electrique:136@50:ZKX:EV;Electrique:136@75:ZKX:EV"
+"citroen":{
+"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:156@54:STLA:EV",
+"c4":"C4|C4|20|27|C|1.2 PureTech:100,130:EB2;1.5 BlueHDi:130:DV5;Electrique:156@54:STLA:EV",
+"c5x":"C5 X|C5 X|22|27|H|1.2 PureTech:130:EB2;1.6 HYBRID:180,225:EP6:H;1.6 PHEV:225:EP6:P",
+"jumpy":"Jumpy|Jumpy|20|27|L|Electrique:136@50:ZKX:EV;Electrique:136@75:ZKX:EV"
 },
-ds:{
-ds3:"DS 3|DS 3|15|27|Y|1.2 PureTech:110,130:EB2;Electrique:156@51:STLA:EV",
-ds4:"DS 4|DS 4|21|27|C|1.2 PureTech:130:EB2;1.5 BlueHDi:130:DV5",
-ds7:"DS 7|DS 7|18|27|E|1.6 THP:180,225:EP6;2.0 BlueHDi:130,180:DW10;1.6 PHEV:225,300:EP6:P"
+"ds":{
+"ds3":"DS 3|DS 3|15|27|Y|1.2 PureTech:110,130:EB2;Electrique:156@51:STLA:EV",
+"ds4":"DS 4|DS 4|21|27|C|1.2 PureTech:130:EB2;1.5 BlueHDi:130:DV5",
+"ds7":"DS 7|DS 7|18|27|E|1.6 THP:180,225:EP6;2.0 BlueHDi:130,180:DW10;1.6 PHEV:225,300:EP6:P"
 },
-opel:{
-corsa:"Corsa|Corsa|19|27|Y|1.2:75,100,130:EB2;Electrique:156@54:STLA:EV",
-mokka:"Mokka|Mokka|20|27|U|1.2:100,130:EB2;1.5 Diesel:102,130:DV5;Electrique:136@51:ZKX:EV",
-astra:"Astra|Astra|22|27|C|1.2:110,130:EB2;1.2 Hybrid:130:EB2:H;Electrique:156@54:STLA:EV",
-grandland:"Grandland|Grandland|24|27|E|1.6 Hybrid:146,195:EP6:H;1.6 PHEV:195,320:EP6:P;Electrique:210@73:STLA:EV",
-frontera:"Frontera|Frontera|24|27|U|Electrique:156@54:STLA:EV"
+"opel":{
+"corsa":"Corsa|Corsa|19|27|Y|1.2:75,100,130:EB2;Electrique:156@54:STLA:EV",
+"mokka":"Mokka|Mokka|20|27|U|1.2:100,130:EB2;1.5 Diesel:102,130:DV5;Electrique:136@51:ZKX:EV",
+"astra":"Astra|Astra|22|27|C|1.2:110,130:EB2;1.2 Hybrid:130:EB2:H;Electrique:156@54:STLA:EV",
+"grandland":"Grandland|Grandland|24|27|E|1.6 Hybrid:146,195:EP6:H;1.6 PHEV:195,320:EP6:P;Electrique:210@73:STLA:EV",
+"frontera":"Frontera|Frontera|24|27|U|Electrique:156@54:STLA:EV"
 },
-fiat:{
+"fiat":{
 "500e":"500e|500e|20|27|Y|Electrique:87@24:ZKX:EV;Electrique:118@42:STLA:EV",
-panda:"Panda|Panda|12|27|Y|1.0:69:FireFly;0.9 TwinAir:85:190A;Electrique:118@42:STLA:EV",
-tipo:"Tipo|Tipo|16|27|C|1.4:95:Fire;1.6 MultiJet:120,130:552:D;Electrique:156@54:STLA:EV"
+"panda":"Panda|Panda|12|27|Y|1.0:69:FireFly;0.9 TwinAir:85:190A;Electrique:118@42:STLA:EV",
+"tipo":"Tipo|Tipo|16|27|C|1.4:95:Fire;1.6 MultiJet:120,130:552:D;Electrique:156@54:STLA:EV"
 },
-toyota:{
-yaris:"Yaris|Yaris|20|27|Y|1.0:72:1KR;1.5 Hybrid:116,130:M15A:H",
-corolla:"Corolla|Corolla|19|27|C|1.2:116:8NR;1.8 Hybrid:122,140:M15A:H;2.0 Hybrid:184:M20A:H",
-rav4:"RAV4|RAV4|18|27|E|2.0:175:M20A;2.5 Hybrid:218,222:A25A:H;2.5 PHEV:304,306:A25A:P",
-bz4x:"bZ4X|bZ4X|22|27|J|Electrique:204@71.6:EV-BZ:EV;Electrique:218@72.8:EV-BZ:EV;Electrique:338@72.8:EV-BZ:EV",
-chr:"C-HR|C-HR|17|27|U|1.2:116:8NR;1.8 Hybrid:122:M15A:H;2.0 Hybrid:184:M20A:H"
+"toyota":{
+"yaris":"Yaris|Yaris|20|27|Y|1.0:72:1KR;1.5 Hybrid:116,130:M15A:H",
+"corolla":"Corolla|Corolla|19|27|C|1.2:116:8NR;1.8 Hybrid:122,140:M15A:H;2.0 Hybrid:184:M20A:H",
+"rav4":"RAV4|RAV4|18|27|E|2.0:175:M20A;2.5 Hybrid:218,222:A25A:H;2.5 PHEV:304,306:A25A:P",
+"bz4x":"bZ4X|bZ4X|22|27|J|Electrique:204@71.6:EV-BZ:EV;Electrique:218@72.8:EV-BZ:EV;Electrique:338@72.8:EV-BZ:EV",
+"chr":"C-HR|C-HR|17|27|U|1.2:116:8NR;1.8 Hybrid:122:M15A:H;2.0 Hybrid:184:M20A:H"
 },
-lexus:{
-ux:"UX|UX|19|27|U|2.0 Hybrid:184:M20A:H;Electrique:204@54.3:EV-LX:EV",
-nx:"NX|NX|22|27|E|2.5 Hybrid:244:A25A:H;2.5 PHEV:309:A25A:P;3.5 T-V6:299:V35A",
-rx:"RX|RX|23|27|J|2.5 Hybrid:246:A25A:H;2.5 PHEV:371:A25A:P;3.5 T-V6:369:V35A",
-rz:"RZ|RZ|23|27|J|Electrique:309@71.4:EV-LX:EV"
+"lexus":{
+"ux":"UX|UX|19|27|U|2.0 Hybrid:184:M20A:H;Electrique:204@54.3:EV-LX:EV",
+"nx":"NX|NX|22|27|E|2.5 Hybrid:244:A25A:H;2.5 PHEV:309:A25A:P;3.5 T-V6:299:V35A",
+"rx":"RX|RX|23|27|J|2.5 Hybrid:246:A25A:H;2.5 PHEV:371:A25A:P;3.5 T-V6:369:V35A",
+"rz":"RZ|RZ|23|27|J|Electrique:309@71.4:EV-LX:EV"
 },
-nissan:{
-leaf:"Leaf|Leaf|10|27|C|Electrique:109@24:EV-LEAF:EV;Electrique:150@40:EV-LEAF:EV;Electrique:218@62:EV-LEAF:EV",
-ariya:"Ariya|Ariya|22|27|J|Electrique:215@64:EV-ARI:EV;Electrique:302@87:EV-ARI:EV;Electrique:394@91:EV-ARI:EV",
-qashqai:"Qashqai|Qashqai|21|27|E|1.3 DIG-T:140,158,204:HR13;1.5 dCi:100:K9K;1.5 e-POWER:190:HR15:H",
-xtrail:"X-Trail|X-Trail|22|27|J|1.5 e-POWER:204:HR15:H;2.5:188:QR25"
+"nissan":{
+"leaf":"Leaf|Leaf|10|27|C|Electrique:109@24:EV-LEAF:EV;Electrique:150@40:EV-LEAF:EV;Electrique:218@62:EV-LEAF:EV",
+"ariya":"Ariya|Ariya|22|27|J|Electrique:215@64:EV-ARI:EV;Electrique:302@87:EV-ARI:EV;Electrique:394@91:EV-ARI:EV",
+"qashqai":"Qashqai|Qashqai|21|27|E|1.3 DIG-T:140,158,204:HR13;1.5 dCi:100:K9K;1.5 e-POWER:190:HR15:H",
+"xtrail":"X-Trail|X-Trail|22|27|J|1.5 e-POWER:204:HR15:H;2.5:188:QR25"
 },
-mitsubishi:{
-asx:"ASX|ASX|23|27|E|Electrique:156@54:STLA:EV;1.5 MIVEC:105:4A91",
-eclipsecross:"Eclipse Cross|Eclipse Cross|18|27|E|1.5 T-GDI:163:4B40;1.6 PHEV:225:4A30:P",
-outlander:"Outlander|Outlander|21|27|J|2.5:181:4B40;2.4 PHEV:228,300:4A30:P"
+"mitsubishi":{
+"asx":"ASX|ASX|23|27|E|Electrique:156@54:STLA:EV;1.5 MIVEC:105:4A91",
+"eclipsecross":"Eclipse Cross|Eclipse Cross|18|27|E|1.5 T-GDI:163:4B40;1.6 PHEV:225:4A30:P",
+"outlander":"Outlander|Outlander|21|27|J|2.5:181:4B40;2.4 PHEV:228,300:4A30:P"
 },
-mazda:{
-mx30:"MX-30|MX-30|20|27|U|Electrique:145@35.4:EV-MX:EV;Rotor Range Extender:170@17.8:EV-MX:R",
-cx5:"CX-5|CX-5|17|27|E|2.0:165:PEV20;2.5:194:PY-VPS;2.2 Skyactiv-D:150,184:R2",
-cx60:"CX-60|CX-60|22|27|J|3.3 Inline-6:277,327:LV6;3.3 PHEV:346:LV6:P"
+"mazda":{
+"mx30":"MX-30|MX-30|20|27|U|Electrique:145@35.4:EV-MX:EV;Rotor Range Extender:170@17.8:EV-MX:R",
+"cx5":"CX-5|CX-5|17|27|E|2.0:165:PEV20;2.5:194:PY-VPS;2.2 Skyactiv-D:150,184:R2",
+"cx60":"CX-60|CX-60|22|27|J|3.3 Inline-6:277,327:LV6;3.3 PHEV:346:LV6:P"
 },
-subaru:{
-solterra:"Solterra|Solterra|22|27|J|Electrique:218@71.6:EV-BZ:EV",
-forester:"Forester|Forester|18|27|E|2.0:150:FB20;2.5:182:FB25;2.0 e-BOXER:150:FB20:H"
+"subaru":{
+"solterra":"Solterra|Solterra|22|27|J|Electrique:218@71.6:EV-BZ:EV",
+"forester":"Forester|Forester|18|27|E|2.0:150:FB20;2.5:182:FB25;2.0 e-BOXER:150:FB20:H"
 },
-polestar:{
-p2:"Polestar 2|Polestar 2|20|27|H|Electrique:231@69:EV-P2:EV;Electrique:299:78:EV-P2:EV;Electrique:408:78:EV-P2:EV",
-p3:"Polestar 3|Polestar 3|24|27|J|Electrique:290:111:EV-P3:EV;Electrique:367:111:EV-P3:EV;Electrique:489:111:EV-P3:EV",
-p4:"Polestar 4|Polestar 4|24|27|J|Electrique:272:69:SEA:EV;Electrique:544:100:SEA:EV"
+"polestar":{
+"p2":"Polestar 2|Polestar 2|20|27|H|Electrique:231@69:EV-P2:EV;Electrique:299@78:EV-P2:EV;Electrique:408@78:EV-P2:EV",
+"p3":"Polestar 3|Polestar 3|24|27|J|Electrique:290@111:EV-P3:EV;Electrique:367@111:EV-P3:EV;Electrique:489@111:EV-P3:EV",
+"p4":"Polestar 4|Polestar 4|24|27|J|Electrique:272@69:SEA:EV;Electrique:544@100:SEA:EV"
 },
-lucid:{
-air:"Air|Air|22|27|H|Electrique:480:88:EV-LUC:EV;Electrique:620:92:EV-LUC:EV;Electrique:1050:117:EV-LUC:EV"
+"lucid":{
+"air":"Air|Air|22|27|H|Electrique:480@88:EV-LUC:EV;Electrique:620@92:EV-LUC:EV;Electrique:1050@117:EV-LUC:EV"
 },
-rivian:{
-r1t:"R1T|R1T|24|27|P|Electrique:542@135:EV-RIV:EV;Electrique:650@135:EV-RIV:EV;Electrique:700@135:EV-RIV:EV",
-r1s:"R1S|R1S|24|27|J|Electrique:650@135:EV-RIV:EV;Electrique:700@135:EV-RIV:EV;Electrique:800@135:EV-RIV:EV"
+"rivian":{
+"r1t":"R1T|R1T|24|27|P|Electrique:542@135:EV-RIV:EV;Electrique:650@135:EV-RIV:EV;Electrique:700@135:EV-RIV:EV",
+"r1s":"R1S|R1S|24|27|J|Electrique:650@135:EV-RIV:EV;Electrique:700@135:EV-RIV:EV;Electrique:800@135:EV-RIV:EV"
 },
-geely:{
-ex5:"EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV",
-coolray:"Coolray|Coolray|24|27|U|1.5 Turbo:177:JLH"
+"geely":{
+"ex5":"EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV",
+"coolray":"Coolray|Coolray|24|27|U|1.5 Turbo:177:JLH"
 },
-changan:{
-cs75:"CS75 Plus|CS75 Plus|24|27|E|1.5 Turbo:178,188:JLH",
-unik:"Uni-K|Uni-K|24|27|W|1.5 PHEV:340:JLH:P"
+"changan":{
+"cs75":"CS75 Plus|CS75 Plus|24|27|E|1.5 Turbo:178,188:JLH",
+"unik":"Uni-K|Uni-K|24|27|W|1.5 PHEV:340:JLH:P"
 },
-aion:{
-y:"Aion Y|Aion Y|24|27|E|Electrique:204@63.2:EV-AION:EV",
-v:"Aion V|Aion V|23|27|E|Electrique:204@76.8:EV-AION:EV"
+"aion":{
+"y":"Aion Y|Aion Y|24|27|E|Electrique:204@63.2:EV-AION:EV",
+"v":"Aion V|Aion V|23|27|E|Electrique:204@76.8:EV-AION:EV"
 },
-denza:{
-d9:"D9|D9|25|27|V|Electrique:313@103:BYD:EV"
+"denza":{
+"d9":"D9|D9|25|27|V|Electrique:313@103:BYD:EV"
 },
-maxus:{
-euniq5:"Euniq 5|Euniq 5|21|27|M|Electrique:177@52.5:EV-MX5:EV"
+"maxus":{
+"euniq5":"Euniq 5|Euniq 5|21|27|M|Electrique:177@52.5:EV-MX5:EV"
 },
-mg:{
-mg4:"MG4|MG4|22|27|K|Electrique:170@51:EV-MG4:EV;Electrique:204@64:EV-MG4:EV;Electrique:245@77:EV-MG4:EV;Electrique:435@64:EV-MG4:EV",
-mg5:"MG5|MG5|22|27|K|Electrique:156@50:EV-MG5:EV;Electrique:170@61:EV-MG5:EV",
-zsv:"ZS EV|ZS EV|21|27|U|Electrique:143@44.5:EV-ZS:EV;Electrique:176@50.3:EV-ZS:EV"
+"mg":{
+"mg4":"MG4|MG4|22|27|K|Electrique:170@51:EV-MG4:EV;Electrique:204@64:EV-MG4:EV;Electrique:245@77:EV-MG4:EV;Electrique:435@64:EV-MG4:EV",
+"mg5":"MG5|MG5|22|27|K|Electrique:156@50:EV-MG5:EV;Electrique:170@61:EV-MG5:EV",
+"zsv":"ZS EV|ZS EV|21|27|U|Electrique:143@44.5:EV-ZS:EV;Electrique:176@50.3:EV-ZS:EV"
 },
-cupra:{
-born:"Born|Born|21|27|J|Electrique:204@58:APP:EV;Electrique:231@77:APP:EV",
-tavakan:"Tavascan|Tavascan|24|27|J|Electrique:286@77:APP:EV;Electrique:340@77:APP:EV",
-leon:"Leon|Leon|20|27|C|1.5 TSI:130,150:DPCA;2.0 TSI:300,310:DAVA;1.4 e-HYBRID:204:CZC:P",
-formantor:"Formentor|Formentor|19|27|E|1.5 TSI:150:DPCA;2.0 TSI:310,333:DAVA;1.4 e-HYBRID:245:CZC:P"
+"cupra":{
+"born":"Born|Born|21|27|J|Electrique:204@58:APP:EV;Electrique:231@77:APP:EV",
+"tavakan":"Tavascan|Tavascan|24|27|J|Electrique:286@77:APP:EV;Electrique:340@77:APP:EV",
+"leon":"Leon|Leon|20|27|C|1.5 TSI:130,150:DPCA;2.0 TSI:300,310:DAVA;1.4 e-HYBRID:204:CZC:P",
+"formantor":"Formentor|Formentor|19|27|E|1.5 TSI:150:DPCA;2.0 TSI:310,333:DAVA;1.4 e-HYBRID:245:CZC:P"
 },
-leapmotor:{
-t03:"T03|T03|23|27|C|Electrique:156@41.3:EV-LP:EV;Electrique:204@65.1:EV-LP:EV",
-c10:"C10|C10|24|27|E|Electrique:218@69.9:EV-LP:EV;1.5 EREV:218@28.4:EV-LP:R"
+"leapmotor":{
+"t03":"T03|T03|23|27|C|Electrique:156@41.3:EV-LP:EV;Electrique:204@65.1:EV-LP:EV",
+"c10":"C10|C10|24|27|E|Electrique:218@69.9:EV-LP:EV;1.5 EREV:218@28.4:EV-LP:R"
 },
-xpeng:{
-g6:"G6|G6|24|27|J|Electrique:276@66:EV-XP:EV;Electrique:290:87.5:EV-XP:EV;Electrique:385:87.5:EV-XP:EV",
-p7:"P7|P7|23|27|H|Electrique:267:80.9:EV-XP:EV;Electrique:358:80.9:EV-XP:EV;Electrique:473:80.9:EV-XP:EV"
+"xpeng":{
+"g6":"G6|G6|24|27|J|Electrique:276@66:EV-XP:EV;Electrique:290@87.5:EV-XP:EV;Electrique:385@87.5:EV-XP:EV",
+"p7":"P7|P7|23|27|H|Electrique:267@80.9:EV-XP:EV;Electrique:358@80.9:EV-XP:EV;Electrique:473@80.9:EV-XP:EV"
 },
-nio:{
-et5:"ET5|ET5|22|27|H|Electrique:490:75:EV-NIO:EV;Electrique:645:100:EV-NIO:EV",
-es6:"ES6|ES6|20|27|J|Electrique:435:70:EV-NIO:EV;Electrique:645:100:EV-NIO:EV"
+"nio":{
+"et5":"ET5|ET5|22|27|H|Electrique:490@75:EV-NIO:EV;Electrique:645@100:EV-NIO:EV",
+"es6":"ES6|ES6|20|27|J|Electrique:435@70:EV-NIO:EV;Electrique:645@100:EV-NIO:EV"
 },
-zeekr:{
-x:"Zeekr X|Zeekr X|23|27|J|Electrique:272:66:SEA:EV;Electrique:428:66:SEA:EV",
-"001":"Zeekr 001|Zeekr 001|24|27|J|Electrique:544:100:SEA:EV;Electrique:740:140:SEA:EV"
+"zeekr":{
+"x":"Zeekr X|Zeekr X|23|27|J|Electrique:272@66:SEA:EV;Electrique:428@66:SEA:EV",
+"zeekr-001":"Zeekr 001|Zeekr 001|24|27|J|Electrique:544@100:SEA:EV;Electrique:740@140:SEA:EV"
 },
-ora:{
-funkycat:"Funkycat|Funkycat|23|27|C|Electrique:143:47.8:EV-ORA:EV",
-bullet:"Bullet|Bullet|23|27|E|Electrique:204:61.6:EV-ORA:EV"
+"ora":{
+"funkycat":"Funkycat|Funkycat|23|27|C|Electrique:143@47.8:EV-ORA:EV",
+"bullet":"Bullet|Bullet|23|27|E|Electrique:204@61.6:EV-ORA:EV"
 },
-smart:{
-"#1":"Smart #1|Smart #1|22|27|J|Electrique:204:66:SEA:EV;Electrique:428:66:SEA:EV",
-"#3":"Smart #3|Smart #3|23|27|J|Electrique:204:66:SEA:EV;Electrique:428:66:SEA:EV"
+"smart":{
+"smart-1":"Smart #1|Smart #1|22|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV",
+"smart-3":"Smart #3|Smart #3|23|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV"
 },
-vinfast:{
-vf6:"VF 6|VF 6|23|27|E|Electrique:204:59.6:EV-VF:EV",
-vf7:"VF 7|VF 7|23|27|J|Electrique:260:75.9:EV-VF:EV;Electrique:349:89.2:EV-VF:EV",
-vf8:"VF 8|VF 8|23|27|J|Electrique:349:87.7:EV-VF:EV;Electrique:402:87.7:EV-VF:EV"
+"vinfast":{
+"vf6":"VF 6|VF 6|23|27|E|Electrique:204@59.6:EV-VF:EV",
+"vf7":"VF 7|VF 7|23|27|J|Electrique:260@75.9:EV-VF:EV;Electrique:349@89.2:EV-VF:EV",
+"vf8":"VF 8|VF 8|23|27|J|Electrique:349@87.7:EV-VF:EV;Electrique:402@87.7:EV-VF:EV"
 },
-infiniti:{
-q50:"Q50|Q50|17|22|B|2.0 Turbo:211:M274;3.0 V6:405:VR38",
-qx50:"QX50|QX50|18|27|E|2.0 Turbo:245,268:KR15"
+"infiniti":{
+"q50":"Q50|Q50|17|22|B|2.0 Turbo:211:M274;3.0 V6:405:VR38",
+"qx50":"QX50|QX50|18|27|E|2.0 Turbo:245,268:KR15"
 },
-acura:{
-mdx:"MDX|MDX|17|24|W|3.5 V6:294:2GR",
-zdx:"ZDX|ZDX|24|27|J|Electrique:358@102:EV-ULT:EV"
+"acura":{
+"mdx":"MDX|MDX|17|24|W|3.5 V6:294:2GR",
+"zdx":"ZDX|ZDX|24|27|J|Electrique:358@102:EV-ULT:EV"
 },
-alpina:{
-b3:"B3|B3|20|27|B|3.0 Biturbo:462,495:S58",
-b4:"B4|B4|22|27|B|3.0 Biturbo:495,530:S58"
+"alpina":{
+"b3":"B3|B3|20|27|B|3.0 Biturbo:462,495:S58",
+"b4":"B4|B4|22|27|B|3.0 Biturbo:495,530:S58"
 },
-ineos:{
-grenadier:"Grenadier|Grenadier|23|27|W|3.0 Diesel:249,286:B57:D;3.0 Essence:360,405:B58"
+"ineos":{
+"grenadier":"Grenadier|Grenadier|23|27|W|3.0 Diesel:249,286:B57:D;3.0 Essence:360,405:B58"
 },
-wuling:{
-miniev:"Mini EV|Mini EV|22|27|Y|Electrique:27@9.3:EV-WUL:EV;Electrique:41@13.9:EV-WUL:EV"
+"wuling":{
+"miniev":"Mini EV|Mini EV|22|27|Y|Electrique:27@9.3:EV-WUL:EV;Electrique:41@13.9:EV-WUL:EV"
 },
-exeed:{
-txl:"TXL|TXL|24|27|W|1.6 T-GDi:186:SQR"
+"exeed":{
+"txl":"TXL|TXL|24|27|W|1.6 T-GDi:186:SQR"
 },
-jetour:{
-dashing:"Dashing|Dashing|24|27|E|1.6 T-GDi:186:SQR"
+"jetour":{
+"dashing":"Dashing|Dashing|24|27|E|1.6 T-GDi:186:SQR"
 }
 };
 
@@ -657,11 +687,11 @@ H5F:["Vidange huile filtre",30000,15000,24,12],
 EA888:["Controle chaine tendeur",0,120000,0,96]
 };
 
-var LS={db:"kf.db.v31",aux:"kf.aux.v31",acc:"kf.acc.v31",nf:"kf.nf.v31",pw:"kf.pw.v31",ses:"kf.ses.v31"};
+var LS={db:"kf.db.v32",aux:"kf.aux.v32",acc:"kf.acc.v32",nf:"kf.nf.v32",pw:"kf.pw.v32",ses:"kf.ses.v32"};
 var ADMIN_CODE="Kevin83600";
 var TIER_DEFAULT="Expert83";
 
-var REVS0=REVS_SRC.map(function(r){
+var REVS0=(D.REVS||[]).map(function(r){
   return {
     id:r[0],
     brands:r[1]==="ALL"?Object.keys(RAW):String(r[1]||"").split(","),
@@ -670,7 +700,7 @@ var REVS0=REVS_SRC.map(function(r){
   };
 });
 
-var FAULTS0=FAULTS_SRC.map(function(x){
+var FAULTS0=(D.FAULTS||[]).map(function(x){
   return {
     id:x[0],scope:x[1],
     brands:x[2]==="ALL"?Object.keys(RAW):String(x[2]||"").split(","),
@@ -758,11 +788,11 @@ function reindex(){
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:31});}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:32});}
 function persist(){if(saveDB()){return true;}toast("Stockage sature - donnees en memoire","wa");return false;}
 function loadDB(){
   var d=lsGet(LS.db,null);
-  if(d&&d.v===31&&d.cat&&d.cat.length){
+  if(d&&d.v===32&&d.cat&&d.cat.length){
     CAT=d.cat;FAULTS=d.faults||[];REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];
     UPDMETA=Object.assign({last:0,lastMaint:0,auto:true},d.meta||{});
     return true;
@@ -848,8 +878,8 @@ function toast(m,t,un){
   setTimeout(function(){n.remove();},un?8000:4200);
 }
 
-function notify(type,txt,meta){
-  NOTIF.unshift({id:"N"+Date.now()+Math.random().toString(36).slice(2,5),type:type,txt:txt,meta:meta||"",ts:Date.now(),read:false});
+function notify(type,t,meta){
+  NOTIF.unshift({id:"N"+Date.now()+Math.random().toString(36).slice(2,5),type:type,txt:t,meta:meta||"",ts:Date.now(),read:false});
   saveNf();renderBell();
 }
 
@@ -1399,10 +1429,10 @@ function planFor(e){
     var ops=[];
     function add(t,c,r){ops.push({t:t,c:!!c,r:!!r});}
     rv.filter(function(r){return r.newKm===km;}).forEach(function(r){
-      var txt=r.organ+" - intervalle revise : "+nf(r.newKm)+" km";
-      if(r.newMo){txt+=" / "+moT(r.newMo);}
-      if(r.oldKm){txt+=" (au lieu de "+nf(r.oldKm)+" km)";}
-      add(txt,1,1);
+      var tx=r.organ+" - intervalle revise : "+nf(r.newKm)+" km";
+      if(r.newMo){tx+=" / "+moT(r.newMo);}
+      if(r.oldKm){tx+=" (au lieu de "+nf(r.oldKm)+" km)";}
+      add(tx,1,1);
     });
 
     if(ev){
@@ -1423,9 +1453,9 @@ function planFor(e){
       if(km>=60000&&km%60000===0){add("Filtre a air moteur");}
       if(die&&km>=60000&&km%60000===0){add("Filtre a gasoil",1);}
       if(!die&&km>=40000&&km%40000===0){
-        var txt="Bougies d'allumage";
-        if(hy){txt+=" (iridium selon preco)";}
-        add(txt);
+        var tx="Bougies d'allumage";
+        if(hy){tx+=" (iridium selon preco)";}
+        add(tx);
       }
       if(km>=60000&&km%60000===0){add("Liquide de frein DOT 4 (2 ans)");}
       if(scr&&km%30000===0){add("Controle SCR : injecteur AdBlue pompe cristallisation",1);}
@@ -1746,8 +1776,10 @@ function renderViews(){
       SEL=Object.assign({fuel:""},v.sel);FIL.q=v.q||"";
       var qEl=$("q");if(qEl){qEl.value=FIL.q;}
       FIL.dom=(v.dom||[]).slice();USE=Object.assign({},v.use||USE);fLimit=200;
-      $("kmY").value=USE.km;txt("kmYL",nf(USE.km)+" km/an");
-      $("selSev").value=USE.sev;$("selClim").value=USE.clim;
+      var km=$("kmY");if(km){km.value=USE.km;}
+      txt("kmYL",nf(USE.km)+" km/an");
+      var ss=$("selSev");if(ss){ss.value=USE.sev;}
+      var sc=$("selClim");if(sc){sc.value=USE.clim;}
       var sf=$("selFuel");if(sf){sf.value=SEL.fuel||"";}
       sync();renderDom();renderAll();toast("Vue appliquee","ok");
     };
@@ -2002,7 +2034,7 @@ function audit(){
     ["Couverture domaines",Object.keys(cov).length===DOM.length,Object.keys(cov).length+"/"+DOM.length],
     ["Intervalles revises",rv.length>20,nf(rv.length)+" revisions km + mois"],
     ["Dictionnaire DTC",Object.keys(DTC).length>50,Object.keys(DTC).length+" definitions"],
-    ["Recherche sans accent",norm("Skoda")==="skoda"&&norm("Citroen")==="citroen","Skoda -&gt; skoda"]
+    ["Recherche sans accent",norm("Skoda")==="skoda"&&norm("Citroen")==="citroen","Skoda -> skoda"]
   ];
   var bad=iss.filter(function(i){return i.sev==="ba";}).length;
   var warn=iss.filter(function(i){return i.sev==="wa";}).length;
@@ -2117,7 +2149,8 @@ function openF(f){
     saveAux();renderAll();openF(f);
   },!canW());
   mk("","i-save","Enregistrer la note",function(){
-    NOTES[f.id]=Object.assign({},NOTES[f.id],{txt:$("dwNote").value});
+    var tn=$("dwNote");
+    NOTES[f.id]=Object.assign({},NOTES[f.id],{txt:tn&&tn.value?tn.value:""});
     saveAux();renderAll();toast("Note enregistree","ok");
   },!canW());
   mk("","i-copy","Copier",function(){
@@ -2183,7 +2216,7 @@ function closeNf(){
 function tierByName(n){var s=norm(n);return TIERS.filter(function(t){return norm(t.name)===s;})[0];}
 function tierLogin(name,pwd){
   var n=String(name||"").trim().replace(/\s+/g," "),er=$("tErr");
-  if(!/^[A-Za-z' -]{2,24}$/.test(n)){if(er){er.textContent="Indiquez un prenom valide (2 a 24 lettres).";er.style.display="block";}return;}
+  if(!/^[A-Za-z\u00C0-\u00FF' -]{2,24}$/.test(n)){if(er){er.textContent="Indiquez un prenom valide (2 a 24 lettres).";er.style.display="block";}return;}
   if(pwd!==tierPw()){if(er){er.textContent="Mot de passe tiers incorrect. Contactez l'administrateur.";er.style.display="block";}return;}
   if(er){er.style.display="none";}
   var t=tierByName(n);
@@ -2278,7 +2311,7 @@ function applyRole(){
   var tbAdm=$("tbAdm");if(tbAdm){tbAdm.classList.toggle("hid",ROLE!=="admin");}
   var ro=$("roB");if(ro){ro.style.display=ROLE==="tier"?"flex":"none";}
   var w=!canW();
-  ["bSave","bUpdMan","bExp","bWipe","bClearN","bRepair","bRevAllT","bPwSet","bGapFix","bCatLoad"].forEach(function(id){dis(id,w);});
+  ["bSave","bUpdMan","bExp","bWipe","bClearN","bRepair","bRevAllT","bPwSet","bGapFix","bCatLoad","bCast","bAmp","bStorePersist","bStoreOpt","bCastPkg"].forEach(function(id){dis(id,w);});
   [].forEach.call(document.querySelectorAll("#addEng button[type=submit],#addF button[type=submit],#addRev button[type=submit]"),function(b){b.disabled=w;});
   var va=$("v-adm");
   if(ROLE!=="admin"&&va&&va.classList.contains("on")){showView("diag");}
@@ -2460,9 +2493,9 @@ function importFile(file){
   var before=EIX.all.length;
   txt("ovB",nf(before));txt("ovA","+0");txt("ovM","+0");
   ostep(20,"Lecture");olog("Lecture : "+file.name,"i");
-  file.text().then(function(txt){
+  file.text().then(function(t){
     var data;
-    try{data=JSON.parse(txt);}catch(e){throw new Error("JSON invalide : "+e.message);}
+    try{data=JSON.parse(t);}catch(e){throw new Error("JSON invalide : "+e.message);}
     olog("JSON valide analyse du format","s");
     ostep(55,"Fusion par identifiants");
     snapshot();
@@ -2478,7 +2511,7 @@ function importFile(file){
     UPDMETA.last=Date.now();
     scanGaps();persist();audit();
     ostep(100,"Audit");txt("ovAf",nf(EIX.all.length));
-    html("ovRes","<div class='nt ok'><b>Import integre.</b> "+nf(before)+" -&gt; <b>"+nf(EIX.all.length)+"</b> motorisations <b>"+nf(FAULTS.length)+"</b> fiches <b>"+nf(allRevs().length)+"</b> revisions integrite <b>"+AUDIT.score+"%</b></div>");
+    html("ovRes","<div class='nt ok'><b>Import integre.</b> "+nf(before)+" -> <b>"+nf(EIX.all.length)+"</b> motorisations <b>"+nf(FAULTS.length)+"</b> fiches <b>"+nf(allRevs().length)+"</b> revisions integrite <b>"+AUDIT.score+"%</b></div>");
     notify("update","Import : +"+r.add+" motorisations, +"+r.fadd+" fiches",file.name);
     sync();renderDom();renderAll();renderAudit();
     toast("Import reussi : +"+r.add+" motorisations","ok",undo);
@@ -2490,7 +2523,7 @@ function importFile(file){
 
 function exportDB(){
   if(!canW()){toast("Export reserve a l'administrateur","ba");return;}
-  var p={app:"KEV FUSION 2026",version:31,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),
+  var p={app:"KEV FUSION 2026",version:32,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),
     integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
     domains:DOM.map(function(d){return {id:d[0],name:d[1]};}),
     cat:CAT,faults:FAULTS,protocols:rules(null),
@@ -2733,7 +2766,7 @@ function runUpdate(auto){
       var tot=res.brand+res.pow+res.yr+res.br+res.fam+res.rev+res.disc;
       olog("Decouvertes +"+res.disc+" marques +"+res.brand+" annees "+res.yr+" fiches +"+(res.br+res.fam)+" intervalles +"+res.rev,tot?"s":"w");
       html("ovRes","<div class='nt "+(tot?"ok":"in")+"'><b>"+(tot?"Megabase renforcee.":"Megabase deja a jour.")+"</b><br>Motorisations : "+
-        nf(b0)+" -&gt; <b>"+nf(EIX.all.length)+"</b> Fiches : "+nf(f0)+" -&gt; <b>"+nf(FAULTS.length)+"</b> Revisions <b>"+nf(allRevs().length)+
+        nf(b0)+" -> <b>"+nf(EIX.all.length)+"</b> Fiches : "+nf(f0)+" -> <b>"+nf(FAULTS.length)+"</b> Revisions <b>"+nf(allRevs().length)+
         "</b> Integrite <b>"+AUDIT.score+"%</b> Lacunes <b>"+GAPS.length+"</b></div>");
       sync();renderDom();renderAll();renderAudit();
       busy=false;disp("ovX","block");
@@ -2829,11 +2862,97 @@ function renderWait(){
   }
 }
 
+function kfUniqueChars(a){
+  var out=[];
+  for(var i=0;i<a.length;i++){
+    if(out.indexOf(a[i])<0){out.push(a[i]);}
+  }
+  return out;
+}
+
+function kfAuditSource(){
+  var script=document.currentScript;
+  var url=script&&script.src?script.src:"app.js";
+  var auditUrl=url+(url.indexOf("?")>=0?"&":"?")+"kfaudit="+Date.now();
+
+  if(!window.fetch){
+    K.sourceAudit={ok:true,url:auditUrl,total:0,issues:[],note:"fetch indisponible"};
+    return Promise.resolve(K.sourceAudit);
+  }
+
+  return fetch(auditUrl,{cache:"no-store"})
+    .then(function(r){
+      if(!r.ok){throw new Error("HTTP "+r.status);}
+      return r.text();
+    })
+    .then(function(src){
+      src=String(src||"").replace(/^\uFEFF/,"");
+      var lines=src.split(/\r?\n/);
+      var issues=[];
+
+      var dangerous=/[\u2010-\u2015\u2212\u2018\u2019\u201C\u201D\u00A0\u2026]/g;
+      var nonAscii=/[^\x00-\x7F]/g;
+
+      var badHyphenKey=/^[A-Za-z_$][A-Za-z0-9_$]*-[A-Za-z0-9_$]+\s*:/;
+      var badDigitKey=/^[0-9][A-Za-z0-9_$]*\s*:/;
+      var badHashKey=/^#[A-Za-z0-9_$]+\s*:/;
+
+      for(var i=0;i<lines.length;i++){
+        var line=lines[i];
+        var trimmed=String(line).trim();
+
+        var d=line.match(dangerous);
+        var n=line.match(nonAscii);
+
+        var hk=badHyphenKey.test(trimmed);
+        var dk=badDigitKey.test(trimmed);
+        var hashk=badHashKey.test(trimmed);
+
+        if(d||n||hk||dk||hashk){
+          issues.push({
+            line:i+1,
+            dangerous:d?kfUniqueChars(d):[],
+            nonAsciiCount:n?n.length:0,
+            unquotedHyphenKey:hk,
+            unquotedDigitKey:dk,
+            unquotedHashKey:hashk,
+            sample:trimmed.slice(0,180)
+          });
+        }
+      }
+
+      K.sourceAudit={
+        ok:issues.length===0,
+        url:auditUrl,
+        total:issues.length,
+        issues:issues.slice(0,25)
+      };
+
+      if(issues.length){
+        K.err("Audit source: "+issues.length+" ligne(s) non ASCII ou cle risquee. Ligne "+issues[0].line);
+        if(typeof toast==="function"){toast("Audit source: caracteres non ASCII ou cle risquee","wa");}
+      }
+
+      return K.sourceAudit;
+    })
+    .catch(function(e){
+      K.sourceAudit={
+        ok:false,
+        url:auditUrl,
+        error:String(e&&e.message?e.message:e)
+      };
+      return K.sourceAudit;
+    });
+}
+
+window.KF_AUDIT_SOURCE=kfAuditSource;
+
 function selfCheck(){
   var L=[];
   function add(ok,l,d,f){L.push({ok:!!ok,l:l,d:d==null?"":String(d),f:!!f});}
   var lsOk=(function(){try{localStorage.setItem("kf.t","1");localStorage.removeItem("kf.t");return true;}catch(e){return false;}})();
   var n24=CAT.reduce(function(a,b){return a+b.models.filter(function(m){return m.y0>=2024;}).length;},0);
+  var sa=K.sourceAudit;
   add(true,"data.js charge (megabase)","catalogue + pannes + protocoles + intervalles");
   add(CAT.length>0,"Catalogue construit",CAT.length+" marques",!CAT.length);
   add(EIX.all.length>200,"Motorisations correlees",nf(EIX.all.length),!EIX.all.length);
@@ -2848,6 +2967,7 @@ function selfCheck(){
   add(!!$("tPwd")&&$("tPwd").type==="text","Mot de passe tiers en clair",tierPw());
   add(!!AUDIT,"Audit integrite",AUDIT?AUDIT.score+"% "+AUDIT.bad+" bloquante(s)":"");
   add(!!$("v-gap"),"Recherche de lacunes",GAPS.length+" detectee(s)");
+  add(!!sa&&sa.ok,"Audit source ASCII",sa?(sa.ok?"0 ligne problematique":sa.total+" ligne(s) problematique(s)"):"audit non execute",!sa||!sa.ok);
   add((K.errors||[]).length===0,"Aucune erreur JS",(K.errors||[]).length?(K.errors||[]).slice(-3).join(" | "):"ok",(K.errors||[]).length>0);
   return L;
 }
@@ -2917,9 +3037,9 @@ function bind(){
   on("selSev","onchange",function(){USE.sev=$("selSev").value;safe(renderServ,"sollicitation");});
   on("selClim","onchange",function(){USE.clim=$("selClim").value;safe(renderServ,"climat");});
 
-  on("tgB","onclick",function(){FIL.bs=!FIL.bs;$("tgB").setAttribute("aria-pressed",String(FIL.bs));fLimit=200;renderDom();renderAll();});
-  on("tgR","onclick",function(){FIL.rules=!FIL.rules;$("tgR").setAttribute("aria-pressed",String(FIL.rules));fLimit=200;renderDom();renderAll();});
-  on("tgD","onclick",function(){FIL.done=!FIL.done;$("tgD").setAttribute("aria-pressed",String(FIL.done));fLimit=200;renderDom();renderAll();});
+  on("tgB","onclick",function(){FIL.bs=!FIL.bs;attr("tgB","aria-pressed",String(FIL.bs));fLimit=200;renderDom();renderAll();});
+  on("tgR","onclick",function(){FIL.rules=!FIL.rules;attr("tgR","aria-pressed",String(FIL.rules));fLimit=200;renderDom();renderAll();});
+  on("tgD","onclick",function(){FIL.done=!FIL.done;attr("tgD","aria-pressed",String(FIL.done));fLimit=200;renderDom();renderAll();});
   on("bDomAll","onclick",function(){FIL.dom=[];fLimit=200;renderDom();renderAll();});
   on("bCovClear","onclick",function(){FIL.dom=[];fLimit=200;renderDom();renderAll();});
   on("bRand","onclick",function(){var e=EIX.all;if(e.length){loadEng(e[Math.floor(Math.random()*e.length)]);}});
@@ -2994,7 +3114,7 @@ function bind(){
     var t="PLAN D'ENTRETIEN - "+e.brandName+" "+e.modelName+" ("+e.my0+"-"+e.my1+") "+FUEL[e.fuel]+" "+famL(e)+" "+e.hp+" ch ("+kw(e.hp)+" kW)\nCode moteur "+
       e.code+" "+(s.ev?s.kwh+" kWh / "+s.volt+" V":s.disp+" cm3 / "+s.lay)+" moteur "+e.y0+"-"+e.y1+"\nUsage : "+nf(USE.km)+" km/an "+USE.sev+" "+USE.clim+"\n"+
       (rv.length?"\nINTERVALLES REVISES :\n"+rv.map(function(r){
-        return " - "+r.organ+" : "+(r.oldKm?nf(r.oldKm)+" km":"sans echeance")+" -&gt; "+nf(r.newKm)+" km"+
+        return " - "+r.organ+" : "+(r.oldKm?nf(r.oldKm)+" km":"sans echeance")+" -> "+nf(r.newKm)+" km"+
           (r.newMo?" / "+moT(r.newMo):"")+" ("+r.src+")";
       }).join("\n"):"")+
       planFor(e).map(function(x){
@@ -3096,7 +3216,7 @@ function bind(){
   });
   on("tgAuto","onclick",function(){
     UPDMETA.auto=!UPDMETA.auto;
-    $("tgAuto").setAttribute("aria-pressed",String(UPDMETA.auto));
+    attr("tgAuto","aria-pressed",String(UPDMETA.auto));
     persist();renderAdm();
     toast(UPDMETA.auto?"Mise a jour automatique 30 j activee":"Mise a jour automatique desactivee",UPDMETA.auto?"ok":"wa");
   });
@@ -3166,7 +3286,8 @@ function bind(){
     if(!canW()){toast("Mode administrateur requis","ba");return;}
     var brands=csv($("afB").value).map(slug).filter(Boolean);
     if(!brands.length){toast("Au moins une marque valide","wa");return;}
-    var dom=[].map.call($("afDom").querySelectorAll("[data-on='1']"),function(b){return b.dataset.d;});
+    var afDom=$("afDom");
+    var dom=afDom?[].map.call(afDom.querySelectorAll("[data-on='1']"),function(b){return b.dataset.d;}):[];
     if(!dom.length){toast("Selectionnez au moins un domaine","wa");return;}
     snapshot();
     FAULTS.push({id:"USR-"+Date.now().toString(36),scope:$("afSc").value,brands:brands,target:$("afG").value.trim(),
@@ -3176,8 +3297,9 @@ function bind(){
       org:$("afO").value.trim(),dtc:csv($("afD").value).map(function(s){return s.toUpperCase();}),
       src:$("afSr").value.trim(),dom:dom});
     reindex();scanGaps();persist();audit();renderDom();renderAll();e.target.reset();
-    $("afY0").value=2006;$("afY1").value=2027;
-    [].forEach.call($("afDom").querySelectorAll("[data-on]"),function(b){b.dataset.on="0";});
+    var y0=$("afY0");if(y0){y0.value=2006;}
+    var y1=$("afY1");if(y1){y1.value=2027;}
+    if(afDom){[].forEach.call(afDom.querySelectorAll("[data-on]"),function(b){b.dataset.on="0";});}
     toast("Fiche enregistree","ok",undo);
   };}
 
@@ -3305,6 +3427,9 @@ function boot(){
   K.ready=true;
   safe(function(){K.set(selfCheck());},"auto-verification");
   if(K.clearAdmin){K.clearAdmin();}
+  kfAuditSource().then(function(){
+    safe(function(){K.set(selfCheck());},"refresh-selfcheck");
+  }).catch(function(){});
   var ses=null;
   try{ses=JSON.parse(localStorage.getItem(LS.ses)||"null");}catch(e){}
   if(K.role){ROLE=K.role;TIER=K.tier;safe(afterEnter,"session active");}
