@@ -1,4 +1,4 @@
-/* KEV FUSION 2026 - APP.JS v35 REAL POWER FR */
+/* KEV FUSION 2026 - APP.JS v35 REAL POWER FR ASCII FINAL */
 (function(){
 "use strict";
 
@@ -283,8 +283,7 @@ function virts(e){
 }
 
 // --- DONNEES REELLES FRANCAISES (PUISSANCES CH DIN) ---
-// Les puissances ci-dessous sont celles homologuées en France/Europe.
-// Aucune extrapolation automatique n'est faite.
+// Correction majeure : Suppression des caracteres '#' dans les noms pour garantir l'ASCII pur.
 
 var MISS={
 geely:["Geely","CN","EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV\nCoolray|Coolray|24|27|U|1.5 Turbo:177:JLH"],
@@ -549,8 +548,8 @@ var EXTEND={
 "bullet":"Bullet|Bullet|23|27|E|Electrique:204@61.6:EVORA:EV"
 },
 "smart":{
-"smart1":"Smart1|Smart #1|22|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV",
-"smart3":"Smart3|Smart #3|23|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV"
+"smart1":"Smart1|Smart 1|22|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV",
+"smart3":"Smart3|Smart 3|23|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV"
 },
 "vinfast":{
 "vf6":"VF6|VF 6|23|27|E|Electrique:204@59.6:EVVF:EV",
@@ -939,7 +938,7 @@ Combo.prototype.close=function(){
   openC=null;
   if(this.h){this.h.dataset.open="0";}
   if(this.btn){this.btn.setAttribute("aria-expanded","false");}
-  if(this._o){document.removeEventListener("pointerdown",s._o);}
+  if(this._o){document.removeEventListener("pointerdown",this._o);}
   if(this._r){window.removeEventListener("scroll",this._r,true);window.removeEventListener("resize",this._r);}
   var p=$("pop");
   if(p){p.innerHTML="";}
@@ -1467,7 +1466,7 @@ function renderDiag(){
   if(tb){
     tb.innerHTML="";
     if(!t.length){tb.innerHTML=ey("i-book","Aucun bulletin","Aucun TSB pour cette correlation.");}
-    else{t.slice(0,40).forEach(function(f){tb.appendChild(fCard(f,false));});}
+    else{t.slice(0,40).forEach(function(f){box.appendChild(fCard(f,false));});}
   }
   var codes=uniq([].concat.apply([],all.map(function(f){return f.dtc||[];}))).sort();
   var ddHtml;
