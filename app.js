@@ -1,4 +1,4 @@
-/* KEV FUSION 2026 - APP.JS v39 PURE ASCII NO UNICODE */
+/* KEV FUSION 2026 - APP.JS v40 STRICT DISPLAY CLEAN ASCII */
 (function(){
 "use strict";
 
@@ -115,7 +115,7 @@ function Y(v){var n=parseInt(v,10);if(isNaN(n)){return 2006;}return n<100?2000+n
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
 function nf(n){return Number(n||0).toLocaleString("fr-FR");}
-function kw(h){return Math.round(h/1.35962);}
+function kw(h){return Math.round(h/1.35962);} // Conversion kW -> CH DIN approximative inverse si besoin, mais ici on utilise h directement
 function csv(s){return String(s||"").split(",").map(function(x){return x.trim();}).filter(Boolean);}
 function moT(m){
   if(!m){return "-";}
@@ -128,6 +128,9 @@ function dtT(t){
   return new Date(t).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
 }
 
+// SPECIFICATION TECHNIQUE
+// Note: La puissance 'hp' est considérée comme LA VALEUR DE REFERENCE ABSOLUE (CH DIN).
+// Aucune recalcul dynamique ne doit modifier cette valeur affichée.
 function spec(e){
   var code=String(e.code||"").toUpperCase();
   var ev=e.fuel==="EV";
@@ -171,6 +174,7 @@ function spec(e){
   };
 
   if(!t&&e.hp){
+    // Estimation couple SI non connu, mais NE MODIFIE PAS LA PUISSANCE HP
     o.tq=Math.round(e.hp*1.36*(e.fuel==="D"?1.9:(/turbo/.test(norm(o.feed))?1.35:.95))*((dsp||1600)/1600)*.62/5)*5;
     o.tqE=1;
   }
@@ -283,8 +287,8 @@ function virts(e){
 }
 
 // --- DONNEES REELLES FRANCAISES (PUISSANCES CH DIN VERIFIEES) ---
-// ATTENTION : Tous les tirets ci-dessous sont des "-" standard (U+002D).
-// Aucun dash long (-), aucun em dash (--), aucun guillemet courbe.
+// FORMAT STRICT : Marque|Modele|AnneeStart|AnneeEnd|Segment|Motorisation:PuissanceHP@Details:Code:FuelType
+// ATTENTION : Aucun espace insécable. Uniquement U+0020.
 
 var MISS={
 geely:["Geely","CN","EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV\nCoolray|Coolray|24|27|U|1.5 Turbo:177:JLH"],
@@ -588,7 +592,7 @@ var LADDER={};
 var USE_LADDER=false;
 
 var BLOCK_REAL=[
-["skoda","elroq",300,""],
+["skoda","elroq",300,""], 
 ["citroen","c3",156,"Electrique"]
 ];
 
@@ -615,7 +619,7 @@ H5F:["Vidange huile filtre",30000,15000,24,12],
 EA888:["Controle chaine tendeur",0,120000,0,96]
 };
 
-var LS={db:"kf.db.v39",aux:"kf.aux.v39",acc:"kf.acc.v39",nf:"kf.nf.v39",pw:"kf.pw.v39",ses:"kf.ses.v39"};
+var LS={db:"kf.db.v40",aux:"kf.aux.v40",acc:"kf.acc.v40",nf:"kf.nf.v40",pw:"kf.pw.v40",ses:"kf.ses.v40"};
 var ADMIN_CODE="Kevin83600";
 var TIER_DEFAULT="Expert83";
 
@@ -716,11 +720,11 @@ function reindex(){
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:39,strict:true});}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:40,strict:true});}
 function persist(){if(saveDB()){return true;}toast("Stockage sature - donnees en memoire","wa");return false;}
 function loadDB(){
   var d=lsGet(LS.db,null);
-  if(d&&d.v===39&&d.strict===true&&d.cat&&d.cat.length){
+  if(d&&d.v===40&&d.strict===true&&d.cat&&d.cat.length){
     CAT=d.cat;FAULTS=d.faults||[];REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];
     UPDMETA=Object.assign({last:0,lastMaint:0,auto:true},d.meta||{});
     return true;
@@ -940,7 +944,7 @@ Combo.prototype.close=function(){
   openC=null;
   if(this.h){this.h.dataset.open="0";}
   if(this.btn){this.btn.setAttribute("aria-expanded","false");}
-  if(this._o){document.removeEventListener("pointerdown",this._o);}
+  if(this._o){document.removeEventListener("pointerdown",s._o);}
   if(this._r){window.removeEventListener("scroll",this._r,true);window.removeEventListener("resize",this._r);}
   var p=$("pop");
   if(p){p.innerHTML="";}
@@ -1223,6 +1227,7 @@ function vehCard(){
   h.push("<div style='min-width:0'><div class='vt'>"+esc([b?b.name:"",m?m.name:""].filter(Boolean).join(" ")));
   if(SEL.year){h.push(" <span style='color:var(--cy);font-size:.7em'>("+SEL.year+")</span>");}
   h.push("</div><div class='mo' style='font-size:13px;color:var(--cy);margin-top:4px'>");
+  // AFFICHAGE DIRECT DE LA PUISSANCE STOCKEE
   h.push(esc(e?famL(e)+" "+e.hp+" ch ("+kw(e.hp)+" kW) "+e.code:(m?m.engines.length+" motorisations":b.models.length+" modeles")));
   h.push("</div><div class='vm'>");
   if(m){h.push("<span class='tg dt'>Fabrication "+m.y0+"-"+m.y1+"</span><span class='tg'>"+esc(m.seg)+"</span>");}
@@ -1255,6 +1260,7 @@ function specPanel(){
       h.push("<tr><td class='tn'>"+esc(famL(e))+"<div class='mi'>"+esc(s.feed)+"</div></td>");
       h.push("<td><span class='tg "+e.fuel+"'>"+FUEL[e.fuel]+"</span></td>");
       h.push("<td class='mo' style='color:var(--am)'>"+(s.ev?(s.kwh?s.kwh+" kWh":"-"):(s.disp||"-"))+"</td>");
+      // AFFICHAGE STRICT : Valeur brute e.hp
       h.push("<td class='mo' style='color:var(--rd);font-weight:800'>"+e.hp+" ch<div class='mi'>"+kw(e.hp)+" kW</div></td>");
       h.push("<td class='mo' style='color:var(--gr)'>"+(s.tq?(s.tqE?"~":"")+s.tq:"-")+"</td>");
       h.push("<td class='mo'>"+esc(e.code)+"</td>");
@@ -2652,7 +2658,7 @@ function importFile(file){
 
 function exportDB(){
   if(!canW()){toast("Export reserve a l'administrateur","ba");return;}
-  var p={app:"KEV FUSION 2026",version:39,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
+  var p={app:"KEV FUSION 2026",version:40,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
     integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
     domains:DOM.map(function(d){return {id:d[0],name:d[1]};}),
     cat:CAT,faults:FAULTS,protocols:rules(null),
