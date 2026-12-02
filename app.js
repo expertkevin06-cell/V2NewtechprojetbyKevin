@@ -1,4 +1,4 @@
-/* KEV FUSION 2026 - APP.JS v38 REAL POWER CH DIN STRICT */
+/* KEV FUSION 2026 - APP.JS v39 PURE ASCII NO UNICODE */
 (function(){
 "use strict";
 
@@ -283,8 +283,8 @@ function virts(e){
 }
 
 // --- DONNEES REELLES FRANCAISES (PUISSANCES CH DIN VERIFIEES) ---
-// CORRECTION MASSIVE : Toutes les valeurs ci-dessous sont les puissances max homologuées constructeur.
-// Exemple : Ioniq 5 LR = 325 ch (pas 229). Model Y LR = 440 ch. Elroq 77kWh = 286 ch.
+// ATTENTION : Tous les tirets ci-dessous sont des "-" standard (U+002D).
+// Aucun dash long (-), aucun em dash (--), aucun guillemet courbe.
 
 var MISS={
 geely:["Geely","CN","EX5|EX5|25|27|E|Electrique:218@60.2:SEA:EV\nCoolray|Coolray|24|27|U|1.5 Turbo:177:JLH"],
@@ -318,7 +318,7 @@ mg:"MG6|MG6|11|27|K|1.8 Turbo:160:18K4G"
 
 var EXTEND={
 "skoda":{
-"elroq":"Elroq|Elroq|24|27|J|Electrique:170@59:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV", // 286 ch correct
+"elroq":"Elroq|Elroq|24|27|J|Electrique:170@59:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV;Electrique:340@77:APP:EV",
 "enyaq":"Enyaq|Enyaq|21|27|J|Electrique:180@52:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
 "epiq":"Epiq|Epiq|26|27|J|Electrique:170@52:APP:EV;Electrique:204@59:APP:EV;Electrique:286@77:APP:EV",
 "kamiq":"Kamiq|Kamiq|19|27|U|1.0 TSI:90,110,115:DLS;1.5 TSI:150:DPCA",
@@ -329,33 +329,33 @@ var EXTEND={
 "fabia":"Fabia|Fabia|14|27|Y|1.0 MPI:60,75:CSPA;1.0 TSI:95,110,115:DLS;1.5 TSI:150:DPCA"
 },
 "volkswagen":{
-"id3":"ID3|ID.3|20|27|J|Electrique:150@45:APP:EV;Electrique:204@58:APP:EV;Electrique:204@77:APP:EV;Electrique:286@79:APP:EV;Electrique:326@79:APP:EV", // GTX 326 ch
-"id4":"ID4|ID.4|21|27|J|Electrique:148@52:APP:EV;Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV", // GTX 340 ch
-"id5":"ID5|ID.5|22|27|J|Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV", // GTX 299 ch
-"id7":"ID7|ID.7|23|27|H|Electrique:286@77:APP550:EV;Electrique:286@86:APP550:EV;Electrique:340@86:APP550:EV", // Pro Max 286 ch, GTX 340 ch
+"id3":"ID3|ID.3|20|27|J|Electrique:150@45:APP:EV;Electrique:204@58:APP:EV;Electrique:204@77:APP:EV;Electrique:286@79:APP:EV;Electrique:326@79:APP:EV",
+"id4":"ID4|ID.4|21|27|J|Electrique:148@52:APP:EV;Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:286@77:APP:EV;Electrique:340@79:APP:EV",
+"id5":"ID5|ID.5|22|27|J|Electrique:174@77:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV",
+"id7":"ID7|ID.7|23|27|H|Electrique:286@77:APP550:EV;Electrique:286@86:APP550:EV;Electrique:340@86:APP550:EV",
 "idbuzz":"IDBuzz|ID. Buzz|22|27|V|Electrique:204@77:APP:EV;Electrique:286@86:APP:EV;Electrique:340@86:APP:EV",
-"golf":"Golf|Golf|13|27|C|1.0 TSI:110,130:CHZC;1.5 TSI:130,150:DPCA;2.0 TSI:245,320:DAVA;2.0 TDI:115,150:DFUA", // GTI 245/320 ch
+"golf":"Golf|Golf|13|27|C|1.0 TSI:110,130:CHZC;1.5 TSI:130,150:DPCA;2.0 TSI:245,320:DAVA;2.0 TDI:115,150:DFUA",
 "tiguan":"Tiguan|Tiguan|16|27|E|1.5 TSI:150:DPCA;2.0 TSI:190,245:DAVA;2.0 TDI:150,200:DFUA",
 "touareg":"Touareg|Touareg|18|27|J|3.0 TDI:231,286,340:CRCA;3.0 TSI:340:CVDA;V8 TDI:420:CRCA",
 "polo":"Polo|Polo|17|27|Y|1.0 MPI:65,80:CSPA;1.0 TSI:95,110,115:DLS;1.5 TSI:150:DPCA",
 "troc":"TRoc|T-Roc|17|27|U|1.0 TSI:115,150:DLS;2.0 TSI:190:DAVA;2.0 TDI:115,150:DFUA"
 },
 "tesla":{
-"model3":"Model3|Model 3|17|27|H|Electrique:283@60:X3D3:EV;Electrique:351@75:X3D3:EV;Electrique:440@79:X3D3:EV;Electrique:510@79:X3D3:EV", // Performance 510 ch
-"modely":"ModelY|Model Y|20|27|J|Electrique:299@60:X3D3:EV;Electrique:440@79:X3D3:EV;Electrique:534@79:X3D3:EV;Electrique:510@75:X3D3:EV", // LR 440 ch, Perf 534 ch
-"models":"ModelS|Model S|13|27|H|Electrique:670@100:TS:EV;Electrique:750@100:TS:EV;Electrique:1020@100:TS:EV", // Plaid 1020 ch
+"model3":"Model3|Model 3|17|27|H|Electrique:283@60:X3D3:EV;Electrique:351@75:X3D3:EV;Electrique:440@79:X3D3:EV;Electrique:510@79:X3D3:EV",
+"modely":"ModelY|Model Y|20|27|J|Electrique:299@60:X3D3:EV;Electrique:440@79:X3D3:EV;Electrique:534@79:X3D3:EV;Electrique:510@75:X3D3:EV",
+"models":"ModelS|Model S|13|27|H|Electrique:670@100:TS:EV;Electrique:750@100:TS:EV;Electrique:1020@100:TS:EV",
 "modelx":"ModelX|Model X|16|27|J|Electrique:670@100:TX:EV;Electrique:1020@100:TX:EV"
 },
 "byd":{
 "atto3":"Atto3|Atto 3|22|27|E|Electrique:204@49.9:BYD:EV;Electrique:204@60.5:BYD:EV",
 "dolphin":"Dolphin|Dolphin|23|27|C|Electrique:95@44.9:BYD:EV;Electrique:176@60.4:BYD:EV;Electrique:204@60.4:BYD:EV",
-"seal":"Seal|Seal|23|27|H|Electrique:313@82.5:BYD:EV;Electrique:530@82.5:BYD:EV", // AWD 530 ch
+"seal":"Seal|Seal|23|27|H|Electrique:313@82.5:BYD:EV;Electrique:530@82.5:BYD:EV",
 "sealu":"SealU|Seal U|24|27|E|Electrique:218@71.8:BYD:EV;Electrique:324@87:BYD:EV;1.5 DM-i:218@18.3:BYD-DMI:P",
 "han":"Han|Han|22|27|H|Electrique:517@85.4:BYD:EV;Electrique:544@108.8:BYD:EV",
 "tang":"Tang|Tang|22|27|J|Electrique:517@108.8:BYD:EV"
 },
 "hyundai":{
-"ioniq5":"Ioniq5|Ioniq 5|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:650@84:EM21:EV", // LR 325 ch, N 650 ch
+"ioniq5":"Ioniq5|Ioniq 5|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:650@84:EM21:EV",
 "ioniq6":"Ioniq6|Ioniq 6|22|27|H|Electrique:151@53:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV",
 "ioniq9":"Ioniq9|Ioniq 9|25|27|J|Electrique:218@84:EM17:EV;Electrique:315@110.3:EM23:EV;Electrique:435@110.3:EM23:EV",
 "kona":"Kona|Kona|17|27|U|1.0 T-GDi:120:G3L;1.6 T-GDi:198:G4FT;1.6 Hybrid:141:G4LE:H;Electrique:156@48:EM16:EV;Electrique:218@65:EM17:EV",
@@ -364,7 +364,7 @@ var EXTEND={
 "inster":"Inster|Inster|24|27|U|Electrique:97@42.8:EM16:EV;Electrique:115@49:EM16:EV"
 },
 "kia":{
-"ev6":"EV6|EV6|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:585@77.4:EM21:EV", // GT 585 ch
+"ev6":"EV6|EV6|21|27|J|Electrique:170@58:EM16:EV;Electrique:229@77.4:EM17:EV;Electrique:325@77.4:EM21:EV;Electrique:585@77.4:EM21:EV",
 "ev9":"EV9|EV9|23|27|J|Electrique:204@76:EM17:EV;Electrique:385@99.8:EM23:EV;Electrique:508@99.8:EM23:EV",
 "niro":"Niro|Niro|16|27|E|1.6 Hybrid:141:G4LE:H;1.6 PHEV:183:G4LE:P;Electrique:204@64.8:EM17:EV",
 "sportage":"Sportage|Sportage|22|27|E|1.6 T-GDi:177:G4FT;1.6 Hybrid:230:G4LE:H;1.6 PHEV:265:G4LE:P;2.0 CRDi:136,185:D4HC",
@@ -372,8 +372,8 @@ var EXTEND={
 "picanto":"Picanto|Picanto|17|27|Y|1.0 MPI:67:G3LA;1.2 MPI:84:G4LA"
 },
 "bmw":{
-"i4":"I4|i4|21|27|H|Electrique:286@70.2:GEN5:EV;Electrique:340@83.9:GEN5:EV;Electrique:544@83.9:GEN5:EV", // M50 544 ch
-"i5":"I5|i5|23|27|H|Electrique:340@81.2:GEN5:EV;Electrique:389@81.2:GEN5:EV;Electrique:601@81.2:GEN5:EV", // M60 601 ch
+"i4":"I4|i4|21|27|H|Electrique:286@70.2:GEN5:EV;Electrique:340@83.9:GEN5:EV;Electrique:544@83.9:GEN5:EV",
+"i5":"I5|i5|23|27|H|Electrique:340@81.2:GEN5:EV;Electrique:389@81.2:GEN5:EV;Electrique:601@81.2:GEN5:EV",
 "ix1":"IX1|iX1|22|27|J|Electrique:204@64.7:GEN5:EV;Electrique:272@64.7:GEN5:EV;Electrique:313@64.7:GEN5:EV",
 "ix":"IX|iX|21|27|J|Electrique:326@76.6:GEN5:EV;Electrique:523@111.5:GEN5:EV;Electrique:619@111.5:GEN5:EV",
 "i7":"I7|i7|22|27|H|Electrique:340@101.7:GEN5:EV;Electrique:544@101.7:GEN5:EV;Electrique:660@101.7:GEN5:EV",
@@ -392,22 +392,22 @@ var EXTEND={
 "glc":"GLC|GLC|19|27|J|2.0 TSI:197,258:M264;3.0 TDI:286,340:OM656;2.0 CDI:163,200:OM654"
 },
 "audi":{
-"q4etron":"Q4Etron|Q4 e-tron|21|27|J|Electrique:170@52:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV", // SQ4 299 ch
+"q4etron":"Q4Etron|Q4 e-tron|21|27|J|Electrique:170@52:APP:EV;Electrique:204@77:APP:EV;Electrique:299@77:APP:EV",
 "q6etron":"Q6Etron|Q6 e-tron|24|27|J|Electrique:292@94.9:PPE:EV;Electrique:388@94.9:PPE:EV;Electrique:517@94.9:PPE:EV",
-"etrongt":"EtronGT|e-tron GT|21|27|H|Electrique:476@93:J1:EV;Electrique:598@93:J1:EV;Electrique:646@93:J1:EV;Electrique:925@105:J1:EV", // RS e-tron GT 925 ch
+"etrongt":"EtronGT|e-tron GT|21|27|H|Electrique:476@93:J1:EV;Electrique:598@93:J1:EV;Electrique:646@93:J1:EV;Electrique:925@105:J1:EV",
 "a3":"A3|A3|20|27|C|1.0 TFSI:110,150:CHZC;2.0 TFSI:204,300:DAVA;2.0 TDI:115,150:DFUA",
 "a4":"A4|A4|15|27|H|2.0 TFSI:190,249:CYRC;2.0 TDI:150,190,200:DFUA",
 "q3":"Q3|Q3|18|27|E|1.5 TSI:150:DPCA;2.0 TSI:190,230:DAVA;2.0 TDI:122,150:DFUA",
 "q5":"Q5|Q5|17|27|J|2.0 TFSI:245,340:DAVA;2.0 TDI:163,204,231:DFUA;3.0 TDI:286,340:DDTB"
 },
 "porsche":{
-"taycan":"Taycan|Taycan|19|27|H|Electrique:408@79.2:J1:EV;Electrique:476@93.4:J1:EV;Electrique:544@93.4:J1:EV;Electrique:680@93.4:J1:EV;Electrique:761@93.4:J1:EV", // Turbo S 761 ch
-"macan":"Macan|Macan|14|27|J|2.0 TSI:265,300,380:CYLA;2.9 V6 BiTurbo:354,440:DFGA;Electrique:340@80:J1:EV;Electrique:639@100:J1:EV", // Macan Electric Turbo 639 ch
+"taycan":"Taycan|Taycan|19|27|H|Electrique:408@79.2:J1:EV;Electrique:476@93.4:J1:EV;Electrique:544@93.4:J1:EV;Electrique:680@93.4:J1:EV;Electrique:761@93.4:J1:EV",
+"macan":"Macan|Macan|14|27|J|2.0 TSI:265,300,380:CYLA;2.9 V6 BiTurbo:354,440:DFGA;Electrique:340@80:J1:EV;Electrique:639@100:J1:EV",
 "cayenne":"Cayenne|Cayenne|18|27|J|3.0 TSI:340,460:DFGA;4.0 V8:460,550:DJUA;3.0 TDI:231,286:CRCA"
 },
 "volvo":{
-"ex30":"EX30|EX30|23|27|J|Electrique:272@51:SEA:EV;Electrique:272@69:SEA:EV;Electrique:428@69:SEA:EV", // Twin Motor 428 ch
-"ex90":"EX90|EX90|24|27|J|Electrique:408@111:EVEX9:EV;Electrique:517@111:EVEX9:EV;Electrique:740@111:EVEX9:EV", // Performance 740 ch
+"ex30":"EX30|EX30|23|27|J|Electrique:272@51:SEA:EV;Electrique:272@69:SEA:EV;Electrique:428@69:SEA:EV",
+"ex90":"EX90|EX90|24|27|J|Electrique:408@111:EVEX9:EV;Electrique:517@111:EVEX9:EV;Electrique:740@111:EVEX9:EV",
 "xc40":"XC40|XC40|17|27|E|1.5 T3:163:B3154;2.0 T4:190:B4204;2.0 B4:197:B4204:H;2.0 B5:250:B4204:H;Electrique:231@69:EVEX4:EV;Electrique:408@82:EVEX4:EV",
 "c40":"C40|C40 Recharge|22|27|J|Electrique:231@69:EVEX4:EV;Electrique:408@82:EVEX4:EV",
 "xc60":"XC60|XC60|17|27|E|2.0 T5:250:B4204;2.0 T6:300:B4204;2.0 B5:250:B4204:H;2.0 T8 PHEV:390,455:B4204:P",
@@ -417,7 +417,7 @@ var EXTEND={
 "e208":"E208|e-208|19|27|C|Electrique:136@46:ZKX:EV;Electrique:156@51:STLA:EV",
 "e2008":"E2008|e-2008|19|27|U|Electrique:136@50:ZKX:EV;Electrique:156@54:STLA:EV",
 "e308":"E308|e-308|23|27|K|Electrique:156@54:STLA:EV",
-"e3008":"E3008|e-3008|24|27|E|Electrique:210@73:STLA:EV;Electrique:230@97:STLA:EV;Electrique:320@97:STLA:EV", // GT 320 ch
+"e3008":"E3008|e-3008|24|27|E|Electrique:210@73:STLA:EV;Electrique:230@97:STLA:EV;Electrique:320@97:STLA:EV",
 "e508":"E508|e-508|24|27|H|Electrique:210@73:STLA:EV",
 "m208":"M208|208|19|27|C|1.2 PureTech:75,100,130:EB2;1.5 BlueHDi:100,130:DV5",
 "m308":"M308|308|21|27|K|1.2 PureTech:110,130:EB2;1.5 BlueHDi:130:DV5;1.6 HYBRID:180,225:EP6:H",
@@ -432,7 +432,7 @@ var EXTEND={
 "captur":"Captur|Captur|20|27|U|1.0 TCe:90,100:H4D;1.3 TCe:130,155:H5H;1.6 E-Tech PHEV:160:H4M:P"
 },
 "citroen":{
-"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:118@41.3:STLA:EV:24-27", // ë-C3 118 ch
+"c3":"C3|C3|16|27|Y|1.2 PureTech:82,110:EB2;1.5 BlueHDi:100:DV5;Electrique:118@41.3:STLA:EV:24-27",
 "c4":"C4|C4|20|27|C|1.2 PureTech:100,130:EB2;1.5 BlueHDi:130:DV5;Electrique:156@54:STLA:EV",
 "c5x":"C5X|C5 X|22|27|H|1.2 PureTech:130:EB2;1.6 HYBRID:180,225:EP6:H;1.6 PHEV:225:EP6:P",
 "jumpy":"Jumpy|Jumpy|20|27|L|Electrique:136@50:ZKX:EV;Electrique:136@75:ZKX:EV"
@@ -446,7 +446,7 @@ var EXTEND={
 "corsa":"Corsa|Corsa|19|27|Y|1.2:75,100,130:EB2;Electrique:156@54:STLA:EV",
 "mokka":"Mokka|Mokka|20|27|U|1.2:100,130:EB2;1.5 Diesel:102,130:DV5;Electrique:136@51:ZKX:EV",
 "astra":"Astra|Astra|22|27|C|1.2:110,130:EB2;1.2 Hybrid:130:EB2:H;Electrique:156@54:STLA:EV",
-"grandland":"Grandland|Grandland|24|27|E|1.6 Hybrid:146,195:EP6:H;1.6 PHEV:195,320:EP6:P;Electrique:210@73:STLA:EV", // PHEV 320 ch
+"grandland":"Grandland|Grandland|24|27|E|1.6 Hybrid:146,195:EP6:H;1.6 PHEV:195,320:EP6:P;Electrique:210@73:STLA:EV",
 "frontera":"Frontera|Frontera|24|27|U|Electrique:156@54:STLA:EV"
 },
 "fiat":{
@@ -458,7 +458,7 @@ var EXTEND={
 "yaris":"Yaris|Yaris|20|27|Y|1.0:72:X1KR;1.5 Hybrid:116,130:M15A:H",
 "corolla":"Corolla|Corolla|19|27|C|1.2:116:X8NR;1.8 Hybrid:122,140:M15A:H;2.0 Hybrid:184:M20A:H",
 "rav4":"RAV4|RAV4|18|27|E|2.0:175:M20A;2.5 Hybrid:218,222:A25A:H;2.5 PHEV:304,306:A25A:P",
-"bz4x":"BZ4X|bZ4X|22|27|J|Electrique:204@71.6:EVBZ:EV;Electrique:218@72.8:EVBZ:EV;Electrique:338@72.8:EVBZ:EV", // AWD 338 ch
+"bz4x":"BZ4X|bZ4X|22|27|J|Electrique:204@71.6:EVBZ:EV;Electrique:218@72.8:EVBZ:EV;Electrique:338@72.8:EVBZ:EV",
 "chr":"CHR|C-HR|17|27|U|1.2:116:X8NR;1.8 Hybrid:122:M15A:H;2.0 Hybrid:184:M20A:H"
 },
 "lexus":{
@@ -469,7 +469,7 @@ var EXTEND={
 },
 "nissan":{
 "leaf":"Leaf|Leaf|10|27|C|Electrique:109@24:EVLEAF:EV;Electrique:150@40:EVLEAF:EV;Electrique:218@62:EVLEAF:EV",
-"ariya":"Ariya|Ariya|22|27|J|Electrique:215@64:EVARI:EV;Electrique:302@87:EVARI:EV;Electrique:394@91:EVARI:EV", // AWD 394 ch
+"ariya":"Ariya|Ariya|22|27|J|Electrique:215@64:EVARI:EV;Electrique:302@87:EVARI:EV;Electrique:394@91:EVARI:EV",
 "qashqai":"Qashqai|Qashqai|21|27|E|1.3 DIG-T:140,158,204:HR13;1.5 dCi:100:K9K;1.5 e-POWER:190:HR15:H",
 "xtrail":"XTrail|X-Trail|22|27|J|1.5 e-POWER:204:HR15:H;2.5:188:QR25"
 },
@@ -488,12 +488,12 @@ var EXTEND={
 "forester":"Forester|Forester|18|27|E|2.0:150:FB20;2.5:182:FB25;2.0 e-BOXER:150:FB20:H"
 },
 "polestar":{
-"p2":"P2|Polestar 2|20|27|H|Electrique:231@69:EVP2:EV;Electrique:299@78:EVP2:EV;Electrique:408@78:EVP2:EV", // Dual Motor 408 ch
+"p2":"P2|Polestar 2|20|27|H|Electrique:231@69:EVP2:EV;Electrique:299@78:EVP2:EV;Electrique:408@78:EVP2:EV",
 "p3":"P3|Polestar 3|24|27|J|Electrique:290@111:EVP3:EV;Electrique:367@111:EVP3:EV;Electrique:489@111:EVP3:EV",
 "p4":"P4|Polestar 4|24|27|J|Electrique:272@69:SEA:EV;Electrique:544@100:SEA:EV"
 },
 "lucid":{
-"air":"Air|Air|22|27|H|Electrique:480@88:EVLUC:EV;Electrique:620@92:EVLUC:EV;Electrique:1050@117:EVLUC:EV", // Sapphire 1050 ch
+"air":"Air|Air|22|27|H|Electrique:480@88:EVLUC:EV;Electrique:620@92:EVLUC:EV;Electrique:1050@117:EVLUC:EV",
 "gravity":"Gravity|Gravity|25|27|J|Electrique:408@92:EVLUC:EV;Electrique:620@112:EVLUC:EV;Electrique:800@112:EVLUC:EV"
 },
 "rivian":{
@@ -519,7 +519,7 @@ var EXTEND={
 "euniq5":"Euniq5|Euniq 5|21|27|M|Electrique:177@52.5:EVMX5:EV"
 },
 "mg":{
-"mg4":"MG4|MG4|22|27|K|Electrique:170@51:EVMG4:EV;Electrique:204@64:EVMG4:EV;Electrique:245@77:EVMG4:EV;Electrique:435@64:EVMG4:EV", // XPower 435 ch
+"mg4":"MG4|MG4|22|27|K|Electrique:170@51:EVMG4:EV;Electrique:204@64:EVMG4:EV;Electrique:245@77:EVMG4:EV;Electrique:435@64:EVMG4:EV",
 "mg5":"MG5|MG5|22|27|K|Electrique:156@50:EVMG5:EV;Electrique:170@61:EVMG5:EV",
 "zsev":"ZSEV|ZS EV|21|27|U|Electrique:143@44.5:EVZS:EV;Electrique:176@50.3:EVZS:EV"
 },
@@ -550,7 +550,7 @@ var EXTEND={
 "bullet":"Bullet|Bullet|23|27|E|Electrique:204@61.6:EVORA:EV"
 },
 "smart":{
-"smart1":"Smart1|Smart 1|22|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV", // Brabus 428 ch
+"smart1":"Smart1|Smart 1|22|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV",
 "smart3":"Smart3|Smart 3|23|27|J|Electrique:204@66:SEA:EV;Electrique:428@66:SEA:EV"
 },
 "vinfast":{
@@ -588,7 +588,7 @@ var LADDER={};
 var USE_LADDER=false;
 
 var BLOCK_REAL=[
-["skoda","elroq",300,""], 
+["skoda","elroq",300,""],
 ["citroen","c3",156,"Electrique"]
 ];
 
@@ -615,7 +615,7 @@ H5F:["Vidange huile filtre",30000,15000,24,12],
 EA888:["Controle chaine tendeur",0,120000,0,96]
 };
 
-var LS={db:"kf.db.v38",aux:"kf.aux.v38",acc:"kf.acc.v38",nf:"kf.nf.v38",pw:"kf.pw.v38",ses:"kf.ses.v38"};
+var LS={db:"kf.db.v39",aux:"kf.aux.v39",acc:"kf.acc.v39",nf:"kf.nf.v39",pw:"kf.pw.v39",ses:"kf.ses.v39"};
 var ADMIN_CODE="Kevin83600";
 var TIER_DEFAULT="Expert83";
 
@@ -716,11 +716,11 @@ function reindex(){
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:38,strict:true});}
+function saveDB(){return lsSet(LS.db,{cat:CAT,faults:FAULTS,revs:REVC,upd:UPD,meta:UPDMETA,gaplog:GAPLOG,v:39,strict:true});}
 function persist(){if(saveDB()){return true;}toast("Stockage sature - donnees en memoire","wa");return false;}
 function loadDB(){
   var d=lsGet(LS.db,null);
-  if(d&&d.v===38&&d.strict===true&&d.cat&&d.cat.length){
+  if(d&&d.v===39&&d.strict===true&&d.cat&&d.cat.length){
     CAT=d.cat;FAULTS=d.faults||[];REVC=d.revs||[];UPD=d.upd||[];GAPLOG=d.gaplog||[];
     UPDMETA=Object.assign({last:0,lastMaint:0,auto:true},d.meta||{});
     return true;
@@ -2652,7 +2652,7 @@ function importFile(file){
 
 function exportDB(){
   if(!canW()){toast("Export reserve a l'administrateur","ba");return;}
-  var p={app:"KEV FUSION 2026",version:38,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
+  var p={app:"KEV FUSION 2026",version:39,exported:new Date().toISOString(),meta:UPDMETA,tierPassword:tierPw(),strictReal:true,
     integrity:AUDIT?{score:AUDIT.score,bad:AUDIT.bad,warn:AUDIT.warn}:null,gaps:GAPS,
     domains:DOM.map(function(d){return {id:d[0],name:d[1]};}),
     cat:CAT,faults:FAULTS,protocols:rules(null),
